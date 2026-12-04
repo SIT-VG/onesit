@@ -168,7 +168,7 @@ test("Campus Dock handles extra favourites and an empty dock", async ({
   await expect(page.locator(".dock-countdown")).toHaveCount(1);
 });
 test("newsletter catalogue keeps its sections and opens original posters", async ({ page }) => {
-  await page.clock.install({ time: new Date("2026-11-19T12:00:00+08:00") });
+  await page.clock.install({ time: new Date("2026-12-04T12:00:00+08:00") });
   await page.setViewportSize({ width: 390, height: 844 });
   const originals: string[] = [];
   page.on("request", request => {
@@ -176,9 +176,9 @@ test("newsletter catalogue keeps its sections and opens original posters", async
   });
   for (const route of ["/", "/events"]) {
     await page.goto(route);
-    await expect(page.locator(".catalogue-entry")).toHaveCount(7);
+    await expect(page.locator(".catalogue-entry")).toHaveCount(9);
     await expect(page.locator("#catalogue-sitequests")).toHaveCount(0);
-    for (const [section, count] of [["internal", 2], ["external", 2], ["announcements", 3]] as const) {
+    for (const [section, count] of [["internal", 3], ["external", 3], ["announcements", 3]] as const) {
       await expect(page.locator(`#catalogue-${section} article`)).toHaveCount(count);
     }
     await page.getByRole("navigation", { name: "Newsletter sections" }).getByRole("link", { name: "External events", exact: true }).click();
@@ -193,16 +193,16 @@ test("newsletter catalogue keeps its sections and opens original posters", async
   await poster.press("Enter");
   const popup = await popupPromise;
   await popup.waitForLoadState();
-  await expect(popup).toHaveURL(/sit-beach-clean-up-original\.jpg$/);
+  await expect(popup).toHaveURL(/cajon-in-society-original\.png$/);
   expect(await popup.locator("img").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
   await popup.close();
 });
 
 test("catalogue actions retain source URLs and open separately", async ({ page, context }) => {
-  await page.clock.install({ time: new Date("2026-11-19T12:00:00+08:00") });
+  await page.clock.install({ time: new Date("2026-12-04T12:00:00+08:00") });
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/events");
-  await expect(page.locator(".catalogue-action")).toHaveCount(8);
+  await expect(page.locator(".catalogue-action")).toHaveCount(10);
   const entries = await page.locator(".catalogue-entry").evaluateAll(items =>
     items.map(item => [...item.querySelectorAll<HTMLAnchorElement>(".catalogue-action")].map(link => ({
       url: link.href,
@@ -211,15 +211,15 @@ test("catalogue actions retain source URLs and open separately", async ({ page, 
       rel: link.rel,
     }))),
   );
-  expect(entries.filter(actions => actions.length === 0)).toHaveLength(1);
+  expect(entries.every(actions => actions.length > 0)).toBe(true);
   expect(entries.flat().every(action =>
     action.url.startsWith("https://") && action.height >= 44 &&
     action.target === "_blank" && action.rel.includes("noopener"),
   )).toBe(true);
   await expect(page.getByRole("link", { name: /^Expired survey link:/ })).toHaveCount(0);
-  const link = page.getByRole("link", { name: /^Registration form: SIT Beach/ });
+  const link = page.getByRole("link", { name: /^Register interest: Youth Impact Hack/ });
   const url = (await link.getAttribute("href"))!;
-  expect(url).toBe("https://sit.au1.qualtrics.com/jfe/form/SV_eniq5z6aRsJzvb8");
+  expect(url).toBe("https://luma.com/07xifq25");
   const methods: string[] = [];
   await context.route(url, route => {
     methods.push(route.request().method());
@@ -237,14 +237,14 @@ test("catalogue actions retain source URLs and open separately", async ({ page, 
 });
 
 test("catalogue deadlines update on both pages across Singapore midnight", async ({ page }) => {
-  await page.clock.install({ time: new Date("2026-11-21T23:59:50+08:00") });
+  await page.clock.install({ time: new Date("2026-12-06T23:59:50+08:00") });
   await page.goto("/events");
-  await expect(page.getByRole("heading", {name:"Grandparents’ Day 2026 at One Punggol"})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Youth Impact Hack",exact:true})).toBeVisible();
   await page.clock.runFor(31000);
-  await expect(page.getByRole("heading", {name:"Grandparents’ Day 2026 at One Punggol"})).toHaveCount(0);
-  await expect(page.locator(".catalogue-entry")).toHaveCount(6);
+  await expect(page.getByRole("heading", {name:"Youth Impact Hack",exact:true})).toHaveCount(0);
+  await expect(page.locator(".catalogue-entry")).toHaveCount(8);
   await page.goto("/");
-  await expect(page.locator(".catalogue-entry")).toHaveCount(6);
+  await expect(page.locator(".catalogue-entry")).toHaveCount(8);
   await expect(page.locator("#catalogue-announcements article")).toHaveCount(3);
 });
 

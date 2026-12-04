@@ -52,6 +52,6 @@ describe("newsletter catalogue", () => {
       for (const date of [item.registrationCloses, item.endDate, ...item.actions.map(action=>action.closesOn)].filter(Boolean)) expect(isDate(date)).toBe(true);
       for (const action of item.actions) expect(safeUrl(action.url)).toBe(true);
     }
-    expect(currentCatalogue(data, "2026-11-19").map(group=>[group.id,group.entries.length])).toEqual([["internal",2],["external",2],["announcements",3]]);
+    expect(currentCatalogue(data, "2026-12-04").map(group=>[group.id,group.entries.length])).toEqual([["internal",3],["external",3],["announcements",3]]);
   });
 });

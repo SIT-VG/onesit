@@ -28,7 +28,7 @@ A mobile website for SIT services, academic dates and student events.
 
 Cates, Wholesome, MediHub, campus facilities and useful links are listed as coming soon. Android packaging is planned.
 
-The catalogue was updated on 19 November 2026 with seven entries and their posters. Older events, including HackRift, were removed. Raw newsletters, email metadata and local review files are excluded from the public repository.
+The catalogue was updated on 4 December 2026 with nine entries and their posters, including all six items from the December issue. Still-open older entries are retained, and announcements are limited to three. Raw newsletters, email metadata and local review files are excluded from the public repository.
 
 ## Development
 

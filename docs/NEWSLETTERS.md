@@ -10,7 +10,7 @@ The event form exports dated summaries in `events.json` format. Its initial entr
 
 ## Publish the catalogue
 
-Home and Events use `src/data/catalogue.json`. The 19 November 2026 update contains seven entries: two internal items, two external events and three announcements. The owner requested removal of older events, including HackRift. The previous sustainability report remains with the two new promotions.
+Home and Events use `src/data/catalogue.json`. The 4 December 2026 update contains nine entries: three internal items, three external events and three announcements. All six December items are included. The older art;SITry feedback form and YMUN registration remain open. The Kin Teck Tong offer is retained as the third announcement; Sushi-GO and the sustainability report have been replaced by the two newer announcements.
 
 1. Review each title, organiser, summary, date, venue and poster against the newsletter. Check linked registration pages for deadlines and explicit closure notices without submitting forms. Preserve incomplete dates rather than inventing a year or time. Remove passed events and closed registrations. A future event date does not mean registration is still open.
 2. Edit the appropriate section in `src/data/catalogue.json`. Keep entry IDs unique. Record `addedOn` as the date added to OneSIT. Leave absent display dates or venues empty. Retain registration links in `actions` as `{ "label": "Registration form", "url": "https://…" }`. Extract links from the email and decode any QR codes from the original posters. Match each link to its item and check redirects. Use survey, report or organiser labels for destinations that are not registration forms. An offer without a source link may use an empty actions array; its poster still opens. Do not invent registration links or include review notes, email metadata or recipient information.
@@ -25,14 +25,18 @@ The static HTML reflects the build date. The browser refreshes date filtering ev
 
 ## Current source checks
 
-Checked on 19 November 2026. Seven items have eight action links. The Sushi-GO offer has no source link and uses its clickable poster. Four QR codes were decoded from the new posters. QR decoding is a maintenance step and adds no browser dependency.
+Checked on 4 December 2026. Nine items have ten action links. Three QR codes were decoded from the December posters. QR decoding is a maintenance step and adds no browser dependency. The email contains 22 embedded images, including the six published posters, but no PDF attachment. Sign-in requirements are labelled on the relevant buttons.
 
 | Item | Date or availability evidence |
 | --- | --- |
-| SIT Beach Clean-Up | The embedded poster gives 25 November 2026, 3.45pm to 6pm. The email's TinyURL resolves to the current [Qualtrics form](https://sit.au1.qualtrics.com/jfe/form/SV_eniq5z6aRsJzvb8). No registration deadline was stated. The event end date is used as the final fallback. |
-| art;SITry | Both QR codes match the email's feedback and merchandise forms. The [pre-order form](https://sit.au1.qualtrics.com/jfe/form/SV_3OsZC0qB4Ah11Ua) says to order before 30 November 2026. Only that action expires after 29 November. The feedback form has no stated closing date. |
-| Grandparents' Day | [OnePA](https://www.onepa.gov.sg/events/grandparents-day-2026-one-punggol-e48686298) gives 21 November 2026 as the registration closing date. The email and poster say registration may close earlier when tickets are taken. Live vacancies require sign-in and were not verified. |
+| Cajon in Society | The email and poster give 28 December 2026 at Harvest Care Centre, with practice on 21 and 22 December, 12pm to 2pm. The QR matches the email's Microsoft Forms link. The form requires school sign-in, so its availability and any further deadline could not be checked. No closing date is invented; the event date is the fallback. |
+| Anthaathi | The newsletter and poster give 9 January 2027, 7pm to 9pm, with doors at 6.30pm. [BookMyShow](https://bookmyshow.sg/en/events/ICCA2027) lists 6.30pm, standard tickets at $15 and a $1 booking fee. Its early-bird offer runs until 12 December, whereas the email says 5 December. The entry states the newsletter's performance and door times and links to current ticket offers without repeating the conflicting offer deadline. |
+| Youth Impact Hack | The QR matches [Luma](https://luma.com/07xifq25), which accepts registrations and states an interest deadline of 6 December 2026. Project submissions close on 9 December at 12pm; finalist presentations take place on 12 December. The registration cutoff is 6 December. |
+| AI Career Unlocked | [Luma](https://luma.com/0rzcuc75) accepts requests to join and confirms registration closes on 10 December at 11.59pm. Places require organiser approval. The newsletter and poster give 11 December 2026, 5pm to 8pm. |
+| Millennium Trust 2027 | The poster QR opens the [application form](https://forms.cloud.microsoft/r/3pfp5Py19y?origin=QRCode), which confirms applications run from 3 December 2026 to 22 January 2027. The form is open. Grant eligibility is summarised from the poster, with full requirements linked. |
+| SPF December newsletter | The embedded poster and email link are retained. The full PDF is on the SIT student intranet and requires school sign-in; its protected contents were not retrieved. No expiry is stated. |
+| art;SITry | The [feedback form](https://sit.au1.qualtrics.com/jfe/form/SV_bDdTvNbcVLpalYG) still displays its questions without a closure notice. No closing date is stated. The expired merchandise action and related summary were removed. The original poster remains unchanged. |
 | YMUN Singapore IV | [The organiser](https://ymuns.org/register) lists regular registration closing on 31 January 2027, after the early deadline of 15 November 2026. The conference runs from 12 to 14 March 2027. Its FAQ lists secondary school and junior college delegate eligibility, which is included in the summary. |
 | Kin Teck Tong | Its poster QR resolves to the [organiser's Linktree](https://linktr.ee/kintecktong), with service, branch and appointment links. No expiry is stated. |
-| Sushi-GO | The email and poster give a weekday dine-in offer at Punggol Coast Mall, excluding public holidays. No expiry or registration URL is stated. |
-| SIT Sustainability Report | Retained as the oldest of the three announcements, with its original poster and report link. |
+
+The expired beach clean-up and Grandparents' Day entries were removed. Announcements with equal addition dates retain their existing order, which keeps Kin Teck Tong ahead of Sushi-GO.

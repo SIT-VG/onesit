@@ -1,16 +1,16 @@
 # OneSIT validation
 
-Validation records through 19 November 2026, using production builds.
+Validation records through 4 December 2026, using production builds.
 
 ## Functional checks
 
 - TypeScript, ESLint, 24 logic tests and the production build pass.
 - All 15 applicable browser tests pass locally; the optional private newsletter fixture test was skipped. The suite covers phone layouts, services, favourites, academic dates, countdown persistence, catalogue sections, Singapore midnight expiry, keyboard poster opening, external action buttons, newsletter imports/exports and transport states.
-- Home and Events each render seven entries on 19 November: two internal items, two external events and three announcements. Older events, including HackRift, were removed at the owner's request. Empty SITeQuests navigation is omitted.
-- All seven previews decode successfully. All original poster URLs return HTTP 200 with image content types. Originals are not requested until opened.
+- Home and Events each render nine entries on 4 December: three internal items, three external events and three announcements. All six December items are included. The still-open art;SITry feedback form and YMUN registration remain, with Kin Teck Tong as the third announcement. Empty SITeQuests navigation is omitted.
+- All nine previews decode successfully. All nine original poster URLs return HTTP 200. Originals are not requested until opened.
 - Raw newsletters and local review files remain outside the repository.
-- The seven items contain eight action links. Sushi-GO has no source registration link and retains its clickable poster. The action test checks HTTPS URLs, 44px touch height, new-tab behaviour and keyboard activation. Its external destination is intercepted locally, so no form is submitted.
-- Four QR codes were decoded from the new posters. The beach, art;SITry and YMUN forms were opened read-only to check their content. Deadlines and capacity conditions are recorded in the newsletter maintenance guide. HTTP success alone does not establish that a form still accepts responses.
+- The nine items contain ten action links. The action test checks HTTPS URLs, 44px touch height, new-tab behaviour and keyboard activation. Its external destination is intercepted locally, so no form is submitted.
+- Three QR codes were decoded from the December posters. Public registration pages, the grant application, the ticket page and the retained feedback form were checked read-only. Cajon registration requires school sign-in and could not be inspected beyond that screen. The linked SPF PDF also requires school access. Deadlines and source differences are recorded in the newsletter maintenance guide. HTTP success alone does not establish that a form still accepts responses.
 - Synthetic tests verify that registration cutoffs take priority over future event dates, undated forms do not acquire invented deadlines, individual pre-order links expire separately and a fourth announcement removes the oldest from view.
 - The sidebar location label is `SIT Punggol`.
 
@@ -18,7 +18,7 @@ Validation records through 19 November 2026, using production builds.
 
 The refreshed Home and Events catalogue was checked at 320, 390 and 1440 pixels. Neither page has horizontal overflow, browser errors or WCAG A/AA violations. Section links scroll to their headings. Keyboard activation opens the original poster in a new tab. The phone section control fits the three current sections in two rows.
 
-The static audit crawled seven public routes with zero failures. Two warnings flag the repeated organiser credit for the beach and art;SITry items, once on each catalogue page. The credit is accurate and retained.
+The README Home screenshot was refreshed on 4 December. Both README images retain matching 780 by 1688 source dimensions and aligned 280 by 606 display bounds.
 
 Earlier section-bar validation covered 320, 390, 595, 768 and 1440 pixels. Labels fitted without clipping, all four then-current links worked with Enter, and touch targets were at least 46px high. Hover, keyboard focus and reduced-motion states were captured and checked. Counts remain hidden below 360px to preserve label space.
 
@@ -28,11 +28,10 @@ The first visual review led to dates appearing before descriptions, a two-column
 
 ## Performance
 
-- Initial JavaScript: 19.3 KiB gzip. CSS: 6.6 KiB gzip.
+- Initial JavaScript: 20.1 KiB gzip. CSS: 6.6 KiB gzip.
 - The newsletter parser remains outside the normal app download.
-- The seven WebP previews total 340,016 bytes (about 332 KiB). The first preview loads eagerly with high priority; the others load lazily. Original posters are separate files. Thirty-six unused files from the previous issue were removed from the deployment.
+- The nine WebP previews total 391,546 bytes (about 382 KiB). The first preview loads eagerly with high priority; the others load lazily. Original posters are separate files. Eight unused images were removed in this update.
 - Before this catalogue refresh, a local cold-load check with 4x CPU slowdown, 1.6 Mbps download and 150ms latency measured Home LCP at 1,608ms and Events LCP at 1,780ms. CLS was below 0.001 on Home and zero on Events.
-- The current static audit estimates the heaviest complete page at approximately 367 KB, including all preview images.
 
 These are local laboratory measurements, not field performance guarantees. GitHub Actions repeats the build, logic checks and browser suite on each push.
 

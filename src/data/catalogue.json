@@ -4,41 +4,56 @@
     "title": "Internal events",
     "entries": [
       {
-        "id": "sit-beach-clean-up",
-        "title": "SIT Beach Clean-Up at Coney Island",
-        "organiser": "Office of SITizen Experience, SIT",
-        "summary": "Walk from campus to Coney Island with fellow SITizens and help clean the beach. Equipment and refreshments are provided.",
-        "when": "25 November 2026, 3.45pm to 6pm",
-        "where": "Coney Island; walk from SIT Punggol",
-        "endDate": "2026-11-25",
+        "id": "cajon-in-society",
+        "title": "Cajon in Society",
+        "organiser": "SIT BRIO",
+        "summary": "Volunteer to teach children aged 6 to 12 basic cajon rhythms. No prior cajon experience is needed. Practice sessions take place on 21 and 22 December, from 12pm to 2pm.",
+        "when": "28 December 2026",
+        "where": "Harvest Care Centre",
+        "endDate": "2026-12-28",
         "actions": [
           {
-            "label": "Registration form",
-            "url": "https://sit.au1.qualtrics.com/jfe/form/SV_eniq5z6aRsJzvb8"
+            "label": "Volunteer sign-up (SIT sign-in)",
+            "url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fx-ZZNZEjE2c1Hhi6MuUxnFDZb5j0s5PmOPrEEmttFpUQ01HQVZDQlMzQjJEOFJFTTFaNlFONjU2Ty4u"
           }
         ],
-        "poster": "/newsletters/2026-11-19/sit-beach-clean-up-original.jpg",
-        "preview": "/newsletters/2026-11-19/sit-beach-clean-up-preview.webp",
+        "poster": "/newsletters/2026-12-04/cajon-in-society-original.png",
+        "preview": "/newsletters/2026-12-04/cajon-in-society-preview.webp",
         "width": 720,
         "height": 720,
-        "addedOn": "2026-11-19"
+        "addedOn": "2026-12-04"
+      },
+      {
+        "id": "anthaathi-2027",
+        "title": "Anthaathi",
+        "organiser": "SIT Indian Cultural Club",
+        "summary": "An original Tamil stage play with English subtitles, combining romance, comedy, family, dance and time travel. Standard tickets are $15, excluding booking fees. Check the ticket page for current offers.",
+        "when": "9 January 2027, 7pm to 9pm; doors open at 6.30pm",
+        "where": "SIT Ho Bee Auditorium",
+        "endDate": "2027-01-09",
+        "actions": [
+          {
+            "label": "Tickets and details",
+            "url": "https://bookmyshow.sg/en/events/ICCA2027"
+          }
+        ],
+        "poster": "/newsletters/2026-12-04/anthaathi-2027-original.png",
+        "preview": "/newsletters/2026-12-04/anthaathi-2027-preview.webp",
+        "width": 720,
+        "height": 720,
+        "addedOn": "2026-12-04"
       },
       {
         "id": "artsitry-feedback-merchandise",
-        "title": "art;SITry feedback and merchandise",
+        "title": "art;SITry feedback",
         "organiser": "Office of SITizen Experience, SIT",
-        "summary": "Share your art;SITry feedback for a chance to receive one of 20 exclusive blind boxes. The merchandise form lists T-shirts, blind boxes and sticker packs.",
+        "summary": "Share what you enjoyed at art;SITry 2026 and what could be improved for future editions of the festival. The survey takes about 5 to 10 minutes.",
         "when": "",
         "where": "Online",
         "actions": [
           {
             "label": "Share feedback",
             "url": "https://sit.au1.qualtrics.com/jfe/form/SV_bDdTvNbcVLpalYG"
-          },
-          {
-            "label": "Pre-order before 30 Nov",
-            "url": "https://sit.au1.qualtrics.com/jfe/form/SV_3OsZC0qB4Ah11Ua",
-            "closesOn": "2026-11-29"
           }
         ],
         "poster": "/newsletters/2026-11-19/artsitry-feedback-merchandise-original.png",
@@ -54,25 +69,46 @@
     "title": "External events",
     "entries": [
       {
-        "id": "grandparents-day-2026",
-        "title": "Grandparents’ Day 2026 at One Punggol",
-        "organiser": "One Punggol CC",
-        "summary": "Eight mini challenges, a three-generation family challenge and eSports activities for families. Tickets are $5 per person, including refreshments. Registration ends on 21 November or when tickets are fully taken.",
-        "when": "21 November 2026, 2pm to 5pm",
-        "where": "One Punggol, Level 5, Multi-Purpose Hall",
-        "registrationCloses": "2026-11-21",
-        "endDate": "2026-11-21",
+        "id": "youth-impact-hack",
+        "title": "Youth Impact Hack",
+        "organiser": "The Youth Side",
+        "summary": "Form a team of four to develop an idea for community service, mental health or youth employability. Open to ITE, junior college, polytechnic and university students. Register interest by 6 December and submit your idea and presentation by 9 December at 12pm.",
+        "when": "Finalist presentations: 12 December 2026, 9am to 2pm",
+        "where": "NUS School of Computing",
+        "registrationCloses": "2026-12-06",
+        "endDate": "2026-12-12",
         "actions": [
           {
-            "label": "Tickets and registration",
-            "url": "https://www.onepa.gov.sg/events/grandparents-day-2026-one-punggol-e48686298"
+            "label": "Register interest",
+            "url": "https://luma.com/07xifq25"
           }
         ],
-        "poster": "/newsletters/2026-11-19/grandparents-day-2026-original.jpeg",
-        "preview": "/newsletters/2026-11-19/grandparents-day-2026-preview.webp",
-        "width": 509,
+        "poster": "/newsletters/2026-12-04/youth-impact-hack-original.png",
+        "preview": "/newsletters/2026-12-04/youth-impact-hack-preview.webp",
+        "width": 578,
         "height": 720,
-        "addedOn": "2026-11-19"
+        "addedOn": "2026-12-04"
+      },
+      {
+        "id": "ai-career-unlocked",
+        "title": "AI Career Unlocked",
+        "organiser": "AI Singapore",
+        "summary": "A free AI coding workshop and career discussion for Singapore citizen and permanent resident students studying Information and Digital Technologies. Final-year students receive priority. Register by 10 December at 11.59pm; places require organiser confirmation.",
+        "when": "11 December 2026, 5pm to 8pm; doors open at 4.30pm",
+        "where": "Lifelong Learning Institute, Event Hall 1-2",
+        "registrationCloses": "2026-12-10",
+        "endDate": "2026-12-11",
+        "actions": [
+          {
+            "label": "Request a place",
+            "url": "https://luma.com/0rzcuc75"
+          }
+        ],
+        "poster": "/newsletters/2026-12-04/ai-career-unlocked-original.png",
+        "preview": "/newsletters/2026-12-04/ai-career-unlocked-preview.webp",
+        "width": 576,
+        "height": 720,
+        "addedOn": "2026-12-04"
       },
       {
         "id": "ymun-singapore-2027",
@@ -106,6 +142,45 @@
     "title": "Announcements",
     "entries": [
       {
+        "id": "millennium-trust-2027",
+        "title": "Cheng YH and Chan LY Millennium Trust 2027",
+        "organiser": "Cheng YH and Chan LY Millennium Trust",
+        "summary": "Apply for grants of $3,000 to $10,000 for academic programmes, skills courses or community projects, or up to $15,000 for overseas arts residencies. Eligibility includes Singapore citizenship or permanent residency and monthly household income of $2,000 or less per person. See the application form for full requirements.",
+        "when": "Applications close 22 January 2027",
+        "where": "Online",
+        "registrationCloses": "2027-01-22",
+        "actions": [
+          {
+            "label": "Grant application",
+            "url": "https://forms.cloud.microsoft/r/3pfp5Py19y?origin=QRCode"
+          }
+        ],
+        "poster": "/newsletters/2026-12-04/millennium-trust-2027-original.png",
+        "preview": "/newsletters/2026-12-04/millennium-trust-2027-preview.webp",
+        "width": 509,
+        "height": 720,
+        "addedOn": "2026-12-04"
+      },
+      {
+        "id": "spf-december-newsletter",
+        "title": "SPF December newsletter",
+        "organiser": "Singapore Police Force",
+        "summary": "Crime prevention and scam awareness posters, with reminders for safer shopping and recognising common risks. The full newsletter is on the SIT student intranet.",
+        "when": "December 2026",
+        "where": "",
+        "actions": [
+          {
+            "label": "Read newsletter (SIT sign-in)",
+            "url": "https://sitsingaporetechedu.sharepoint.com/:b:/r/sites/Students/SiteAssets/OSE%20EDMs/IHL%20Newsletter%20(December%202026).pdf?d=w8da1e1ef253d4b9098cd7fef5b6d5e05&csf=1&web=1&e=EB9VWv"
+          }
+        ],
+        "poster": "/newsletters/2026-12-04/spf-december-newsletter-original.png",
+        "preview": "/newsletters/2026-12-04/spf-december-newsletter-preview.webp",
+        "width": 506,
+        "height": 720,
+        "addedOn": "2026-12-04"
+      },
+      {
         "id": "kin-teck-tong-sit-offer",
         "title": "Kin Teck Tong: 15% off services",
         "organiser": "Kin Teck Tong",
@@ -123,39 +198,6 @@
         "width": 331,
         "height": 570,
         "addedOn": "2026-11-19"
-      },
-      {
-        "id": "sushi-go-sit-offer",
-        "title": "Sushi-GO: 10% off for SIT students and staff",
-        "organiser": "Sushi-GO",
-        "summary": "Get 10% off dine-in orders at Sushi-GO, Punggol Coast Mall, from Monday to Friday, excluding public holidays.",
-        "when": "Monday to Friday, excluding public holidays",
-        "where": "Sushi-GO, Punggol Coast Mall",
-        "actions": [],
-        "poster": "/newsletters/2026-11-19/sushi-go-sit-offer-original.png",
-        "preview": "/newsletters/2026-11-19/sushi-go-sit-offer-preview.webp",
-        "width": 405,
-        "height": 720,
-        "addedOn": "2026-11-19"
-      },
-      {
-        "id": "newsletter-19",
-        "title": "SIT Sustainability Report 2026",
-        "organiser": "SIT Estates Division",
-        "summary": "Discover SIT’s sustainability journey, progress and priorities through its first sustainability report, covering education, applied research and the Punggol campus.",
-        "when": "",
-        "where": "",
-        "poster": "/newsletters/whats-happening-2026/19-original.jpg",
-        "preview": "/newsletters/whats-happening-2026/19-preview.webp",
-        "width": 720,
-        "height": 306,
-        "actions": [
-          {
-            "label": "Read the report",
-            "url": "https://www.singaporetech.edu.sg/sustainability-report-2026/"
-          }
-        ],
-        "addedOn": "2026-11-18"
       }
     ]
   }

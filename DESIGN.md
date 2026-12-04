@@ -73,7 +73,7 @@ Transport is a separate page with Bus arrivals and MRT timings tabs. Show the ne
 
 ## Content and assumptions
 
-The owner requested a current catalogue on 19 November 2026, then chose to remove older events, including HackRift. The new issue contributes two internal items, two external events and two promotions. The existing sustainability report remains as the third announcement. Home and Events retain the newsletter's section order. Known registration deadlines and event end dates remove expired entries using Singapore calendar days. A form without a published deadline is not assigned an invented deadline. Announcements shows the newest three by addition date, removing the oldest from view when another is added.
+The 4 December 2026 update adds two internal events, two external events and two announcements. The older art;SITry feedback form, YMUN registration and Kin Teck Tong offer remain. Home and Events retain the newsletter's section order. Known registration deadlines and event end dates remove expired entries using Singapore calendar days. A form without a published deadline is not assigned an invented deadline. Announcements shows the newest three by addition date, removing the oldest from view when another is added.
 
 The first smaller WebP preview loads eagerly and the remaining previews load lazily. Selecting an image opens the original in a new tab. No separate poster links or reviewer comments appear. Raw email and recipient information remain excluded. The sidebar location label is exactly “SIT Punggol”.
 
