@@ -4,29 +4,16 @@
 }
 .home-page {
   max-width: 1080px;
+  container-type: inline-size;
   padding-top: 4px;
 }
-.dock-layout,
+.dock-layout {
+  margin-bottom: 20px;
+}
 .dock-overview {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(30px, 4vw, 64px);
-  align-items: start;
-}
-.dock-overview {
-  align-items: center;
+  gap: 12px;
   margin-bottom: 28px;
-}
-.dock-primary,
-.dock-secondary {
-  min-width: 0;
-}
-.dock-catalogue-layout {
-  display: block;
-  margin-bottom: 24px;
-}
-.dock-catalogue-layout .dock-primary {
-  max-width: 548px;
 }
 .dock-catalogue > .dock-section-heading h2 {
   font-size: 24px;
@@ -195,9 +182,6 @@
   color: var(--ink);
   transition: transform 160ms var(--ease);
 }
-.dock-secondary {
-  padding-top: 0;
-}
 .dock-feedback {
   display: flex;
   align-items: center;
@@ -280,28 +264,6 @@
 .dock-events .event-details {
   padding-left: 52px;
 }
-.dock-coming-soon {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 54px;
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: 12px;
-}
-.dock-future-icons {
-  display: flex;
-  gap: 8px;
-  flex-shrink: 0;
-}
-.dock-future-icons img {
-  filter: grayscale(1);
-  opacity: 0.5;
-  transition:
-    transform 160ms var(--ease),
-    opacity 160ms;
-}
 @media (hover: hover) {
   .dock-feedback:hover {
     background: var(--red-soft);
@@ -326,26 +288,107 @@
   .dock-all-services:hover svg {
     transform: translateX(3px);
   }
-  .dock-coming-soon:hover img {
-    transform: translateY(-2px);
-    opacity: 0.7;
+}
+@media (min-width: 721px) {
+  .dock-catalogue .catalogue-sections {
+    max-width: none;
   }
 }
-@media (max-width: 1100px) {
-  .dock-layout,
-  .dock-overview {
-    grid-template-columns: 1fr;
-    gap: 30px;
+@container (min-width: 540px) {
+  .dock-catalogue .catalogue-sections {
+    grid-template-columns: repeat(auto-fit, minmax(166px, 1fr));
   }
-  .dock-overview {
+  .dock-catalogue .catalogue-sections a:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+@container (min-width: 740px) {
+  .dock-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(322px, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(32px, 5cqi, 56px);
+    margin-bottom: 28px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--line);
+  }
+  .dock-favourites {
+    grid-area: 1 / 1 / 3 / 2;
+    display: flex;
+    flex-direction: column;
+  }
+  .dock-favourites .dock-section-heading {
+    margin-bottom: 12px;
+  }
+  .dock-shortcuts {
+    flex: 1;
+    align-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  }
+  .dock-shortcut {
+    min-height: 86px;
+    overflow-wrap: anywhere;
+  }
+  .dock-favourites .empty-state {
+    margin: 0;
+    padding-block: 10px;
+  }
+  .dock-all-services {
+    border-bottom: none;
+    border-top: 1px solid var(--line);
+    min-height: 72px;
+    padding-block: 12px;
+    margin-top: 14px;
+    font-weight: 600;
+  }
+  .dock-service-count {
     gap: 12px;
+    font-weight: 400;
   }
-  .dock-catalogue-layout {
-    gap: 8px;
-    margin-bottom: 20px;
+  .dock-overview {
+    grid-column: 2;
+    margin-bottom: 0;
   }
-  .home-page {
-    max-width: 650px;
+  .dock-context time {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .dock-countdown-picker {
+    max-width: 176px;
+  }
+  .dock-feedback {
+    grid-column: 2;
+    align-self: start;
+  }
+  .dock-catalogue {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 20px;
+  }
+  .dock-catalogue > .dock-section-heading {
+    margin: 0;
+  }
+  .dock-catalogue .newsletter-catalogue {
+    display: contents;
+  }
+  .dock-catalogue .catalogue-sections {
+    display: flex;
+    flex-wrap: wrap;
+    justify-self: end;
+    margin: 0;
+  }
+  .dock-catalogue .catalogue-sections a {
+    min-height: 44px;
+    gap: 14px;
+  }
+  .dock-catalogue .catalogue-section,
+  .dock-catalogue .help-note {
+    grid-column: 1 / -1;
+  }
+  .dock-catalogue .catalogue-section:first-of-type {
+    margin-top: 26px;
   }
 }
 @media (max-width: 720px) {
@@ -426,13 +469,6 @@
     height: 51px;
     border-radius: 14px;
   }
-  .dock-future-icons {
-    gap: 5px;
-  }
-  .dock-future-icons img {
-    width: 23px;
-    height: 23px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .dock-feedback,
@@ -444,8 +480,7 @@
   .dock-week:hover > span,
   .dock-shortcut:hover > img,
   .dock-shortcut:active > img,
-  .dock-all-services:hover svg,
-  .dock-coming-soon:hover img {
+  .dock-all-services:hover svg {
     transform: none;
   }
 }

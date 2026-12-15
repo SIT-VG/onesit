@@ -30,9 +30,9 @@ Screenshot: Small week label, one countdown, four service icons and dated events
 - Home surface: #FFFFFF. Other pages: #F7F7F8. Ink: #242327. Secondary text: #69666E. Lines: #E7E5E9. Accent: #C72535. Soft accent: #FBECEF. Wordmark red: #F0323C.
 - System sans typography. On phones: 24px shortcut heading, 18px section headings, 12px week label, 15px countdown value. Native select text stays 16px to avoid automatic zoom on mobile browsers.
 - Phone gutters: 20px, reducing to 16px at 320px. Four shortcuts per row, wrapping when more are saved. Keep the bottom navigation and safe-area padding.
-- Desktop: existing navigation rail. Academic context and shortcuts sit above the newsletter catalogue. Posters use three columns on wide screens, two on tablets and one on phones.
+- Desktop keeps the navigation rail. Where the content area has at least 740px, shortcuts sit on the left. The date, academic week, countdown and feedback share the right column. The newsletter spans both columns. Posters use three columns on wide screens, two on tablets and one on phones.
 - Main controls use 12px corners. Shortcut icons use 16px corners. Avoid framing every service in a separate card on Home.
-- Only one countdown is visible. The native selector offers Final assessment, Trimester break and Recess week. Persist the choice with favourites and personal dates; older saved preferences remain valid.
+- Show one countdown for the current period or the next one during study weeks. Count remaining days through the last day of the period. The native selector offers Final assessment, Trimester break and Recess week. Remember a manual choice until the period changes.
 - Still at rest. Use 160ms press, lift and directional feedback. Native page transitions remain available and respect reduced motion.
 - Low latency takes precedence over the skill's default GSAP, Lenis and WebGL stack. No continuous animation, loader or scroll effect.
 - Store service icons locally. Available services keep the same icon colours on Home and in Services. Reserve grey icons for coming-soon services, with readable labels and explicit status text in the directory.
@@ -57,13 +57,12 @@ Internal events
 [poster opens original]
 title, organiser, summary, date and venue
 ...remaining newsletter sections
-More services coming soon        icons
 
 Not affiliated with SIT.    About OneSIT
 Home       Services       Events    More
 ```
 
-Desktop keeps the same reading order. Home and Events share the current newsletter catalogue. Section links jump to each populated newsletter section; omit empty sections and their links. Services retains its searchable directory. More keeps personal dates and local preferences. About keeps the app introduction, contribution link and exact affiliation notice. The owner removed the Vanguard attribution section.
+On desktop Home, place the newsletter links beside the What’s Happening heading. Stack them below it on smaller screens. Home and Events share the current newsletter catalogue. Section links jump to each populated newsletter section. Omit empty sections and their links. Services retains its searchable directory. More keeps personal dates and local preferences. About includes the app introduction, the GitHub feature suggestion form, the contribution link and the exact affiliation notice. The owner removed the Vanguard attribution section.
 
 The newsletter section links form one compact control, with a pale grey background and white buttons. Use four columns on wide screens and two on phones, with at least 46px touch height. Entry counts appear beside the labels when space permits. Hover and keyboard focus use the red accent. Keep the links free of underlines and avoid adding a second divider below the section title.
 
@@ -85,11 +84,11 @@ The academic information supports the shortcuts. Do not restore the large week c
 
 ## Anonymous feedback
 
-The Home link below the shortcuts opens /feedback. Use the local message icon and an internal arrow. Do not load feedback records on Home.
+The Home link opens /feedback. It sits below the countdown on desktop and below the shortcuts on phones. Use the local message icon and an internal arrow. Do not load feedback records on Home.
 
-Private is the default. Keep the audience visible beside the form and name the action on the submit button. Public posts appear immediately. Students can jump to suggestions on phones. Wider screens place the form and the board side by side.
+New feedback is public. Label the button “Post publicly” and remind people to leave out personal details. Posts appear immediately. Students can jump to suggestions on phones. Wider screens place the form and the board side by side.
 
-The private moderator link opens an inbox and a separate public board. Require confirmation before removing a message. Leave the moderation key out of the address bar and browser storage.
+The private link opens the public board with controls after the server checks the key. Restrict status labels and the private archive to that view. Require confirmation before removing a message. Leave the moderation key out of the address bar and browser storage.
 
 ## Useful Links
 
@@ -122,7 +121,7 @@ Instagram                         App Store | Google Play
        @handle             [date] SIT Timetable Grabber
 ```
 
-The standalone MediHub service stays grey until direct access is available. Useful Links provides downloads and guidance only.
+MediHub downloads and guidance are in Useful Links. Campus Facilities is the only coming-soon card in Services.
 
 Search results open the matching section. The community column stays in view beside longer guides when the desktop window is tall enough. The illustrated plane moves towards Punggol Coast on focus or press. Keep the Chrome Web Store and IN4SIT links above the timetable guide. Its four numbered steps match the labels in the diagram.
 
@@ -130,9 +129,9 @@ Search results open the matching section. The community column stays in view bes
 
 Show available services first. Keep spaces between words in service names and preserve the spelling of brands such as xSiTe and ReadyTalent.
 
-Students can open a club profile from the card or go straight to Instagram through the club logo. Keep the Instagram mark on the logo so the two destinations are clear. Show one column of cards on phones. List the types in SIT's order and group student management committees by programme cluster.
+Every listing opens a OneSIT profile. On featured cards and profiles, a social icon on the logo indicates a direct link to that account. Keep unverified accounts out of the links. Use initials if no logo is available. Show one column of featured cards on phones. List the types in SIT's order and group student management committees by programme cluster.
 
-Keep the club’s purpose and current links together. IEEE and CDM show a dated activity above their committee. Show whole introduction images at their original proportions, with the name, role and programme in readable text below.
+Keep the club’s purpose and current links together. Show a dated activity where available. Start the AY25/26 EXCO list immediately below its heading. Keep each introduction image at its original proportions. Show published names, roles and courses next to the matching cover. Group members from the same post under one image.
 
 Vanguard shows its AY26/27 programme beside the room photo, followed by four event photos in reading order. Keep the groups in full view, stack the photos on phones and open larger copies on request. Vanguard has no committee section.
 

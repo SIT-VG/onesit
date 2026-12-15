@@ -20,9 +20,6 @@ test("Services places inactive cards last and opens the directory on demand", as
     "Useful Links",
     "Find Your Tribe",
     "Support & Financial Aid",
-    "Cates",
-    "Wholesome",
-    "MediHub",
     "Campus Facilities",
   ]);
   await expect(page.locator(".service-soon a, .service-soon button")).toHaveCount(0);
@@ -135,6 +132,7 @@ test("directory search respects sports groups, handles and programme clusters", 
   await expect(page.locator(".tribe-list h4")).toHaveText("Business, Communication and Design");
   await page.locator(".tribe-list a").click();
   await expect(page.locator("#exco")).toHaveText("AY25/26 EXCO");
+  await expect(page.locator("#exco + ul")).toHaveCount(1);
   await expect(page.locator(".tribe-exco li")).toHaveCount(10);
   await expect(page.locator(".tribe-links a")).toHaveText(["@sit_cdm"]);
   await expect(page.locator(".tribe-exco li").first().locator("a")).toHaveAttribute(
@@ -166,6 +164,7 @@ test("IEEE profile shows its own links and individual slides from the committee 
   await expect(page.locator(".tribe-links a")).toHaveText(["@ieee.sit", "Telegram"]);
   await page.reload();
   await expect(page.locator("#exco")).toHaveText("AY25/26 EXCO");
+  await expect(page.locator("#exco + ul")).toHaveCount(1);
   await expect(page.locator(".tribe-exco li")).toHaveCount(5);
   await expect(page.locator(".tribe-exco li").last().locator("a")).toHaveAttribute(
     "href",
@@ -177,4 +176,37 @@ test("IEEE profile shows its own links and individual slides from the committee 
   await expect(
     page.locator("main a[target=_blank]:not([rel='noopener noreferrer'])"),
   ).toHaveCount(0);
+});
+
+test("all listings link to local profiles and shared teams keep both categories", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto(directory);
+  await expect(page.locator(".tribe-list a[href^='/find-your-tribe/']")).toHaveCount(163);
+  const search = page.getByRole("searchbox");
+  await search.fill("bowling");
+  await expect(page.locator(".tribe-list a")).toHaveCount(2);
+  await page.locator(".tribe-list a").last().click();
+  await expect(page).toHaveURL(/\/find-your-tribe\/bowling$/);
+  await expect(page.locator(".tribe-type")).toHaveText("Varsity Teams · Sports Clubs");
+  await expect(page.locator(".tribe-logo")).toHaveAttribute("href", "https://www.instagram.com/sitbowlingclub/");
+  await expect(page.locator("#exco + ul li")).toHaveCount(7);
+  await expect(page.locator(".tribe-exco li").first()).toContainText("Physiotherapy");
+  await page.reload();
+  await expect(page.locator(".tribe-exco li")).toHaveCount(7);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("shared committee covers, club links and directory-only profiles", async ({ page }) => {
+  await page.goto(directory + "/reading");
+  await expect(page.locator(".tribe-exco img")).toHaveCount(1);
+  await expect(page.locator(".tribe-exco h3")).toHaveText(["Jeevan", "Naeema", "Jernin", "Zi Siang"]);
+  await page.goto(directory + "/dikir-barat");
+  await expect(page.locator(".tribe-links a")).toHaveText(["@sitdikirbarat", "Telegram", "Linktree", "Registration form"]);
+  await expect(page.locator(".tribe-exco")).toHaveCount(0);
+  await page.goto(directory + "/mechanical-engineering-smc");
+  await expect(page.locator(".tribe-logo")).toHaveAttribute("href", "https://www.linkedin.com/company/sitmecsmc");
+  await page.goto(directory + "/infrastructure-system-engineering-smc");
+  await expect(page.locator(".tribe-initials")).toHaveText("ISE");
+  await expect(page.getByRole("link", { name: "SIT club directory" })).toBeVisible();
+  await expect(page.locator("a[href*='instagram.com']")).toHaveCount(0);
 });

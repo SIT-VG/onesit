@@ -7,7 +7,7 @@ const axe=await fs.readFile(require.resolve('axe-core/axe.min.js'),'utf8');
 const browser=await chromium.launch();
 const report={pages:[],coldLoads:[]};
 await fs.mkdir('.shots/mobile-final',{recursive:true});
-for(const route of ['/','/services','/academic-calendar','/useful-links','/support',...Object.keys(tribePages),'/events','/more','/about','/coming-soon','/tools/newsletter','/404']){
+for(const route of ['/','/services','/academic-calendar','/useful-links','/support',...Object.keys(tribePages),'/events','/more','/about','/tools/newsletter','/404']){
   const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));

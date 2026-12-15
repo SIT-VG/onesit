@@ -11,9 +11,7 @@ test("Useful Links is searchable and can be saved as a local shortcut", async ({
     await search.fill(term);
     await expect(links).toHaveAttribute("href", "/useful-links#" + term.toLowerCase());
   }
-  const comingSoon = page.locator(".service-soon").filter({ hasText: "MediHub" });
-  await expect(comingSoon).toContainText("Coming soon");
-  await expect(comingSoon.locator("a,button")).toHaveCount(0);
+  await expect(page.locator(".service-grid h3")).toHaveText(["Useful Links"]);
   await page.getByRole("button", { name: "Add Useful Links to favourites" }).click();
   await page.goto("/");
   const shortcut = page.getByRole("link", { name: "Useful Links", exact: true });

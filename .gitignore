@@ -12,6 +12,8 @@ playwright-report/
 *.msg
 *.eml
 private/
+feedback-moderator.html
+*.dpapi
 drafts/
 supabase/.temp/
 supabase/.branches/

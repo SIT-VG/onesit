@@ -5,7 +5,7 @@ const origin = (
   process.env.VITE_SITE_URL || "https://onesit.app"
 ).replace(/\/$/, "");
 const tribes = Object.keys(tribePages);
-const routes = ["/", "/services", "/feedback", "/academic-calendar", "/transport", "/useful-links", "/support", ...tribes, "/events", "/more", "/about", "/coming-soon"];
+const routes = ["/", "/services", "/feedback", "/academic-calendar", "/transport", "/useful-links", "/support", ...tribes, "/events", "/more", "/about"];
 await fs.writeFile(
   "dist/robots.txt",
   `User-agent: *\nAllow: /\nDisallow: /tools/\nSitemap: ${origin}/sitemap.xml\n`,

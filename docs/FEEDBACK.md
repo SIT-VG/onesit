@@ -2,14 +2,14 @@
 
 Students use [onesit.app/feedback](https://onesit.app/feedback). Share that address or the [QR code](media/feedback-qr.svg). No account is required.
 
-- Private messages go to the moderator inbox. There is no action to turn a private message into a public one.
+- New feedback is public only. The API rejects private or unspecified audiences, including submissions from older pages. Private messages sent before the switch remain in a restricted archive and cannot be published.
 - Public suggestions appear as soon as the database accepts them. Refresh the list to see new posts. Each browser can upvote a suggestion and undo its vote.
-- Moderators use a private link. It grants access to the private inbox, public suggestions, status changes and removal. Open the link again to resume after exiting or refreshing. Anyone who has it can moderate, so keep it in a private location. Never put it in commits, issues or shared screenshots.
-- Statuses are New, Under Review, In Progress and Resolved. Removing an entry also removes its votes. Changing a status does not remove the entry.
+- Moderators use a private link. The link opens the live feedback page and shows the public board first. The server checks the key before showing controls for status changes, removal and the private archive. Open the link again to resume after exiting or refreshing. Anyone who has it can moderate, so keep it in a private location. Never put it in commits, issues or shared screenshots.
+- Only the moderator view shows statuses. They are New, Under Review, In Progress and Resolved. Removing an entry also removes its votes. Changing a status does not remove the entry.
 
 ## Contributing
 
-Run `npm run check` and the [browser tests](SETUP.md). The feedback tests use synthetic data. No contributor needs production credentials. The local static preview can display the form, but it cannot store messages. The form keeps the draft if a request fails.
+Run `npm run check` and the [browser tests](SETUP.md). The feedback tests use synthetic data. No contributor needs production credentials. If the local preview has no feedback API, it offers a link to the live board. The preview never forwards drafts to production. On the live board, the form keeps the draft if a request fails.
 
 The page lives in `src/pages/Feedback.tsx`. Only this page loads the feedback API. The Node function in `api/feedback.js` checks requests and passes an explicit set of fields to Supabase. Pending edits to categories or statuses must match both `src/data/feedback.json` and the database constraints.
 
@@ -30,6 +30,6 @@ Set the Vercel production secret `FEEDBACK_CONFIG` to a JSON object with `url` (
 1. The database credential uses the input `database:v1`. Store only the SHA-256 digest of the resulting hex string in the single `feedback.settings.key_hash` row as binary data.
 2. The moderator link uses the input `moderator:v1`. Append the resulting hex string to the private link fragment `/feedback#moderate=`. The browser removes the fragment on opening and keeps access in memory. The server verifies the key for each privileged request.
 3. If a link is compromised, rotate the secret and replace the database digest. Redeploy and replace the moderator link. Rotating the secret also changes the vote hashes, so old votes remain counted but cannot be undone using the old browser codes.
-4. Verify an unsigned private list request fails, the moderator link opens the inbox and a synthetic private message never appears on the public list. Remove synthetic entries after testing.
+4. Use synthetic data locally to verify that unsigned private reads and private submissions fail, the moderator link opens the public board and archived messages stay off the public list.
 
 The Supabase free plan can pause an inactive project. If the API returns a service error, check project availability and confirm the production deployment and database have matching credentials. Never log request bodies or access keys.

@@ -857,27 +857,6 @@ main:focus {
   height: 14px;
   transition: transform 0.16s var(--ease);
 }
-.roadmap-note {
-  display: flex;
-  gap: 20px;
-  border-top: 1px solid var(--line);
-  margin-top: 35px;
-  padding-top: 32px;
-  max-width: 650px;
-}
-.roadmap-note > svg {
-  color: var(--red);
-}
-.roadmap-note p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.75;
-  margin-top: 12px;
-}
-.roadmap-note .text-link {
-  color: var(--red);
-  margin-top: 10px;
-}
 .about-brand {
   margin-top: 8px;
   margin-bottom: 32px;
@@ -1432,12 +1411,6 @@ main:focus {
   .toast {
     bottom: calc(85px + env(safe-area-inset-bottom));
     font-size: 12px;
-  }
-  .roadmap-note {
-    gap: 14px;
-  }
-  .roadmap-note p {
-    font-size: 14px;
   }
 }
 @media (max-width: 359px) {

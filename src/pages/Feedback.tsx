@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { Icon } from "../components/Icon";
 import options from "../data/feedback.json";
+import { site } from "../data/site";
 import "./feedback.css";
 
 type Audience = "private" | "public";
@@ -9,10 +10,11 @@ type Entry = {
   message: string;
   category: string;
   created_at: string;
-  status: string;
+  status?: string;
   votes: number;
 };
 type Page = { entries: Entry[]; more: boolean };
+class StaticPreview extends Error {}
 
 async function send<T>(data: Record<string, unknown>, moderator = ""): Promise<T> {
   const response = await fetch("/api/feedback", {
@@ -30,21 +32,29 @@ async function send<T>(data: Record<string, unknown>, moderator = ""): Promise<T
   if (response?.status === 429)
     throw Error("Too many requests from this network. Try again in 10 minutes.");
   if (response?.status === 403)
-    throw Error("Access denied. Reopen your private moderator link.");
-  if (response?.status === 404) throw Error("This item is unavailable. Refresh the list.");
-  if (!response?.ok || !response.headers.get("content-type")?.includes("application/json"))
+    throw Error("Access denied. Reopen the feedback page and try again.");
+  const json = response?.headers.get("content-type")?.includes("application/json");
+  if (response?.status === 404 && json && data.id) {
+    const error = await response.json().catch(() => null);
+    if (error?.error === "missing")
+      throw Error("This suggestion has been removed. Refresh the list.");
+  }
+  if (
+    data.op === "list" && !moderator && response && !json &&
+    (response.status === 404 || response.ok) &&
+    ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
+  ) throw new StaticPreview();
+  if (!response?.ok || !json)
     throw Error("Feedback is unavailable. Please try again later.");
   return response.json();
 }
 
 function Compose({ published }: { published: () => void }) {
-  const [audience, setAudience] = useState<Audience>("private");
   const [category, setCategory] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const isPublic = audience === "public";
 
   return (
     <section class="fb-compose" aria-labelledby="share">
@@ -63,16 +73,11 @@ function Compose({ published }: { published: () => void }) {
           setNotice("");
           const website = new FormData(event.currentTarget).get("website");
           try {
-            await send({ op: "post", audience, category, message, website });
+            await send({ op: "post", audience: "public", category, message, website });
             setMessage("");
             setCategory("");
-            setAudience("private");
-            setNotice(
-              isPublic
-                ? "Your suggestion is now public."
-                : "Sent privately to the OneSIT moderators.",
-            );
-            if (isPublic) published();
+            setNotice("Your suggestion is now public.");
+            published();
           } catch (e) {
             setError((e as Error).message);
           } finally {
@@ -81,30 +86,7 @@ function Compose({ published }: { published: () => void }) {
         }}
       >
         <fieldset disabled={busy}>
-          <legend class="sr-only">Who can read this?</legend>
-          <div class="fb-switch">
-            {(["private", "public"] as const).map((choice) => (
-              <label key={choice}>
-                <input
-                  class="sr-only"
-                  type="radio"
-                  name="audience"
-                  checked={audience === choice}
-                  value={choice}
-                  onChange={() => setAudience(choice)}
-                />
-                <span>
-                  <Icon name={choice === "private" ? "lock" : "feedback"} />
-                  {choice === "private" ? "Private" : "Public"}
-                </span>
-              </label>
-            ))}
-          </div>
-          <p class="fb-hint" aria-live="polite">
-            {isPublic
-              ? "Anyone can read this as soon as you post it."
-              : "Only OneSIT moderators can read this message."}
-          </p>
+          <legend class="sr-only">Public suggestion</legend>
           <label class="fb-label" for="fb-category">
             Category
           </label>
@@ -134,12 +116,10 @@ function Compose({ published }: { published: () => void }) {
             aria-describedby="fb-safety"
             value={message}
             onInput={(e) => setMessage(e.currentTarget.value)}
-            placeholder={
-              isPublic ? "What would you change on campus?" : "What would you like us to know?"
-            }
+            placeholder="What would you change on campus?"
           />
           <p class="fb-hint" id="fb-safety">
-            Leave out names, student IDs and contact details.
+            Anyone can read your post. Leave out names, student IDs and contact details.
           </p>
           <input
             type="text"
@@ -150,7 +130,7 @@ function Compose({ published }: { published: () => void }) {
             aria-hidden="true"
           />
           <button class="button button-primary full-width" type="submit">
-            {busy ? "Sending…" : isPublic ? "Post publicly" : "Send privately"}{" "}
+            {busy ? "Posting…" : "Post publicly"}{" "}
             <Icon name="arrow" />
           </button>
         </fieldset>
@@ -162,21 +142,6 @@ function Compose({ published }: { published: () => void }) {
           </p>
         )}
       </form>
-      <details class="fb-privacy">
-        <summary>How privacy and voting work</summary>
-        <p>
-          No sign-in is needed. Moderators see the message, category, time and status. Messages
-          stay in Supabase until a moderator removes them.
-        </p>
-        <p>
-          The hosting services process connection data. To limit spam, OneSIT uses a temporary
-          code based on your network address. The message record contains no IP address.
-        </p>
-        <p>
-          Each vote uses a separate random code saved in this browser. Clearing browser data
-          removes the option to undo your vote.
-        </p>
-      </details>
     </section>
   );
 }
@@ -305,7 +270,17 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Singapore",
 });
 
-function Board({ token, audience }: { token: string; audience: Audience }) {
+function Board({
+  token,
+  audience,
+  onVerified,
+  onPreview,
+}: {
+  token: string;
+  audience: Audience;
+  onVerified: (verified: boolean) => void;
+  onPreview: (preview: boolean) => void;
+}) {
   const [page, setPage] = useState<Page>();
   const [offset, setOffset] = useState(0);
   const [update, setUpdate] = useState(0);
@@ -321,11 +296,14 @@ function Board({ token, audience }: { token: string; audience: Audience }) {
     send<Page>({ op: "list", audience, offset }, token)
       .then((data) => {
         if (!current) return;
+        // A signed list request only succeeds after the server validates the link.
+        if (token) onVerified(true);
         if (offset && !data.entries.length) setOffset(offset - 20);
         else setPage(data);
       })
       .catch((e) => {
         if (current) {
+          if (e instanceof StaticPreview) return onPreview(true);
           setError(e.message);
           setPage(undefined);
         }
@@ -336,7 +314,7 @@ function Board({ token, audience }: { token: string; audience: Audience }) {
     return () => {
       current = false;
     };
-  }, [token, audience, offset, update]);
+  }, [token, audience, offset, update, onVerified, onPreview]);
 
   function move(next: number) {
     setOffset(next);
@@ -346,7 +324,7 @@ function Board({ token, audience }: { token: string; audience: Audience }) {
     <section class="fb-board" aria-labelledby="fb-board-title">
       <div class="fb-heading">
         <h2 id="fb-board-title" tabIndex={-1} ref={heading}>
-          {privateView ? "Private inbox" : "Public suggestions"}
+          {privateView ? "Private archive" : "Public suggestions"}
         </h2>
         <button
           class="fb-reload"
@@ -362,11 +340,11 @@ function Board({ token, audience }: { token: string; audience: Audience }) {
       {page && !page.entries.length && (
         <div class="fb-empty">
           <Icon name={privateView ? "lock" : "feedback"} width="34" height="34" />
-          <h3>{privateView ? "Your inbox is empty" : "No public suggestions yet"}</h3>
+          <h3>{privateView ? "No archived messages" : "No public suggestions yet"}</h3>
           <p>
             {privateView
-              ? "Private messages appear here."
-              : "Choose Public to share an idea that other students can upvote."}
+              ? "Only earlier private messages are kept here."
+              : "Be the first to suggest a change."}
           </p>
         </div>
       )}
@@ -377,7 +355,7 @@ function Board({ token, audience }: { token: string; audience: Audience }) {
             <time dateTime={item.created_at}>
               {dateFormat.format(new Date(item.created_at))}
             </time>
-            <span data-status={item.status}>{item.status}</span>
+            {token && <span data-status={item.status}>{item.status}</span>}
           </header>
           <p>{item.message}</p>
           {token ? (
@@ -417,15 +395,18 @@ function Board({ token, audience }: { token: string; audience: Audience }) {
 }
 
 export default function Feedback() {
+  const [preview, setPreview] = useState(false);
   const [token, setToken] = useState("");
+  const [verified, setVerified] = useState(false);
+  const managing = Boolean(token && verified);
   const [audience, setAudience] = useState<Audience>("public");
   const [revision, setRevision] = useState(0);
   useEffect(() => {
     const hash = window.location.hash;
     if (hash.startsWith("#moderate=")) {
       history.replaceState(history.state, "", window.location.pathname);
-      setToken(hash.slice(10));
-      setAudience("private");
+      const key = hash.slice("#moderate=".length);
+      if (/^[a-f0-9]{64}$/.test(key)) setToken(key);
     }
   }, []);
   return (
@@ -434,7 +415,7 @@ export default function Feedback() {
         <a class="back-link" href="/">
           <Icon name="back" /> Home
         </a>
-        {!token && (
+        {!managing && !preview && (
           <a class="back-link fb-jump" href="#fb-board-title">
             View suggestions <Icon name="arrow" />
           </a>
@@ -442,37 +423,55 @@ export default function Feedback() {
       </div>
       <header class="page-heading">
         <div>
-          <h1>{token ? "Feedback moderation" : "Anonymous feedback"}</h1>
+          <h1>{managing ? "Feedback moderation" : "Anonymous feedback"}</h1>
         </div>
-        {token && (
+        {managing && (
           <button
             class="button button-outline"
             onClick={() => {
               setAudience("public");
               setToken("");
+              setVerified(false);
             }}
           >
             Exit moderation
           </button>
         )}
       </header>
-      {token && (
+      {managing && (
         <div class="fb-switch fb-tabs">
-          {(["private", "public"] as const).map((value) => (
+          {(["public", "private"] as const).map((value) => (
             <button
               key={value}
               aria-pressed={audience === value}
               onClick={() => setAudience(value)}
             >
-              {value === "private" ? "Private inbox" : "Public suggestions"}
+              {value === "private" ? "Private archive" : "Public suggestions"}
             </button>
           ))}
         </div>
       )}
-      <div class={token ? "fb-moderation" : "fb-layout"}>
-        {!token && <Compose published={() => setRevision((n) => n + 1)} />}
-        <Board key={audience + Boolean(token) + revision} audience={audience} token={token} />
-      </div>
+      {preview ? (
+        <section class="fb-empty" aria-labelledby="fb-board-title">
+          <Icon name="feedback" width="34" height="34" />
+          <h2 id="fb-board-title">Public suggestions</h2>
+          <p>This is a local preview. Open OneSIT to read, post or upvote suggestions on the live board.</p>
+          <a class="button button-primary" href={site.url + site.feedback} target="_blank" rel="noopener noreferrer">
+            Open live feedback
+          </a>
+        </section>
+      ) : (
+        <div class={managing ? "fb-moderation" : "fb-layout"}>
+          {!managing && <Compose published={() => setRevision((n) => n + 1)} />}
+          <Board
+            key={audience + Boolean(token) + revision}
+            audience={audience}
+            token={token}
+            onVerified={setVerified}
+            onPreview={setPreview}
+          />
+        </div>
+      )}
     </div>
   );
 }

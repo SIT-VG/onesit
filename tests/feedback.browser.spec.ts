@@ -10,7 +10,7 @@ const example = {
   votes: 2,
 };
 
-test("Home opens anonymous feedback, defaults to private and posts public suggestions immediately", async ({
+test("Home opens public-only feedback and suggestions appear immediately", async ({
   page,
 }) => {
   const posts: (typeof example)[] = [];
@@ -18,7 +18,9 @@ test("Home opens anonymous feedback, defaults to private and posts public sugges
   await page.setViewportSize({ width: 320, height: 810 });
   await page.route("**/api/feedback", async (route) => {
     const input = route.request().postDataJSON();
+    expect(route.request().headers().authorization).toBeUndefined();
     if (input.op === "post") {
+      expect(input.audience).toBe("public");
       posts.push({ ...example, ...input, id: "synthetic-" + posts.length });
       return route.fulfill({ json: { ok: true } });
     }
@@ -30,7 +32,7 @@ test("Home opens anonymous feedback, defaults to private and posts public sugges
     expect(input.audience).toBe("public");
     return route.fulfill({
       json: {
-        entries: [...posts.filter((p) => p.audience === "public"), example],
+        entries: [...posts, example],
         more: false,
       },
     });
@@ -39,24 +41,21 @@ test("Home opens anonymous feedback, defaults to private and posts public sugges
   const link = page.getByRole("link", { name: /Anonymous feedback/ });
   await expect(link).toHaveAttribute("href", "/feedback");
   await link.press("Enter");
-  await expect(page.getByRole("radio", { name: "Private" })).toBeChecked();
-  await page.getByLabel("Category").selectOption("Facilities");
-  await page.locator("textarea").fill("A private test message");
-  await page.getByRole("button", { name: "Send privately" }).click();
-  await expect(page.locator("form").getByRole("status")).toContainText("Sent privately");
-  expect(posts[0].audience).toBe("private");
+  await expect(page.getByRole("radio")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/private|moderat|how privacy and voting work/i);
+  await expect(page.locator(".fb-hint")).toContainText("Anyone can read your post");
   await expect(page.locator("article")).toHaveCount(1);
-  await page.getByText("Public", { exact: true }).click();
-  await expect(page.locator(".fb-hint").first()).toContainText("as soon as you post");
+  await expect(page.locator("[data-status]")).toHaveCount(0);
   await page.getByLabel("Category").selectOption("Student life");
   await page.locator("textarea").fill("More study spaces <b>please</b>");
   await page.getByRole("button", { name: "Post publicly" }).click();
   await expect(page.locator("article").first()).toContainText(
     "More study spaces <b>please</b>",
   );
-  await expect(page.getByRole("radio", { name: "Private" })).toBeChecked();
+  await expect(page.locator("form").getByRole("status")).toHaveText("Your suggestion is now public.");
+  await expect(page.locator("textarea")).toHaveValue("");
+  expect(posts).toHaveLength(1);
   await expect(page.locator("article")).toHaveCount(2);
-  await expect(page.locator("main")).not.toContainText("A private test message");
   const vote = page.locator(".fb-vote").last();
   await vote.click();
   await expect(vote).toHaveText("Upvoted 3");
@@ -98,6 +97,9 @@ test("the private link is removed from the address and only authorises this view
     });
   });
   await page.goto("/feedback#moderate=" + token);
+  await expect(page.getByRole("button", { name: "Public suggestions" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("article")).toContainText(example.message);
+  await page.getByRole("button", { name: "Private archive" }).click();
   await expect(page.locator("article")).toContainText("Only for moderators");
   expect(page.url()).not.toContain(token);
   expect(
@@ -111,8 +113,50 @@ test("the private link is removed from the address and only authorises this view
   await page.getByRole("button", { name: "Confirm removal" }).click();
   await expect(page.locator("article")).toHaveCount(0);
   await page.getByRole("button", { name: "Exit moderation" }).click();
-  await expect(page.getByRole("button", { name: "Send privately" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Private inbox" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Post publicly" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Private archive" })).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/private|moderat/i);
+});
+
+test("an invalid link cannot open the management view", async ({ page }) => {
+  await page.route("**/api/feedback", (route) => route.request().headers().authorization
+    ? route.fulfill({ status: 403, json: {} })
+    : route.fulfill({ json: { entries: [], more: false } }));
+  await page.goto("/feedback#moderate=" + "e".repeat(64));
+  await expect(page.getByRole("alert")).toContainText("Access denied");
+  await expect(page.locator("main")).not.toContainText(/private|moderat/i);
+  await expect(page.locator(".fb-controls, .fb-tabs")).toHaveCount(0);
+  expect(page.url()).not.toContain("#moderate");
+});
+
+test("a static preview links to live feedback when the endpoint is absent", async ({ page }) => {
+  await page.route("**/api/feedback", (route) =>
+    route.fulfill({ status: 404, contentType: "text/html", body: "Page not found" }),
+  );
+  await page.goto("/feedback");
+  await expect(page.getByRole("link", { name: "Open live feedback" })).toHaveAttribute(
+    "href", "https://onesit.app/feedback",
+  );
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Post publicly" })).toHaveCount(0);
+});
+
+test("only a missing suggestion gets the removal message", async ({ page }) => {
+  let first = true;
+  await page.route("**/api/feedback", (route) => {
+    if (first) {
+      first = false;
+      return route.fulfill({ status: 404, json: { error: "not_found" } });
+    }
+    return route.request().postDataJSON().op === "list"
+      ? route.fulfill({ json: { entries: [example], more: false } })
+      : route.fulfill({ status: 404, json: { error: "missing" } });
+  });
+  await page.goto("/feedback");
+  await expect(page.getByRole("alert")).toContainText("Feedback is unavailable");
+  await page.getByRole("button", { name: "Refresh messages" }).click();
+  await page.locator(".fb-vote").click();
+  await expect(page.getByRole("alert")).toContainText("This suggestion has been removed");
 });
 
 test("rate limits leave the draft intact", async ({ page }) => {
@@ -124,7 +168,7 @@ test("rate limits leave the draft intact", async ({ page }) => {
   await page.goto("/feedback");
   await page.getByLabel("Category").selectOption("Other");
   await page.locator("textarea").fill("Keep this draft");
-  await page.getByRole("button", { name: "Send privately" }).click();
+  await page.getByRole("button", { name: "Post publicly" }).click();
   await expect(page.getByRole("alert")).toContainText("10 minutes");
   await expect(page.locator("textarea")).toHaveValue("Keep this draft");
 });

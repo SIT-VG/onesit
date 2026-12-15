@@ -43,10 +43,11 @@ async function call(input: object, token?: string) {
 it("requires a moderator capability for private reads, removals and status updates", async () => {
   for (const input of [
     { op: "list", audience: "private" },
+    { op: "list", audience: "public" },
     { op: "delete", id },
     { op: "status", id, status: "Resolved" },
   ]) {
-    expect((await call(input)).status).toBe(403);
+    if (input.audience !== "public") expect((await call(input)).status).toBe(403);
     expect((await call(input, "e".repeat(64))).status).toBe(403);
   }
   expect(upstream).not.toHaveBeenCalled();
@@ -55,6 +56,24 @@ it("requires a moderator capability for private reads, removals and status updat
   expect(res.status).toBe(200);
   expect(res.headers.get("cache-control")).toContain("no-store");
   expect(upstream.mock.calls[0][1].body).not.toContain(key);
+});
+
+it("rejects private drafts from older clients instead of publishing them", async () => {
+  for (const audience of ["private", undefined]) {
+    const draft = { ...post, category: "Other", audience };
+    expect((await call(draft)).status).toBe(400);
+    expect((await call(draft, key)).status).toBe(400);
+  }
+  expect(upstream).not.toHaveBeenCalled();
+});
+
+it("keeps internal status fields out of the student board", async () => {
+  const fields = { id, category: "Other", message: "Example", votes: 4, created_at: "2026-12-01" };
+  const entry = { ...fields, status: "Under Review", audience: "public" };
+  const list = { op: "list", audience: "public" };
+  upstream.mockImplementation(() => Response.json([entry]));
+  expect(await (await call(list)).json()).toEqual({ entries: [fields], more: false });
+  expect(await (await call(list, key)).json()).toEqual({ entries: [entry], more: false });
 });
 
 it("checks the audience, category, message and spam field before writing", async () => {

@@ -60,7 +60,6 @@
   background: #efedf0;
   gap: 4px;
 }
-.fb-switch label span,
 .fb-switch button,
 .fb-reload {
   display: flex;
@@ -74,22 +73,13 @@
   border-radius: 9px;
   background: transparent;
 }
-.fb-switch input:checked + span,
 .fb-switch button[aria-pressed="true"] {
   background: white;
   color: #af1b2c;
   box-shadow: 0 1px 3px #22182216;
 }
-.fb-switch input:focus-visible + span {
-  outline: 3px solid #9c2338;
-  outline-offset: 1px;
-}
-.fb-switch svg {
-  width: 17px;
-}
 .fb-hint,
-.fb-empty p,
-.fb-privacy p {
+.fb-empty p {
   color: #5e5b62;
   font-size: 14px;
   margin-top: 9px;
@@ -101,8 +91,11 @@
 }
 .fb-label {
   font-weight: 600;
-  margin: 19px 0 7px;
+  margin: 0 0 7px;
   font-size: 14px;
+}
+.feedback select + .fb-label {
+  margin-top: 19px;
 }
 .fb-label span {
   font-weight: 400;
@@ -134,19 +127,10 @@
   width: 1px;
   height: 1px;
 }
-.fb-compose .button {
+.fb-compose .button,
+.fb-empty .button {
   margin-top: 18px;
   font-size: 15px;
-}
-.fb-privacy {
-  margin-top: 12px;
-}
-.fb-privacy summary {
-  cursor: pointer;
-  min-height: 44px;
-  padding: 12px 0 8px;
-  font-weight: 600;
-  font-size: 14px;
 }
 .feedback [role="alert"],
 .fb-success {
@@ -252,8 +236,7 @@
 }
 @media (hover: hover) {
   .fb-vote:hover,
-  .fb-reload:hover,
-  .fb-privacy summary:hover {
+  .fb-reload:hover {
     color: #a31c2f;
   }
 }
@@ -273,7 +256,6 @@
   .fb-entry [data-status] {
     margin-left: 0;
   }
-  .fb-switch label span,
   .fb-switch button {
     font-size: 13px;
   }

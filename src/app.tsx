@@ -19,7 +19,7 @@ import { CampusDock } from "./components/CampusDock";
 import { useRouteTransition } from "./lib/route-transition";
 import { ServiceCard } from "./components/ServiceCard";
 import { NewsletterCatalogue } from "./components/NewsletterCatalogue";
-import { services, categories, searchServices } from "./data/services";
+import { categories, searchServices } from "./data/services";
 import { calendarVerified } from "./data/calendar";
 import { pageMeta, site, tribeRoutes } from "./data/site";
 import {
@@ -79,7 +79,7 @@ function Navigation() {
             (item.href === "/services" &&
               (["/academic-calendar", "/transport", "/useful-links", "/support"].includes(path) || tribeRoutes.includes(path))) ||
             (item.href === "/more" &&
-              ["/about", "/coming-soon", "/tools/newsletter"].includes(path))
+              ["/about", "/tools/newsletter"].includes(path))
               ? "active"
               : ""
           }
@@ -95,6 +95,7 @@ function Navigation() {
 function Shell() {
   const location = useLocation();
   useRouteTransition(location.route);
+  const tribePath = location.path.replace(/\/$/, "");
   const [preferences, setPreferences] =
     useState<Preferences>(initialPreferences);
   const [now, setNow] = useState<Date | null>(null);
@@ -197,13 +198,10 @@ function Shell() {
                 <Route path="/transport" component={Transport} />
                 <Route path="/useful-links" component={UsefulLinks} />
                 <Route path="/support" component={Support} />
-                {tribeRoutes.map((path) => (
-                  <Route key={path} path={path} component={Tribes} />
-                ))}
+                {tribeRoutes.includes(tribePath) && <Route path={tribePath} component={Tribes} />}
                 <Route path="/events" component={Events} />
                 <Route path="/more" component={More} />
                 <Route path="/about" component={About} />
-                <Route path="/coming-soon" component={ComingSoon} />
                 <Route path="/tools/newsletter" component={Newsletter} />
                 <Route default component={NotFound} />
               </Router>
@@ -494,11 +492,6 @@ function More() {
         )}
       </section>
       <div class="more-links">
-        <a href="/coming-soon">
-          <Icon name="grid" />
-          <span>Coming soon</span>
-          <Icon name="chevron" />
-        </a>
         <a href="/about">
           <Icon name="heart" />
           <span>About OneSIT</span>
@@ -510,46 +503,6 @@ function More() {
           <Icon name="external" />
         </a>
       </div>
-    </div>
-  );
-}
-function ComingSoon() {
-  return (
-    <div class="page">
-      <a class="back-link" href="/services">
-        <Icon name="back" />
-        All services
-      </a>
-      <PageHeading
-        title="More campus, less searching."
-        description="These services are on the list. They are not available in OneSIT yet."
-      />
-      <h2 class="sr-only">Service directory</h2>
-      <div class="service-grid">
-        {services
-          .filter((s) => s.status === "soon")
-          .map((service) => (
-            <ServiceCard service={service} />
-          ))}
-      </div>
-      <section class="roadmap-note">
-        <Icon name="code" />
-        <div>
-          <h2>Help shape what comes next.</h2>
-          <p>
-            Room photos, lectorial codes, board game lists, printing points and
-            community tools all start with accurate local knowledge.
-          </p>
-          <a
-            href={`${site.repository}/issues`}
-            class="text-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Suggest a feature <Icon name="external" />
-          </a>
-        </div>
-      </section>
     </div>
   );
 }
@@ -568,6 +521,26 @@ function About() {
         Campus services, academic dates and student events. Together, in one
         place.
       </p>
+      <section class="about-section">
+        <span class="about-symbol">
+          <Icon name="feedback" />
+        </span>
+        <div>
+          <h2>Have an idea for OneSIT?</h2>
+          <p>
+            Tell us what would help you on campus. You can also share a useful
+            resource, such as a map of printing points.
+          </p>
+          <a
+            class="text-link"
+            href={`${site.repository}/issues/new?template=feature.yml`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Suggest a feature on GitHub <Icon name="external" />
+          </a>
+        </div>
+      </section>
       <section class="about-section">
         <span class="about-symbol">
           <Icon name="code" />
@@ -593,8 +566,7 @@ function About() {
         School websites and third-party services have their own terms and
         privacy policies. OneSIT stores personal settings in your browser and
         does not collect your school credentials. The transport screen requests
-        bus estimates from ArriveLah. Feedback messages are stored in Supabase.
-        Private messages go to OneSIT moderators. Public suggestions appear immediately.
+        bus estimates from ArriveLah. Feedback appears on the public board as soon as you post it.
       </p>
     </div>
   );

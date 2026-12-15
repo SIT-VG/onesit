@@ -4,6 +4,10 @@
 test-results
 playwright-report
 private
+**/feedback-moderator.html
+**/*.dpapi
+.env*
+*.log
 drafts
 assets/brand/concepts
 **/*.msg

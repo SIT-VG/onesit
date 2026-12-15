@@ -15,7 +15,7 @@ export const pageMeta: Record<string, { title: string; description: string }> =
     "/": { title: "Your campus companion", description: site.description },
     "/feedback": {
       title: "Anonymous Feedback",
-      description: "Send a private message to OneSIT moderators or post a public suggestion and vote on ideas from other students.",
+      description: "Share a public suggestion anonymously and explore other students’ ideas.",
     },
     "/services": {
       title: "Services",
@@ -54,12 +54,7 @@ export const pageMeta: Record<string, { title: string; description: string }> =
     "/about": {
       title: "About OneSIT",
       description:
-        "An open-source companion for campus services, academic dates and student events. Not affiliated with SIT.",
-    },
-    "/coming-soon": {
-      title: "Coming soon",
-      description:
-        "Food ordering, direct healthcare access and campus facilities on the OneSIT roadmap.",
+        "Learn about OneSIT, suggest a feature or contribute to the app on GitHub. Not affiliated with SIT.",
     },
     "/tools/newsletter": {
       title: "Newsletter review",

@@ -29,22 +29,11 @@ const icons = {
     "#3f6e61",
     "M6 13h24v17H6zm7 0V8h10v5M6 21h24m-14-3h4v6h-4z",
   ],
-  cates: [
-    "#fff0df",
-    "#d77a26",
-    "M26 12a11 11 0 1 0 0 13M11 10v8m5-10v10m-5-4h5m-3 4v10",
-  ],
-  food: [
-    "#f5ede1",
-    "#9b763a",
-    "M8 7v10m5-10v10M8 12h5m-3 5v13m15-23c-8 3-8 14 0 13V7m0 13v10",
-  ],
   transport: [
     "#f1eaf7",
     "#82529f",
     "M10 6h16v20H10zm0 12h16m-13 5h1m8 0h1M13 26l-4 5m14-5 4 5M15 10h6",
   ],
-  health: ["#eaf1f3", "#457c8d", "M14 7h8v7h7v8h-7v7h-8v-7H7v-8h7z"],
   support: [
     "#e3f2ed",
     "#247264",

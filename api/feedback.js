@@ -55,8 +55,9 @@ async function handle(request, { secret, url, publishableKey }) {
       return invalid();
     payload = { audience, offset };
   } else if (op === "post") {
+    // Reject old private forms. Never turn a private draft into a public post.
     if (
-      !["private", "public"].includes(audience) ||
+      audience !== "public" ||
       !options.categories.includes(category) ||
       typeof message !== "string" ||
       !message.trim() ||
@@ -103,7 +104,17 @@ async function handle(request, { secret, url, publishableKey }) {
   const data = await result.json();
   if (data.error === "limited") return reply(429, data);
   if (data.error === "missing") return reply(404, data);
-  if (op === "list") return reply(200, { entries: data.slice(0, 20), more: data.length > 20 });
+  if (op === "list") {
+    const entries = data.slice(0, 20);
+    return reply(200, {
+      entries: auth
+        ? entries
+        : entries.map(({ id, category, message, created_at, votes }) => ({
+            id, category, message, created_at, votes,
+          })),
+      more: data.length > 20,
+    });
+  }
   return reply(200, data);
 }
 

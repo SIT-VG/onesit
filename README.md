@@ -14,22 +14,22 @@ Not affiliated with SIT.
 </div>
 
 <p align="center">
-  <a href="docs/media/mobile-home.png"><img src="docs/media/mobile-home.png" width="31%" alt="Home with the academic week, assessment countdown and favourite shortcuts" /></a>
+  <a href="docs/media/mobile-home.png"><img src="docs/media/mobile-home.png" width="31%" alt="Home with the academic week, days left in the trimester break and favourite shortcuts" /></a>
   <a href="docs/media/mobile-academic-calendar.png"><img src="docs/media/mobile-academic-calendar.png" width="31%" alt="Academic Calendar with trimester dates, breaks and weekly schedules" /></a>
-  <a href="docs/media/mobile-find-your-tribe.png"><img src="docs/media/mobile-find-your-tribe.png" width="31%" alt="Find Your Tribe with three club profiles, search and categories" /></a>
+  <a href="docs/media/mobile-find-your-tribe.png"><img src="docs/media/mobile-find-your-tribe.png" width="31%" alt="Find Your Tribe with featured clubs, search and categories" /></a>
 </p>
 
 ## Features
 
 - Pin IN4SIT, xSiTe, RBS and other [favourite services](https://onesit.app/services) to Home.
-- Check your academic week and [set a countdown](https://onesit.app/more) to assessments or breaks.
+- Track your academic week, upcoming assessments and days left in each break.
 - Compare trimester dates, holidays and SIT traditions in the [Academic Calendar](https://onesit.app/academic-calendar).
 - Browse [events and announcements](https://onesit.app/events) and open registration forms.
-- Search 163 listings by club, programme or Instagram handle in [Find Your Tribe](https://onesit.app/find-your-tribe).
+- Browse 150 club, team and committee profiles in [Find Your Tribe](https://onesit.app/find-your-tribe).
 - Check [Punggol Coast bus arrivals and MRT timings](https://onesit.app/transport).
 - Download [Brightspace Pulse and MediHub](https://onesit.app/useful-links) or learn to export your timetable.
 - Find [counselling, accessibility and financial aid contacts](https://onesit.app/support).
-- Send [private feedback](https://onesit.app/feedback), post public suggestions and upvote ideas.
+- Post [anonymous public feedback](https://onesit.app/feedback) and upvote suggestions.
 
 OneSIT saves your preferences in your browser. No OneSIT account is required.
 

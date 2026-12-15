@@ -1,7 +1,7 @@
 {
   "/find-your-tribe": {
     "title": "Find Your Tribe",
-    "description": "Browse SIT clubs, varsity teams and student committees by type, search by name and find their Instagram pages."
+    "description": "Explore SIT clubs, teams and student committees by type. Find activities, contact links and committee introductions."
   },
   "/find-your-tribe/vanguard": {
     "title": "SIT Vanguard",
@@ -14,5 +14,593 @@
   "/find-your-tribe/cdm": {
     "title": "Communication and Digital Media SMC",
     "description": "Meet the AY25/26 Communication and Digital Media Student Management Committee and see how it welcomes new students."
+  },
+  "/find-your-tribe/community-service-club": {
+    "title": "Community Service Club",
+    "description": "Volunteer with other students in Punggol. The club runs games, art sessions and craft activities at community events."
+  },
+  "/find-your-tribe/magical-hearts": {
+    "title": "Magical Hearts",
+    "description": "Learn to perform magic for an audience and put on shows for community groups. The club also brings magic to festive celebrations."
+  },
+  "/find-your-tribe/project-inclusgive": {
+    "title": "Project IncluSGive",
+    "description": "Work alongside people with disabilities on local service projects. At Halloween, participants decorated together and showed off their costumes."
+  },
+  "/find-your-tribe/project-youth": {
+    "title": "Project YOUth",
+    "description": "Help young people explore their aspirations and learn how to handle setbacks through activities led by student volunteers."
+  },
+  "/find-your-tribe/red-cross-youth": {
+    "title": "Red Cross Youth",
+    "description": "Promote blood donation, learn first aid and provide first aid support at events with the SIT chapter of Red Cross Youth."
+  },
+  "/find-your-tribe/rotaract": {
+    "title": "Rotaract",
+    "description": "Volunteer with local Rotary partners. Projects range from Children’s Day activities to helping out at events about climate change."
+  },
+  "/find-your-tribe/sitintegrates": {
+    "title": "SITintegrates",
+    "description": "Get to know migrant workers in Singapore through shared activities. Students and workers get to cook and eat together."
+  },
+  "/find-your-tribe/sitizen-ambassadors": {
+    "title": "SITizen Ambassadors",
+    "description": "Represent SIT at events and meet visitors to campus. Ambassadors also work with university teams on communications, community projects and alumni activities."
+  },
+  "/find-your-tribe/cyberh4ts": {
+    "title": "Cyberh4ts",
+    "description": "Explore cybersecurity through practical challenges and technical talks with other students in the Cyberh4ts chapter."
+  },
+  "/find-your-tribe/isaca": {
+    "title": "Information Systems Audit and Control Association (ISACA)",
+    "description": "Explore careers in information systems audit, cybersecurity and risk management through ISACA masterclasses and workshops."
+  },
+  "/find-your-tribe/ies": {
+    "title": "The Institution of Engineers Singapore (IES)",
+    "description": "The student chapter of the Institution of Engineers, Singapore connects SIT engineering students with the wider engineering profession."
+  },
+  "/find-your-tribe/imeche": {
+    "title": "Institution of Mechanical Engineers (IMechE)",
+    "description": "Share mechanical engineering projects and see what other students are building at the SIT and University of Glasgow student chapter."
+  },
+  "/find-your-tribe/pcma": {
+    "title": "Professional Convention Management Association (PCMA)",
+    "description": "Meet people working in the business events industry and learn how conferences and conventions come together."
+  },
+  "/find-your-tribe/pmi": {
+    "title": "Project Management Institute (PMI)",
+    "description": "Learn how to plan and manage projects through workshops and meet other students interested in project management."
+  },
+  "/find-your-tribe/swe": {
+    "title": "Society of Women Engineers (SWE)",
+    "description": "Meet women studying and working in engineering. The chapter runs career exploration sessions and connects students with engineers."
+  },
+  "/find-your-tribe/asme": {
+    "title": "The American Society of Mechanical Engineers (ASME)",
+    "description": "The American Society of Mechanical Engineers student chapter brings together SIT students interested in mechanical engineering and design."
+  },
+  "/find-your-tribe/action-for-environmental-conservation": {
+    "title": "Action for Environmental Conservation",
+    "description": "Explore Singapore’s natural environment on walks and clean-ups. Members also share conservation topics each month."
+  },
+  "/find-your-tribe/adventure": {
+    "title": "Adventure",
+    "description": "Explore Singapore on foot with fellow students. The club plans group hikes and outdoor activities, including routes along the MRT network."
+  },
+  "/find-your-tribe/aviation-society": {
+    "title": "Aviation Society",
+    "description": "Explore aviation through hands-on drone sessions and visits to events such as the Singapore Airshow."
+  },
+  "/find-your-tribe/astronomers": {
+    "title": "Astronomers",
+    "description": "Observe the night sky with other students and learn to photograph deep-sky objects, from the Orion Nebula to nearby star clusters."
+  },
+  "/find-your-tribe/cd-lionhearters": {
+    "title": "CD Lionhearters",
+    "description": "Train in first aid and learn how to respond in an emergency. Members also provide first aid support at campus events."
+  },
+  "/find-your-tribe/darts": {
+    "title": "Darts",
+    "description": "Play darts recreationally and learn how the equipment works. Members have even assembled their own darts at a club workshop."
+  },
+  "/find-your-tribe/digital-sustainability-club": {
+    "title": "Digital Sustainability Club",
+    "description": "Explore the environmental impact of technology through creative workshops. Members have used digital collage to share ideas about sustainability."
+  },
+  "/find-your-tribe/film-society": {
+    "title": "Film Society",
+    "description": "Watch films together and discuss the stories behind them. The society also works with other clubs on themed events, including a Halloween mystery."
+  },
+  "/find-your-tribe/foodie-connect": {
+    "title": "Foodie Connect",
+    "description": "Explore cafés with fellow food lovers and take part in food donation drives. The club plans group outings around Singapore."
+  },
+  "/find-your-tribe/gamers-guild": {
+    "title": "Gamers' Guild",
+    "description": "Meet other players for casual and competitive games. The guild brings students together for LAN parties and themed games with other clubs."
+  },
+  "/find-your-tribe/indian-cultural-club": {
+    "title": "Indian Cultural Club",
+    "description": "Celebrate Indian culture with fellow students through performances, storytelling and the club’s own video productions."
+  },
+  "/find-your-tribe/international-student-network": {
+    "title": "International Student Network",
+    "description": "Meet other international students and explore Singapore together on group outings, including a visit to Gardens by the Bay."
+  },
+  "/find-your-tribe/investment-and-commerce": {
+    "title": "Investment & Commerce",
+    "description": "Learn how markets work through investing workshops and industry talks. Topics include credit ratings and how to assess an investment."
+  },
+  "/find-your-tribe/japanese-culture-club": {
+    "title": "Japanese Culture Club",
+    "description": "Explore Japanese culture through hands-on activities. At a recent plastic modelling session, members built their own model kits."
+  },
+  "/find-your-tribe/motorcycle": {
+    "title": "Motorcycle",
+    "description": "Meet other motorcyclists at SIT and take part in group rides, including the club’s Throttle Therapy outings."
+  },
+  "/find-your-tribe/public-speaking": {
+    "title": "Public Speaking",
+    "description": "Practise speaking in front of a group. Members work on skills such as structuring a story and holding an audience’s attention."
+  },
+  "/find-your-tribe/reading": {
+    "title": "Reading",
+    "description": "Meet other readers to talk about books and share recommendations. The club also hosts social events for new members."
+  },
+  "/find-your-tribe/scuba-diving": {
+    "title": "Scuba Diving",
+    "description": "Explore marine life on dive trips and help care for local waterways. Members have dived in Bali and collected litter from kayaks in Singapore."
+  },
+  "/find-your-tribe/sign-language": {
+    "title": "Sign Language",
+    "description": "Learn sign language alongside other students at the club’s workshops on the Punggol campus."
+  },
+  "/find-your-tribe/sitech-developers": {
+    "title": "SITech Developers",
+    "description": "Build software with fellow developers and test your ideas at student hackathons. HackRift brings teams together with judges from the tech industry."
+  },
+  "/find-your-tribe/sitourism": {
+    "title": "SITourism",
+    "description": "Go behind the scenes at hotels and tourism venues. Members meet industry staff and see how a hotel serves its guests."
+  },
+  "/find-your-tribe/viva-voce": {
+    "title": "Viva Voce",
+    "description": "Practise hosting live events as an emcee. Members introduced clubs and kept the programme moving across both wings of the Punggol campus at Club Fair."
+  },
+  "/find-your-tribe/wau-malay-cultural-society": {
+    "title": "Wau! Malay Cultural Society",
+    "description": "Get to know Malay culture and other students through the society’s celebrations, themed activities and retreats."
+  },
+  "/find-your-tribe/whiskurs": {
+    "title": "Whiskurs",
+    "description": "Learn about animal welfare and meet animals through student activities. Whiskurs works to raise awareness of their care and needs."
+  },
+  "/find-your-tribe/diversity-and-inclusion-student-advocates": {
+    "title": "Diversity & Inclusion Student Advocates",
+    "description": "Help make campus life more inclusive. Student advocates raise awareness of diversity and organise activities that support community wellbeing."
+  },
+  "/find-your-tribe/peer-supporters": {
+    "title": "Peer Supporters",
+    "description": "Help fellow students feel comfortable asking for support. Peer Supporters listen to students and share practical ways to look after their wellbeing."
+  },
+  "/find-your-tribe/audiowerks": {
+    "title": "Audiowerks",
+    "description": "Learn to DJ and play live sets at campus events. The club pairs music with student activities such as its Matcha Rave."
+  },
+  "/find-your-tribe/ballroom": {
+    "title": "Ballroom",
+    "description": "Learn ballroom routines with a partner, practise in a group and take part in performances and competitions."
+  },
+  "/find-your-tribe/brio": {
+    "title": "BRIO",
+    "description": "Play the cajón with other students and bring percussion into the community. Members teach children how to play their first rhythms."
+  },
+  "/find-your-tribe/breakers": {
+    "title": "Breakers",
+    "description": "Learn breaking with SIT’s crew and practise with dancers from other universities at joint sessions."
+  },
+  "/find-your-tribe/chinese-orchestra": {
+    "title": "Chinese Orchestra",
+    "description": "Play traditional Chinese instruments in an orchestra. Members rehearse together and perform in concerts throughout the year."
+  },
+  "/find-your-tribe/dstreak-flo": {
+    "title": "D'Streak Flo",
+    "description": "Train in street jazz and jazz funk. Members bring their choreography to the stage in productions inspired by stories and films."
+  },
+  "/find-your-tribe/dancesport": {
+    "title": "Dancesport",
+    "description": "Learn partner dancing from the basics and develop routines for the dance floor. Beginners are welcome."
+  },
+  "/find-your-tribe/dikir-barat": {
+    "title": "Dikir Barat",
+    "description": "Perform Malay dikir barat with Armada Aria and Intan Sujana. The groups combine singing, percussion and synchronised movements."
+  },
+  "/find-your-tribe/guitar-ensemble": {
+    "title": "Guitar Ensemble",
+    "description": "Learn guitar in a group, develop ensemble skills and play live concerts. The ensemble also runs masterclasses for beginners."
+  },
+  "/find-your-tribe/just-singers": {
+    "title": "Just Singers",
+    "description": "Sing a cappella with a group, using voices for melody, harmony and rhythm. The club performs its arrangements at concerts and community events."
+  },
+  "/find-your-tribe/malay-dance": {
+    "title": "Malay Dance",
+    "description": "Learn and perform Malay dance with Kesenian Lestari Arjuna. The group has taken its work beyond campus to the Muara Festival."
+  },
+  "/find-your-tribe/muzeka": {
+    "title": "Muzeka",
+    "description": "Play in a band or sing alongside other musicians. Muzeka groups perform at campus events and community festivals in Punggol."
+  },
+  "/find-your-tribe/nritya": {
+    "title": "Nritya",
+    "description": "Learn Indian dance and rehearse group choreography for live performances with Nritya."
+  },
+  "/find-your-tribe/photo-and-media": {
+    "title": "Photo and Media",
+    "description": "Practise photography with other students, join photo walks and cover campus events. Members also share their work in the club’s photo collections."
+  },
+  "/find-your-tribe/pianissimo": {
+    "title": "Pianissimo",
+    "description": "Rehearse and perform with SIT’s piano ensemble. Members put together concert programmes, including a fifth anniversary show at the Arts Festival."
+  },
+  "/find-your-tribe/poco-a-poco": {
+    "title": "Poco a Poco",
+    "description": "Learn choreography at weekly dance sessions and perform pieces that tell a story through movement. Beginners can try a routine with the group."
+  },
+  "/find-your-tribe/recreational-dance": {
+    "title": "Recreational Dance",
+    "description": "Join SIT Salseros for recreational salsa. Practise solo footwork, known as shines, and try social dancing with a partner."
+  },
+  "/find-your-tribe/soul-extreme": {
+    "title": "Soul Extreme",
+    "description": "Train in hip hop and popping with SIT’s street dance club. The crew also hosts the Street Elements dance competition."
+  },
+  "/find-your-tribe/string-ensemble": {
+    "title": "String Ensemble",
+    "description": "Play chamber music with other string players. Members form small groups such as a quartet to perform at university events."
+  },
+  "/find-your-tribe/symphonique": {
+    "title": "Symphonique",
+    "description": "Rehearse with SIT’s symphonic band and play live concerts. Its programmes include works such as Alvamar Overture and Fate of the Gods."
+  },
+  "/find-your-tribe/vocalist-insight": {
+    "title": "Vocalist Insight",
+    "description": "Sing or accompany vocalists on an instrument. The club puts together live sets for campus events such as SITizen Day."
+  },
+  "/find-your-tribe/arts-festival": {
+    "title": "Arts Festival",
+    "description": "Help put on SIT’s annual Arts Festival. The student team brings performers and artists from across campus together for shows and exhibitions."
+  },
+  "/find-your-tribe/first-year-experience": {
+    "title": "First Year Experience",
+    "description": "Help new students settle into SIT. The team organises Helix, Day Zero and Club Fair, where first years meet classmates and discover clubs."
+  },
+  "/find-your-tribe/inter-cluster-games": {
+    "title": "Inter-Cluster Games",
+    "description": "Represent your academic cluster in sport or help organise the games. Teams from all five SIT clusters compete for the overall title."
+  },
+  "/find-your-tribe/sitizen-yearbook": {
+    "title": "SITizen Yearbook",
+    "description": "Collect stories and photographs from graduating students and turn them into a yearbook for the cohort."
+  },
+  "/find-your-tribe/archery": {
+    "title": "Archery",
+    "description": "Practise archery alongside other SIT students and train to represent the university in competition."
+  },
+  "/find-your-tribe/badminton": {
+    "title": "Badminton",
+    "description": "Play recreational or varsity badminton at Punggol. The Shuttlers Open brings players of different abilities together in teams of five."
+  },
+  "/find-your-tribe/basketball": {
+    "title": "Basketball (M&W)",
+    "description": "Train with the men’s or women’s basketball team and compete for SIT. Players can try out for a place on the varsity squad."
+  },
+  "/find-your-tribe/bowling": {
+    "title": "Bowling",
+    "description": "Bowl with other students at Temasek Club. Members can play recreationally or compete for SIT at the Singapore University Games."
+  },
+  "/find-your-tribe/canoeing": {
+    "title": "Canoeing",
+    "description": "Train for canoe sprint events with SIT’s racing team. Paddlers work together on technique, speed and race preparation."
+  },
+  "/find-your-tribe/cuesports": {
+    "title": "CueSports",
+    "description": "Play pool at the Punggol Cuezone, join internal competitions and follow the varsity team at inter-school events."
+  },
+  "/find-your-tribe/dragon-boat": {
+    "title": "Dragon Boat (M&W)",
+    "description": "Paddle with the men’s or women’s dragon boat crew. Members train together for races such as the Singapore Regatta Waterfest."
+  },
+  "/find-your-tribe/floorball": {
+    "title": "Floorball (M&W)",
+    "description": "Train with the men’s or women’s floorball squad. Players practise stick skills, passing and team play for inter-university matches."
+  },
+  "/find-your-tribe/mens-football": {
+    "title": "Football (M)",
+    "description": "Play competitive football for the SIT men’s team and face other universities in matches across Singapore."
+  },
+  "/find-your-tribe/womens-football": {
+    "title": "Football (W)",
+    "description": "Join the women’s football team for training and play against other universities. The team shares match highlights and training updates."
+  },
+  "/find-your-tribe/golf": {
+    "title": "Golf",
+    "description": "Meet other golfers at SIT, practise your game and explore recreational and varsity golf through the same club."
+  },
+  "/find-your-tribe/handball": {
+    "title": "Handball (M&W)",
+    "description": "Play handball for the SIT Wolves. The men’s and women’s teams compete in inter-university tournaments, including the Singapore University Games."
+  },
+  "/find-your-tribe/judo": {
+    "title": "Judo",
+    "description": "Learn judo at the Martial Arts Studio. The team runs sessions where beginners can step onto the mat and try the sport alongside experienced players."
+  },
+  "/find-your-tribe/karate": {
+    "title": "Karate",
+    "description": "Practise karate at Punggol, from basic movements in the dojo to preparing for competition. Students can also train recreationally."
+  },
+  "/find-your-tribe/netball": {
+    "title": "Netball",
+    "description": "Develop passing, movement and shooting skills with the netball team. The squad represents SIT in the Singapore University Games."
+  },
+  "/find-your-tribe/powerlifting": {
+    "title": "Powerlifting",
+    "description": "Train the squat, bench press and deadlift at the Punggol gym. The club brings recreational lifters and competitive athletes together."
+  },
+  "/find-your-tribe/rock-climbing": {
+    "title": "Rock Climbing",
+    "description": "Try bouldering or high-wall climbing. The club runs group climbs, introductory sessions and Singapore National Climbing Standards courses."
+  },
+  "/find-your-tribe/rugby": {
+    "title": "Rugby",
+    "description": "Play rugby with SIT’s men’s and women’s squads. The Bears welcome both experienced players and students picking up a rugby ball for the first time."
+  },
+  "/find-your-tribe/silat": {
+    "title": "Silat",
+    "description": "Practise silat in two disciplines. Seni focuses on artistic routines, while tanding pairs competitors in a match."
+  },
+  "/find-your-tribe/squash": {
+    "title": "Squash",
+    "description": "Meet other squash players and practise on court. Students can play in the recreational club or train to represent SIT."
+  },
+  "/find-your-tribe/varsity-swimming": {
+    "title": "Swimming",
+    "description": "Train and race with SIT’s varsity swimmers. For social swimming and practice at your own pace, look for SIT Sharkies in Sports Clubs."
+  },
+  "/find-your-tribe/table-tennis": {
+    "title": "Table Tennis",
+    "description": "Play table tennis at the Punggol multi-purpose hall. Club and varsity players share the sport, with the varsity squad competing in the Singapore University Games."
+  },
+  "/find-your-tribe/taekwondo": {
+    "title": "Taekwondo",
+    "description": "Practise taekwondo on campus and meet students from other schools at friendly matches. The club also fields a varsity team."
+  },
+  "/find-your-tribe/tchoukball": {
+    "title": "Tchoukball (M&W)",
+    "description": "Learn to pass, shoot and defend rebounds in tchoukball. The men’s and women’s teams compete in the Singapore University Games."
+  },
+  "/find-your-tribe/tennis": {
+    "title": "Tennis",
+    "description": "Play tennis recreationally at Punggol or train for varsity matches. The club welcomes new players at the start of the academic year."
+  },
+  "/find-your-tribe/touch-rugby": {
+    "title": "Touch Rugby",
+    "description": "Play touch rugby with the Blackbucks. Both men’s and women’s squads represent SIT in touch competitions against other universities."
+  },
+  "/find-your-tribe/track-and-field": {
+    "title": "Track & Field",
+    "description": "Train for track and field events and represent SIT in distance races. The team also takes part in the Singapore University Games road race."
+  },
+  "/find-your-tribe/ultimate-frisbee": {
+    "title": "Ultimate Frisbee",
+    "description": "Learn to throw and catch a flying disc in a team game. The club runs beginner tournaments alongside its varsity programme."
+  },
+  "/find-your-tribe/volleyball": {
+    "title": "Volleyball (M&W)",
+    "description": "Practise serves, sets and attacks with the men’s and women’s squads at Punggol. Both teams prepare for inter-university competition."
+  },
+  "/find-your-tribe/water-polo": {
+    "title": "Water Polo",
+    "description": "Train in the pool with SIT’s water polo players. The team works on swimming, passing and shooting for tournaments such as the NUS Open."
+  },
+  "/find-your-tribe/wushu": {
+    "title": "Wushu",
+    "description": "Practise wushu routines with the team at Punggol. The squad competes at events including the NTU Invitational Wushu Championships."
+  },
+  "/find-your-tribe/boxing": {
+    "title": "Boxing",
+    "description": "Train with other student boxers and practise with partners from other schools in joint sparring sessions."
+  },
+  "/find-your-tribe/calisthenics": {
+    "title": "Calisthenics",
+    "description": "Build strength through bodyweight exercises with other students at Punggol. Sessions are open to all levels, including anyone working towards a first pull-up."
+  },
+  "/find-your-tribe/futsal": {
+    "title": "Futsal",
+    "description": "Play small-sided football on court with fellow students. The club runs group sessions, sometimes across two courts at once."
+  },
+  "/find-your-tribe/hockey": {
+    "title": "Hockey (M&W)",
+    "description": "Play hockey with the SIT Hawks. Members also team up for mixed competitions such as Pesta Sukan."
+  },
+  "/find-your-tribe/in-line-skating": {
+    "title": "In-line Skating",
+    "description": "Learn to skate or practise with other inline skaters on campus. The club welcomes all levels and organises themed skates."
+  },
+  "/find-your-tribe/jiujitsu": {
+    "title": "Jiujitsu",
+    "description": "Practise jiujitsu with a partner at weekly campus sessions. New students can try grappling alongside returning members."
+  },
+  "/find-your-tribe/kickboxing": {
+    "title": "Kickboxing",
+    "description": "Practise kickboxing in pairs and work on technique with other students. The club shares highlights from training sessions."
+  },
+  "/find-your-tribe/lion-and-dragon-cultural-arts": {
+    "title": "Lion & Dragon Cultural Arts",
+    "description": "Learn the movements and teamwork behind lion and dragon dance. The group performs at celebrations including Chinese New Year."
+  },
+  "/find-your-tribe/mind-sports": {
+    "title": "Mind Sports",
+    "description": "Meet other students who enjoy strategy games. Mind Sports brings players together to practise planning ahead and thinking through an opponent’s next move."
+  },
+  "/find-your-tribe/pickleball": {
+    "title": "Pickleball",
+    "description": "Play pickleball at weekly social sessions. New players can learn the basics and experienced players can find partners for a game."
+  },
+  "/find-your-tribe/running": {
+    "title": "Running",
+    "description": "Join group runs at SIT and at tracks around Singapore, including the National Stadium and Bishan Stadium."
+  },
+  "/find-your-tribe/sharkies": {
+    "title": "Swimming",
+    "description": "Swim laps for fun with SIT Sharkies. The recreational club also runs friendly races, while the varsity squad has its own listing under Varsity Teams."
+  },
+  "/find-your-tribe/wrestling": {
+    "title": "Wrestling",
+    "description": "Practise wrestling on the mat with other students. Student captains lead sessions and help organise training for the club."
+  },
+  "/find-your-tribe/accountancy-smc": {
+    "title": "Accountancy SMC",
+    "description": "The Accountancy committee welcomes new students with Day Zero and an Amazing Race, helping classmates meet before the trimester begins."
+  },
+  "/find-your-tribe/aviation-management-smc": {
+    "title": "Aviation Management SMC",
+    "description": "Aviation Management students share advice from seniors and experiences from overseas learning trips, including the cohort’s visit to Tianjin."
+  },
+  "/find-your-tribe/business-and-infocomm-technology-smc": {
+    "title": "Business and Infocomm Technology SMC",
+    "description": "The committee welcomes new Business and Infocomm Technology students and organises BITizen Day for classmates to get together after exams."
+  },
+  "/find-your-tribe/hospitality-and-tourism-management-smc": {
+    "title": "Hospitality and Tourism Management SMC",
+    "description": "The Hospitality and Tourism Management committee represents students on the programme and helps them get to know peers across cohorts."
+  },
+  "/find-your-tribe/culinary-institute-of-america-smc": {
+    "title": "Culinary Institute of America SMC",
+    "description": "Explore life at the Culinary Institute of America in Singapore through student kitchen projects, culinary visits and pastry classes."
+  },
+  "/find-your-tribe/aero-engineering-smc": {
+    "title": "Aero Engineering SMC",
+    "description": "The Aerospace Engineering committee brings the cohort together for programme events, including the Glasgow graduation ball."
+  },
+  "/find-your-tribe/aircraft-systems-engineering-smc": {
+    "title": "Aircraft Systems Engineering SMC",
+    "description": "The Aircraft Systems Engineering committee shares updates from students across the programme, including overseas training in aircraft maintenance."
+  },
+  "/find-your-tribe/civil-engineering-smc": {
+    "title": "Civil Engineering SMC",
+    "description": "Meet other civil engineering students at campus events and explore careers in the built environment through SUCCEED."
+  },
+  "/find-your-tribe/digital-supply-chain-smc": {
+    "title": "Digital Supply Chain SMC",
+    "description": "The Digital Supply Chain committee connects students at Punggol and shares moments from cohort activities throughout the year."
+  },
+  "/find-your-tribe/electrical-and-electronics-engineering-smc": {
+    "title": "Electrical and Electronics Engineering SMC",
+    "description": "The Electrical and Electronics Engineering committee represents students, organises programme events and helps classmates stay in touch."
+  },
+  "/find-your-tribe/electrical-power-engineering-smc": {
+    "title": "Electrical Power Engineering SMC",
+    "description": "The Electrical Power Engineering committee invites students to meet their seniors and see the capstone projects they have completed."
+  },
+  "/find-your-tribe/electronics-and-data-engineering-smc": {
+    "title": "Electronics and Data Engineering SMC",
+    "description": "Meet students on the SIT and Technical University of Munich Electronics and Data Engineering programme. The committee welcomes the new cohort at Day Zero."
+  },
+  "/find-your-tribe/engineering-systems-smc": {
+    "title": "Engineering Systems SMC",
+    "description": "The Engineering Systems committee represents the cohort and brings students together to review the year at its annual general meeting."
+  },
+  "/find-your-tribe/infrastructure-system-engineering-smc": {
+    "title": "Infrastructure System Engineering SMC",
+    "description": "The committee represents Infrastructure System Engineering students. It brings course feedback to staff and looks after the welfare of the cohort."
+  },
+  "/find-your-tribe/mechanical-design-and-manufacturing-engineering-smc": {
+    "title": "Mechanical Design and Manufacturing Engineering SMC",
+    "description": "The Mechanical Design and Manufacturing Engineering committee runs student welfare activities, including breaks for classmates to get together over bubble tea."
+  },
+  "/find-your-tribe/mechanical-engineering-smc": {
+    "title": "Mechanical Engineering SMC",
+    "description": "The committee represents students on the joint SIT and University of Glasgow degree. Members meet prospective students at Open House and share what they learn on industry visits."
+  },
+  "/find-your-tribe/mechatronics-systems-smc": {
+    "title": "Mechatronics Systems SMC",
+    "description": "The Mechatronics Systems committee supports students on the SIT and DigiPen programme through academic support, industry outreach and cohort activities."
+  },
+  "/find-your-tribe/naval-architecture-and-marine-engineering-smc": {
+    "title": "Naval Architecture and Marine Engineering SMC",
+    "description": "The Naval Architecture and Marine Engineering committee connects students with peers from other universities at events such as industry networking evenings."
+  },
+  "/find-your-tribe/robotics-systems-smc": {
+    "title": "Robotics Systems SMC",
+    "description": "The Robotics Systems committee welcomes new students at Day Zero and helps the cohort stay connected through programme updates."
+  },
+  "/find-your-tribe/sustainable-built-environment-smc": {
+    "title": "Sustainable Built Environment SMC",
+    "description": "Visit working buildings and learn how sustainability affects their design. The Sustainable Built Environment committee has taken students behind the scenes at a polyclinic."
+  },
+  "/find-your-tribe/chemical-engineering-smc": {
+    "title": "Chemical Engineering SMC",
+    "description": "The Chemical Engineering committee organises welfare events for students on the joint SIT and Technical University of Munich programme."
+  },
+  "/find-your-tribe/food-technology-smc": {
+    "title": "Food Technology SMC",
+    "description": "The Food Technology committee brings students together for dialogue with programme leaders and social activities such as a festive gift exchange."
+  },
+  "/find-your-tribe/pharmaceutical-engineering-smc": {
+    "title": "Pharmaceutical Engineering SMC",
+    "description": "Follow Pharmaceutical Engineering students on their overseas immersion programme. The committee shares student accounts of classes and everyday life abroad."
+  },
+  "/find-your-tribe/diagnostic-radiography-radiation-therapy-smc": {
+    "title": "Diagnostic Radiography / Radiation Therapy SMC",
+    "description": "Students from Diagnostic Radiography and Radiation Therapy work together on academic support and community events such as Grandparents Day."
+  },
+  "/find-your-tribe/dietetics-and-nutrition-smc": {
+    "title": "Dietetics and Nutrition SMC",
+    "description": "The Dietetics and Nutrition committee brings the cohort together for annual traditions such as its Halloween costume event."
+  },
+  "/find-your-tribe/nursing-smc": {
+    "title": "Nursing SMC",
+    "description": "The Nursing committee celebrates the work of student nurses and brings the cohort together with healthcare partners for Student Nurses Appreciation Day."
+  },
+  "/find-your-tribe/occupational-therapy-smc": {
+    "title": "Occupational Therapy SMC",
+    "description": "The Occupational Therapy committee keeps students in touch through programme updates and messages marking celebrations across the cohort."
+  },
+  "/find-your-tribe/physiotherapy-smc": {
+    "title": "Physiotherapy SMC",
+    "description": "Physiotherapy students get to know one another through team games and sports days organised by the student committee."
+  },
+  "/find-your-tribe/speech-and-language-therapy-smc": {
+    "title": "Speech and Language Therapy SMC",
+    "description": "The Speech and Language Therapy committee invites graduates back to share what working life is like after completing the programme."
+  },
+  "/find-your-tribe/applied-artificial-intelligence-smc": {
+    "title": "Applied Artificial Intelligence SMC",
+    "description": "Applied Artificial Intelligence students organise welfare activities and events where classmates can build and demonstrate ideas at a hackathon."
+  },
+  "/find-your-tribe/applied-computing-smc": {
+    "title": "Applied Computing SMC",
+    "description": "The Applied Computing committee connects FinTech students through cohort events and workshops on data science and quantitative finance."
+  },
+  "/find-your-tribe/applied-computing-csm-smc": {
+    "title": "Applied Computing (CSM) SMC",
+    "description": "The committee follows students on the Applied Computing degree built around stackable micro-credentials, from the first intake to graduation."
+  },
+  "/find-your-tribe/computer-engineering-smc": {
+    "title": "Computer Engineering SMC",
+    "description": "The Computer Engineering committee connects students through events such as What The Hack, where teams combine hardware and software in one project."
+  },
+  "/find-your-tribe/computing-science-smc": {
+    "title": "Computing Science SMC",
+    "description": "The Computing Science committee represents SIT and University of Glasgow students. Year representatives work with the publicity and logistics teams on cohort activities."
+  },
+  "/find-your-tribe/digipen-smc": {
+    "title": "DigiPen SMC",
+    "description": "DigiPen students get together for gaming and social events, including a Christmas LAN party with competitions and a lucky draw."
+  },
+  "/find-your-tribe/information-and-communications-technology-smc": {
+    "title": "Information & Communications Technology SMC",
+    "description": "The ICT committee shares career opportunities and connects students with cybersecurity professionals at industry events on campus."
   }
 }

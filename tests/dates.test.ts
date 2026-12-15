@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   academicState,
   countdowns,
+  homeCountdown,
   singaporeDay,
   isDate,
 } from "../src/lib/dates";
@@ -28,19 +29,44 @@ describe("SIT dates", () => {
   it("handles today, ongoing periods and upcoming recess", () => {
     expect(
       countdowns("2026-11-29").find((c) => c.kind === "assessment")?.status,
-    ).toBe("1 day");
+    ).toBe("In 1 day");
     expect(
       countdowns("2026-11-18").find((c) => c.kind === "assessment")?.days,
     ).toBe(12);
     expect(
       countdowns("2026-11-30").find((c) => c.kind === "assessment")?.status,
-    ).toBe("Today");
+    ).toBe("7 days left");
     expect(
       countdowns("2026-12-01").find((c) => c.kind === "assessment")?.status,
-    ).toBe("Under way");
+    ).toBe("6 days left");
     expect(
       countdowns("2026-11-18").find((c) => c.kind === "recess")?.target,
     ).toBe("2027-02-15");
+  });
+  it.each([
+    ["2026-08-31", "recess", "In 42 days"],
+    ["2026-10-12", "recess", "7 days left"],
+    ["2026-10-18", "recess", "1 day left"],
+    ["2026-10-19", "assessment", "In 42 days"],
+    ["2026-12-06", "assessment", "1 day left"],
+    ["2026-12-07", "break", "28 days left"],
+    ["2026-12-15", "break", "20 days left"],
+    ["2027-01-03", "break", "1 day left"],
+    ["2027-01-04", "recess", "In 42 days"],
+    ["2027-04-12", "break", "21 days left"],
+    ["2028-08-27", "break", "1 day left"],
+    ["2028-08-28", "assessment", "Dates pending"],
+  ])("selects the current or nearest period on %s", (day, kind, status) => {
+    const saved = { dates: {}, countdown: "assessment" as const };
+    expect(homeCountdown(day, saved).counter).toMatchObject({ kind, status });
+  });
+  it("honours a manual choice only until the next change in period", () => {
+    const saved = { dates: {}, countdown: "break" as const };
+    const { phase } = homeCountdown("2026-11-18", saved);
+    const chosen = { ...saved, countdownPhase: phase };
+    expect(homeCountdown("2026-11-29", chosen).counter.kind).toBe("break");
+    expect(homeCountdown("2026-11-30", chosen).counter.kind).toBe("assessment");
+    expect(homeCountdown("2026-12-15", saved).counter.activeEnd).toBe("2027-01-03");
   });
   it("applies personal dates and never shows negative countdowns", () => {
     expect(academicState("2026-11-18", { start: "2026-11-16" }).week).toBe(1);
@@ -85,7 +111,7 @@ describe("local preferences", () => {
       parsePreferences('{"version":1,"favourites":[],"dates":{}}').favourites,
     ).toEqual([]);
     const p = parsePreferences(
-      '{"version":1,"favourites":["in4sit","in4sit","cates","missing"],"dates":{"start":"2026-02-30"}}',
+      '{"version":1,"favourites":["in4sit","in4sit","facilities","missing"],"dates":{"start":"2026-02-30"}}',
     );
     expect(p.favourites).toEqual(["in4sit"]);
     expect(p.dates).toEqual({});

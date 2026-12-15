@@ -18,7 +18,6 @@ export default defineConfig({
           "/events",
           "/more",
           "/about",
-          "/coming-soon",
           "/tools/newsletter",
           "/404",
         ],

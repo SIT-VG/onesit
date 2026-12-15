@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { expect, it } from "vitest";
 import { directory } from "../src/data/club-directory";
-import { profiles } from "../src/data/tribes";
+import { profiles, profileByHandle } from "../src/data/tribes";
 import { tribeRoutes, pageMeta } from "../src/data/site";
 
 it("matches each profile to its directory entry, page title and local pictures", () => {
@@ -9,25 +9,36 @@ it("matches each profile to its directory entry, page title and local pictures",
   expect([...tribeRoutes].sort()).toEqual(
     [base, ...profiles.map((p) => base + "/" + p.slug)].sort(),
   );
+  const entries = directory.flatMap((group) => group.entries);
+  expect(profiles).toHaveLength(150);
+  expect(profileByHandle.size).toBe(profiles.length);
+  expect(new Set(profiles.map((p) => p.slug)).size).toBe(profiles.length);
+  expect(new Set(entries.map((entry) => entry.handle))).toEqual(new Set(profileByHandle.keys()));
   const images = new Set<string>();
   for (const profile of profiles) {
-    const group = directory.find((g) => g.type === profile.type);
-    expect(group?.entries.some((entry) => entry.handle === profile.handle)).toBe(true);
+    const groups = directory.filter((g) => g.entries.some((entry) => entry.handle === profile.handle));
+    expect(profile.type).toBe(groups.map((g) => g.type).join(" · "));
+    expect(profile.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     expect(pageMeta[base + "/" + profile.slug].title).toBe(profile.name);
     const photos =
-      profile.slug === "vanguard"
+      "programme" in profile
         ? [
             profile.room.image,
             ...profile.events.flatMap(({ image }) => [image, image + "-small"]),
           ]
-        : [profile.activity.image, ...profile.members.map((member) => member.image)];
-    const files = [profile.slug + ".jpg", ...photos.map((photo) => photo + ".webp")];
+        : [
+            ...(profile.activity?.image ? [profile.activity.image] : []),
+            ...(profile.introductions || []).map((card) => card.image),
+          ];
+    const files = photos.map((photo) => photo + ".webp");
+    if (!profile.initials) files.push(profile.slug + ".jpg");
     for (const file of files) {
       expect(existsSync("public/tribes/" + file), file).toBe(true);
-      expect(images.has(file), file).toBe(false);
       images.add(file);
     }
   }
+  const used = [...images].filter((file) => file.startsWith("posts/")).sort();
+  expect(used).toEqual(readdirSync("public/tribes/posts").map((name) => "posts/" + name).sort());
 });
 
 it("keeps unique Instagram handles within each type and secure source links", () => {
@@ -39,10 +50,59 @@ it("keeps unique Instagram handles within each type and secure source links", ()
   }
   for (const profile of profiles) {
     const urls = profile.links.map((link) => link.url);
-    if (profile.slug !== "vanguard") {
-      urls.push(profile.activity.url, ...profile.members.map((member) => member.post));
+    if ("description" in profile) {
+      expect(profile.description.length).toBeGreaterThan(40);
+      if (profile.activity) {
+        expect(Date.parse(profile.activity.date)).not.toBeNaN();
+        if (profile.activity.image) expect(profile.activity.height).toBeGreaterThan(0);
+        urls.push(profile.activity.url);
+      }
+      for (const card of profile.introductions || []) {
+        expect(card.people.length || card.label).toBeTruthy();
+        expect(card.height).toBeGreaterThan(0);
+        expect(card.post).toMatch(/^https:\/\/www\.instagram\.com\//);
+        urls.push(card.post);
+      }
       if (profile.quoteUrl) urls.push(profile.quoteUrl);
     }
     for (const url of urls) expect(new URL(url).protocol).toBe("https:");
   }
+});
+
+it("keeps group introductions together and preserves each project's nine cover positions", () => {
+  for (const profile of profiles) {
+    if (!("introductions" in profile) || !profile.introductions) continue;
+    const cards = profile.introductions;
+    const roles = cards.flatMap(({ people }) =>
+      people.map(({ name, role }) => [name.trim(), role.trim()].join("|")),
+    );
+    expect(new Set(roles).size, profile.name).toBe(roles.length);
+    if (cards.some(({ tile }) => tile)) {
+      expect(cards.map(({ tile }) => tile).sort()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+      expect(cards.every(({ label }) => label)).toBe(true);
+      expect(new Set(cards.map(({ post }) => post)).size).toBe(9);
+    }
+  }
+});
+
+it("keeps the AY25/26 project teams and joint roles in the directory", () => {
+  function roster(handle: string) {
+    const club = profileByHandle.get(handle);
+    if (!club || !("introductions" in club)) throw new Error(handle);
+    return club.introductions?.flatMap(({ people }) => people) ?? [];
+  }
+  const presidents = roster("sit.fye").filter(({ role }) => role === "President");
+  expect(presidents).toHaveLength(3);
+  const festival = roster("artsfest.sit");
+  expect(festival).toHaveLength(16);
+  expect(festival.filter(({ role }) => role === "Head Producer").map(({ name }) => name)).toEqual([
+    "Myka",
+    "Lucas",
+  ]);
+  expect(festival.filter(({ role }) => role === "Publicity & Marketing Assistant")).toHaveLength(4);
+  expect(roster("sit_icg").filter(({ role }) => role === "Vice-Chairperson")).toHaveLength(2);
+  expect(roster("sit.yearbook")).toHaveLength(19);
+  expect(roster("sit.projectinclusgive")).toHaveLength(9);
+  expect(roster("sitmagicalhearts")).toHaveLength(6);
+  expect(roster("sit.tracknfield").map(({ name }) => name).sort()).toEqual(["Daryl", "Kaylene"]);
 });

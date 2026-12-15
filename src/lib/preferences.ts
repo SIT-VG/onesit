@@ -8,6 +8,7 @@ export type Preferences = {
   favourites: string[];
   dates: DateOverrides;
   countdown: CountdownKind;
+  countdownPhase?: string;
 };
 export const initialPreferences = (): Preferences => ({
   version: 1,
@@ -43,7 +44,8 @@ export function parsePreferences(raw: string | null): Preferences {
       data.countdown === "break" || data.countdown === "recess"
         ? data.countdown
         : "assessment";
-    return { version: 1, favourites, dates, countdown };
+    const countdownPhase = typeof data.countdownPhase === "string" ? data.countdownPhase : undefined;
+    return { version: 1, favourites, dates, countdown, countdownPhase };
   } catch {
     return initialPreferences();
   }

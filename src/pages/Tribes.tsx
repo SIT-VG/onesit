@@ -3,22 +3,40 @@ import { useLocation } from "preact-iso";
 import { Icon } from "../components/Icon";
 import { SocialIcon } from "../components/SocialIcon";
 import { directory, directorySource } from "../data/club-directory";
-import { instagram, profiles, type ClubPost, type Photo, type Profile } from "../data/tribes";
+import {
+  featured,
+  instagram,
+  profileByHandle,
+  profiles,
+  type ClubPost,
+  type Introduction,
+  type Photo,
+  type Profile,
+} from "../data/tribes";
 import "./tribes.css";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 const base = "/find-your-tribe";
 
+function Badge({ club }: { club: Profile }) {
+  if (club.initials) return <span class="tribe-initials" aria-hidden="true">{club.initials}</span>;
+  return <img src={`/tribes/${club.slug}.jpg`} width="72" height="72" alt="" loading="lazy" />;
+}
+
 function Logo({ club }: { club: Profile }) {
+  const alternative = club.noInstagram && club.links.find((link) => link.icon === "linkedin");
+  if (club.noInstagram && !alternative) {
+    return <div class="tribe-logo"><Badge club={club} /></div>;
+  }
   return (
     <a
       class="tribe-logo"
       {...external}
-      href={instagram(club.handle)}
-      aria-label={club.name + " on Instagram (opens in a new tab)"}
+      href={alternative ? alternative.url : instagram(club.handle)}
+      aria-label={`${club.name} on ${alternative ? alternative.label : "Instagram"} (opens in a new tab)`}
     >
-      <img src={`/tribes/${club.slug}.jpg`} width="72" height="72" alt="" />
-      <SocialIcon name="instagram" />
+      <Badge club={club} />
+      <SocialIcon name={alternative ? alternative.icon : "instagram"} />
     </a>
   );
 }
@@ -26,9 +44,9 @@ function Logo({ club }: { club: Profile }) {
 function Featured() {
   return (
     <section aria-labelledby="profiles">
-      <h2 id="profiles">Club profiles</h2>
+      <h2 id="profiles">Featured clubs</h2>
       <div class="tribe-cards">
-        {profiles.map((club) => (
+        {featured.map((club) => (
           <div key={club.slug} class={`tribe-card tribe-${club.slug}`}>
             <Logo club={club} />
             <a href={base + "/" + club.slug} class="tribe-open">
@@ -47,22 +65,15 @@ function ClubList({ group }: { group: (typeof directory)[number] }) {
   return (
     <div class="tribe-list">
       {group.entries.map(({ name, handle, cluster }, i) => {
-        const club = profiles.find((p) => p.handle === handle);
+        const club = profileByHandle.get(handle)!;
         return (
           <div key={handle}>
             {cluster && cluster !== group.entries[i - 1]?.cluster && <h4>{cluster}</h4>}
-            {club ? (
-              <a href={base + "/" + club.slug}>
-                {club.name} <Icon name="arrow" />
-              </a>
-            ) : (
-              <a href={instagram(handle)} {...external}>
-                {name} <span class="sr-only">on Instagram (opens in a new tab)</span>
-                <span class="tribe-out" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            )}
+            <a href={base + "/" + club.slug}>
+              <Badge club={club} />
+              <span>{featured.includes(club) ? club.name : name}</span>
+              <Icon name="arrow" />
+            </a>
           </div>
         );
       })}
@@ -78,7 +89,7 @@ function Directory() {
         .map(({ type, entries }) => ({
           type,
           entries: entries.filter(({ name, handle, cluster }) => {
-            const profile = profiles.find((p) => p.handle === handle);
+            const profile = profileByHandle.get(handle);
             return [name, "@" + handle, type, cluster, profile?.name].some((value) =>
               value?.toLowerCase().includes(term),
             );
@@ -148,14 +159,6 @@ function Directory() {
             ))}
           </div>
         )}
-        <div class="tribe-key">
-          <span>
-            <Icon name="arrow" /> OneSIT profile
-          </span>
-          <span>
-            <Icon name="external" /> Instagram
-          </span>
-        </div>
       </section>
       <p class="source-note">
         <a {...external} href={directorySource}>
@@ -170,18 +173,20 @@ function Directory() {
 function Activity({ activity }: { activity: ClubPost }) {
   return (
     <section class="tribe-activity" aria-label="Club activity">
-      <a class="tribe-cover" {...external} href={activity.url}>
-        <img
-          src={`/tribes/${activity.image}.webp`}
-          alt={activity.alt}
-          width="480"
-          height={activity.height}
-        />
-      </a>
+      {activity.image && (
+        <a class="tribe-cover" {...external} href={activity.url}>
+          <img
+            src={`/tribes/${activity.image}.webp`}
+            alt={activity.alt || `View the post for ${activity.title}`}
+            width="480"
+            height={activity.height}
+          />
+        </a>
+      )}
       <div>
         <span class="tribe-date">Posted {activity.date}</span>
         <h2>{activity.title}</h2>
-        <p>{activity.text}</p>
+        {activity.text && <p>{activity.text}</p>}
         <a {...external} class="text-link" href={activity.url}>
           View post <Icon name="external" />
         </a>
@@ -227,6 +232,73 @@ function EventPhotos({ events }: { events: Photo[] }) {
   );
 }
 
+function Cover({ card }: { card: Introduction }) {
+  return (
+    <img
+      loading="lazy"
+      src={`/tribes/${card.image}.webp`}
+      width="480"
+      height={card.height}
+      alt=""
+    />
+  );
+}
+
+function Committee({ posts }: { posts: Introduction[] }) {
+  const mosaic = posts.some((post) => post.tile);
+  const grouped = posts.some(({ label, people }) => label && people.length);
+  const roster = (
+    <ul class={grouped ? "tribe-departments" : undefined}>
+      {posts.map((card) => {
+        const { image, post, people, label } = card;
+        if (mosaic && !people.length) return null;
+        return (
+          <li key={image} class={people.length > 1 ? "tribe-team" : undefined}>
+            <a {...external} href={post}>
+              {!mosaic && <Cover card={card} />}
+              <div class="tribe-people">
+                {label && <h3>{label} <Icon name="external" /></h3>}
+                {people.map(({ name, role, course }, index) => (
+                  <div key={name + role}>
+                    {label ? <h4>{name}</h4> : (
+                      <h3>{name} {index === 0 && <Icon name="external" />}</h3>
+                    )}
+                    <strong>{role}</strong>
+                    {course && <span>{course}</span>}
+                  </div>
+                ))}
+              </div>
+              <span class="sr-only">Open introduction on Instagram in a new tab</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  return (
+    <section class="tribe-exco" aria-labelledby="exco">
+      <h2 id="exco">AY25/26 EXCO</h2>
+      {mosaic ? (
+        <div class="tribe-projects">
+          <div class="tribe-mosaic">
+            {[...posts].sort((a, b) => (a.tile ?? 0) - (b.tile ?? 0)).map((card) => (
+              <a
+                key={card.image}
+                {...external}
+                href={card.post}
+                aria-label={`${card.label} on Instagram (opens in a new tab)`}
+              >
+                <Cover card={card} />
+              </a>
+            ))}
+          </div>
+          {roster}
+        </div>
+      ) : roster}
+    </section>
+  );
+}
+
 function ClubProfile({ club }: { club: Profile }) {
   const account = instagram(club.handle);
   return (
@@ -243,7 +315,7 @@ function ClubProfile({ club }: { club: Profile }) {
               <h1 id="club-title">{club.name}</h1>
             </div>
           </div>
-          {club.slug === "vanguard" ? (
+          {"programme" in club ? (
             <>
               <h2>{club.programme}</h2>
               <h3>Roles and responsibilities</h3>
@@ -255,14 +327,23 @@ function ClubProfile({ club }: { club: Profile }) {
             </>
           ) : (
             <>
-              <blockquote cite={club.quoteUrl || account}>“{club.quote}”</blockquote>
+              {club.quote && (
+                <blockquote cite={club.quoteUrl || account}>“{club.quote}”</blockquote>
+              )}
               <p>{club.description}</p>
             </>
           )}
           <div class="tribe-links">
-            <a {...external} href={account} aria-label={`Instagram @${club.handle}`}>
-              <SocialIcon name="instagram" /> @{club.handle}
-            </a>
+            {club.noInstagram && !club.links.length && (
+              <a {...external} href={directorySource}>
+                <Icon name="external" /> SIT club directory
+              </a>
+            )}
+            {!club.noInstagram && (
+              <a {...external} href={account} aria-label={`Instagram @${club.handle}`}>
+                <SocialIcon name="instagram" /> @{club.handle}
+              </a>
+            )}
             {club.links.map((link) => (
               <a {...external} href={link.url} key={link.url}>
                 <SocialIcon name={link.icon} /> {link.label}
@@ -270,7 +351,7 @@ function ClubProfile({ club }: { club: Profile }) {
             ))}
           </div>
         </section>
-        {club.slug === "vanguard" ? (
+        {"programme" in club ? (
           <figure class="tribe-room">
             <img
               src={`/tribes/${club.room.image}.webp`}
@@ -281,42 +362,15 @@ function ClubProfile({ club }: { club: Profile }) {
             <figcaption>{club.room.caption}</figcaption>
           </figure>
         ) : (
-          <Activity activity={club.activity} />
+          club.activity && <Activity activity={club.activity} />
         )}
       </div>
-      {club.slug === "vanguard" ? (
+      {"programme" in club ? (
         <EventPhotos events={club.events} />
       ) : (
-        <section class="tribe-exco" aria-labelledby="exco">
-          <h2 id="exco">AY25/26 EXCO</h2>
-          <p>
-            Introduced in January 2026.{" "}
-            {club.slug === "cdm" &&
-              "The course shown is the programme the committee represents. "}
-            Select a member to read their Instagram post.
-          </p>
-          <ul>
-            {club.members.map((member) => (
-              <li key={member.image}>
-                <a {...external} href={member.post}>
-                  <img
-                    loading="lazy"
-                    src={`/tribes/${member.image}.webp`}
-                    width="480"
-                    height="600"
-                    alt=""
-                  />
-                  <h3>
-                    {member.name} <Icon name="external" />
-                  </h3>
-                  <strong>{member.role}</strong>
-                  <span>{member.course}</span>
-                  <span class="sr-only">Open introduction on Instagram in a new tab</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        club.introductions && (
+          <Committee posts={club.introductions} />
+        )
       )}
     </div>
   );

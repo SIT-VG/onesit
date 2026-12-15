@@ -1,12 +1,31 @@
+import type { SocialIconName } from "../components/SocialIcon";
+import { directory } from "./club-directory";
+import { clubRecords } from "./club-profiles";
+import { pageMeta } from "./site";
+
 export const instagram = (handle: string) => `https://www.instagram.com/${handle}/`;
 
-type Member = {
+type Person = {
   name: string;
   role: string;
-  course: string;
-  image: string;
-  post: string;
+  course?: string;
 };
+
+export type Introduction = {
+  post: string;
+  image: string;
+  height: number;
+  label?: string;
+  /** Position in a nine-post Instagram picture, counting from the top left. */
+  tile?: number;
+  people: Person[];
+};
+
+type Member = Person & Pick<Introduction, "image" | "post">;
+
+function individual({ image, post, ...person }: Member): Introduction {
+  return { image, post, height: 600, people: [person] };
+}
 
 export type Photo = {
   image: string;
@@ -19,34 +38,36 @@ export type Photo = {
 export type ClubPost = {
   date: string;
   title: string;
-  text: string;
+  text?: string;
   url: string;
-  image: string;
-  alt: string;
-  height: number;
+  image?: string;
+  alt?: string;
+  height?: number;
 };
 
-export type Profile = {
+type Identity = {
+  slug: string;
   handle: string;
-  name: string;
-  type: string;
-  links: { icon: "linktree" | "telegram"; label: string; url: string }[];
-} & (
-  | {
-      slug: "vanguard";
+  initials?: string;
+  noInstagram?: boolean;
+  links: { icon: SocialIconName; label: string; url: string }[];
+};
+
+export type ClubRecord = Identity & {
+  quote?: string;
+  quoteUrl?: string;
+  activity?: ClubPost;
+  introductions?: Introduction[];
+};
+
+export type Profile = { name: string; type: string } & (
+  | (Identity & {
       programme: string;
       roles: string[];
       room: Photo;
       events: Photo[];
-    }
-  | {
-      slug: "ieee" | "cdm";
-      description: string;
-      quote: string;
-      quoteUrl?: string;
-      activity: ClubPost;
-      members: Member[];
-    }
+    })
+  | (ClubRecord & { description: string })
 );
 
 const ieeePost = instagram("ieee.sit") + "p/DTolRyxE4tO/";
@@ -62,7 +83,7 @@ function cdmMember(name: string, role: string, post: string): Member {
   };
 }
 
-export const profiles: Profile[] = [
+export const featured: Profile[] = [
   {
     slug: "vanguard",
     name: "SIT Vanguard",
@@ -134,7 +155,7 @@ export const profiles: Profile[] = [
       alt: "Students visiting the YTL PowerSeraya power station",
     },
     // Each slide of this single post introduces a different member.
-    members: [
+    introductions: [
       {
         name: "Christopher Raphael Chan Sheng",
         role: "President",
@@ -170,7 +191,7 @@ export const profiles: Profile[] = [
         image: "ieee-yan-jin",
         post: ieeePost + "?img_index=5",
       },
-    ],
+    ].map(individual),
   },
   {
     slug: "cdm",
@@ -191,7 +212,7 @@ export const profiles: Profile[] = [
       height: 360,
       alt: "CDM students posing for a group photo on the beach",
     },
-    members: [
+    introductions: [
       cdmMember("Ashley", "President", "DTzpgxfE5xx"),
       cdmMember("Jeremiah", "Vice-President (Academic)", "DTr7tYRE2vl"),
       cdmMember("Mubien", "Vice-President (Engagement & Safety)", "DTr7xuWE7Ze"),
@@ -202,6 +223,20 @@ export const profiles: Profile[] = [
       cdmMember("Brendan", "Logistics Officer", "DTugoIrAl9p"),
       cdmMember("Russell", "Year 1 Representative", "DTxFWkUE7xZ"),
       cdmMember("Abdul Rahim", "Year 2 Representative", "DTxFNPIk3Lc"),
-    ],
+    ].map(individual),
   },
 ];
+
+// A varsity team and its recreational club can share an account and a profile.
+export const profiles: Profile[] = [
+  ...featured,
+  ...clubRecords.map((record) => {
+    const { title, description } = pageMeta["/find-your-tribe/" + record.slug];
+    const types = directory
+      .filter(({ entries }) => entries.some(({ handle }) => handle === record.handle))
+      .map(({ type }) => type);
+    return { ...record, name: title, description, type: types.join(" · ") };
+  }),
+];
+
+export const profileByHandle = new Map(profiles.map((club) => [club.handle, club]));

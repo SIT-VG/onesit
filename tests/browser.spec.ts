@@ -4,7 +4,7 @@ import path from "node:path";
 for (const width of [320, 360, 430]) {
   test(`primary pages fit a ${width}px phone`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
-    for (const route of ["/", "/services", "/useful-links", "/support", "/more", "/coming-soon"]) {
+    for (const route of ["/", "/services", "/useful-links", "/support", "/more", "/about"]) {
       await page.goto(route);
       expect(
         await page.evaluate(
@@ -25,14 +25,14 @@ test("mobile services retain icons, disabled state and favourites", async ({
   await expect(
     page.getByRole("heading", { name: "Campus, connected." }),
   ).toBeVisible();
-  const cates = page
-    .locator(".service-soon")
-    .filter({ has: page.getByRole("heading", { name: "Cates", exact: true }) });
-  await expect(cates).toContainText("Coming soon");
-  await cates.scrollIntoViewIfNeeded();
+  const facilities = page.locator(".service-soon");
+  await expect(facilities).toHaveCount(1);
+  await expect(facilities.locator("h3")).toHaveText("Campus Facilities");
+  await expect(facilities).toContainText("Coming soon");
+  await facilities.scrollIntoViewIfNeeded();
   await expect
     .poll(() =>
-      cates
+      facilities
         .locator("img")
         .evaluate(
           (image: HTMLImageElement) => image.complete && image.naturalWidth > 0,
@@ -40,11 +40,11 @@ test("mobile services retain icons, disabled state and favourites", async ({
     )
     .toBe(true);
   expect(
-    await cates
+    await facilities
       .locator("img")
       .evaluate((image) => getComputedStyle(image).filter),
   ).toBe("grayscale(1)");
-  await expect(cates.getByRole("link")).toHaveCount(0);
+  await expect(facilities.locator("a, button")).toHaveCount(0);
   await page
     .getByRole("button", { name: "Add ReadyTalent to favourites", exact: true })
     .click();
@@ -61,6 +61,24 @@ test("mobile services retain icons, disabled state and favourites", async ({
   ).toBeVisible();
   expect(requests.some((url) => url.includes("newsletter.worker"))).toBe(false);
   expect(requests.some((url) => url.startsWith("https://"))).toBe(false);
+});
+test("About OneSIT links to the feature form without a Coming Soon page", async ({ page }) => {
+  for (const route of ["/", "/more"]) {
+    await page.goto(route);
+    await expect(page.locator('a[href="/coming-soon"]')).toHaveCount(0);
+  }
+  await page.getByRole("main").getByRole("link", { name: "About OneSIT" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  const suggestion = page.getByRole("link", { name: "Suggest a feature on GitHub" });
+  await expect(suggestion).toHaveAttribute(
+    "href",
+    "https://github.com/SIT-VG/onesit/issues/new?template=feature.yml",
+  );
+  await expect(suggestion).toHaveAttribute("target", "_blank");
+  await expect(suggestion).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.getByRole("link", { name: "Find OneSIT on GitHub" })).toBeVisible();
+  const response = await page.goto("/coming-soon");
+  expect(response?.status()).toBe(404);
 });
 test("dates are calculated in Singapore time and overrides persist", async ({
   page,
@@ -122,6 +140,49 @@ test("Campus Dock shows one selectable countdown and remembers the choice", asyn
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+test("Home switches at Singapore midnight even after a manual choice", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-06T23:59:50+08:00") });
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/");
+  const picker = page.getByLabel("Choose countdown", { exact: true });
+  const value = page.locator(".dock-countdown-value");
+  await expect(picker).toHaveValue("assessment");
+  await expect(value).toHaveText("1 day left");
+  await picker.selectOption("recess");
+  await page.clock.fastForward(31000);
+  await expect(picker).toHaveValue("break");
+  await expect(value).toHaveText("28 days left");
+  await expect(page.locator(".dock-countdown-date")).toHaveText("Ends 3 Jan");
+  await page.clock.fastForward(28 * 86400000);
+  await expect(picker).toHaveValue("recess");
+  await expect(value).toHaveText("In 42 days");
+});
+test("desktop Home keeps the four shortcuts beside the countdown and feedback", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-15T12:00:00+08:00") });
+  await page.goto("/");
+  await expect(page.locator(".dock-week")).toHaveText("Week 16");
+  await expect(page.locator("#home-countdown")).toHaveValue("break");
+  await expect(page.locator(".dock-countdown-value")).toHaveText("20 days left");
+  for (const width of [1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    const layout = await page.evaluate(() => {
+      const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const shortcuts = [...document.querySelectorAll(".dock-shortcut")];
+      const heading = rect("#happening-heading");
+      const links = rect(".catalogue-sections");
+      return {
+        rows: new Set(shortcuts.map((link) => link.getBoundingClientRect().top)).size,
+        columns: rect(".dock-favourites").right < rect(".dock-countdown").left,
+        aligned: rect(".dock-feedback").left === rect(".dock-countdown").left,
+        besideHeading: links.left > heading.right && links.top <= heading.top && links.bottom >= heading.bottom,
+        overflow: document.documentElement.scrollWidth > innerWidth,
+      };
+    });
+    expect(layout, `Home at ${width}px`).toEqual({
+      rows: 1, columns: true, aligned: true, besideHeading: true, overflow: false,
+    });
+  }
 });
 test("Campus Dock handles extra favourites and an empty dock", async ({
   page,
