@@ -15,6 +15,42 @@ for (const width of [320, 360, 430]) {
     }
   });
 }
+test("mobile navigation stays above the page throughout a tab switch", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  const services = nav.getByRole("link", { name: "Services" });
+  const clip = (await nav.boundingBox())!;
+
+  // A snapshot can cover a bar that is still visible in the DOM. Pause the
+  // transition and compare the actual pixels with the settled navigation.
+  const snapshot = await services.evaluateHandle(async (link) => {
+    link.click();
+    const { activeViewTransition: transition } = document as Document & {
+      activeViewTransition: ViewTransition;
+    };
+    await transition.ready;
+    for (const animation of document.getAnimations()) {
+      if (
+        animation.effect instanceof KeyframeEffect &&
+        animation.effect.pseudoElement?.startsWith("::view-transition")
+      ) {
+        animation.pause();
+        animation.currentTime = 60;
+      }
+    }
+    return transition;
+  });
+  const during = await page.screenshot({ clip });
+  await snapshot.evaluate(async (transition) => {
+    transition.skipTransition();
+    await transition.finished;
+  });
+  await expect(services).toHaveAttribute("aria-current", "page");
+  const settled = await page.screenshot({ clip });
+  expect(during.equals(settled)).toBe(true);
+});
 test("mobile services retain icons, disabled state and favourites", async ({
   page,
 }) => {

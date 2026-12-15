@@ -68,6 +68,19 @@ main {
   ::view-transition-new(page-content) {
     animation: 130ms 30ms var(--ease) both page-enter;
   }
+  /* Page snapshots paint above the normal fixed bar. Keep the new tab visible
+     above both snapshots without fading or moving the navigation. */
+  ::view-transition-group(mobile-nav) {
+    z-index: 1;
+    animation: none;
+  }
+  ::view-transition-old(mobile-nav) {
+    display: none;
+  }
+  ::view-transition-new(mobile-nav) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
 }
 @keyframes page-leave {
   to {

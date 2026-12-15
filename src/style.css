@@ -1145,6 +1145,7 @@ main:focus {
   }
   .navigation {
     position: fixed;
+    view-transition-name: mobile-nav;
     bottom: 0;
     left: 0;
     right: 0;
