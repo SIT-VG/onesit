@@ -5,7 +5,7 @@ export const site = {
   name: "OneSIT",
   url: (import.meta.env.VITE_SITE_URL || "https://onesit.app").replace(/\/$/, ""),
   repository: "https://github.com/SIT-VG/onesit",
-  feedback: "https://app.sli.do/event/aTFUhNXvYZHENxDvqvCy8N",
+  feedback: "/feedback",
   description:
     "Campus services, academic dates and student events in one place. An open-source companion for SIT students.",
   affiliation: "Not affiliated with SIT.",
@@ -13,6 +13,10 @@ export const site = {
 export const pageMeta: Record<string, { title: string; description: string }> =
   {
     "/": { title: "Your campus companion", description: site.description },
+    "/feedback": {
+      title: "Anonymous Feedback",
+      description: "Send a private message to OneSIT moderators or post a public suggestion and vote on ideas from other students.",
+    },
     "/services": {
       title: "Services",
       description:

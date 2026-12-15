@@ -160,19 +160,13 @@ export function CampusDock({
               </span>
             </a>
           </section>
-          <a
-            class="dock-feedback"
-            href={site.feedback}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img src="/services/slido.png" alt="" width="24" height="24" />
+          <a class="dock-feedback" href={site.feedback}>
+            <Icon name="feedback" width="24" height="24" />
             <span class="dock-feedback-copy">
               <strong>Anonymous feedback</strong>
-              <span>Any topic, via Slido.</span>
+              <span>Send privately or post a suggestion</span>
             </span>
-            <Icon name="external" />
-            <span class="sr-only">Open Slido in a new tab</span>
+            <Icon name="arrow" />
           </a>
         </div>
       </div>

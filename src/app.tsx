@@ -45,6 +45,7 @@ const Calendar = lazy(() => import("./pages/AcademicCalendar"));
 const UsefulLinks = lazy(() => import("./pages/UsefulLinks"));
 const Support = lazy(() => import("./pages/Support"));
 const Tribes = lazy(() => import("./pages/Tribes"));
+const Feedback = lazy(() => import("./pages/Feedback"));
 const AppContext = createContext<{
   preferences: Preferences;
   update: (p: Preferences) => void;
@@ -190,6 +191,7 @@ function Shell() {
             <ErrorBoundary>
               <Router>
                 <Route path="/" component={Home} />
+                <Route path="/feedback" component={Feedback} />
                 <Route path="/services" component={Services} />
                 <Route path="/academic-calendar" component={CalendarPage} />
                 <Route path="/transport" component={Transport} />
@@ -591,7 +593,8 @@ function About() {
         School websites and third-party services have their own terms and
         privacy policies. OneSIT stores personal settings in your browser and
         does not collect your school credentials. The transport screen requests
-        bus estimates from ArriveLah.
+        bus estimates from ArriveLah. Feedback messages are stored in Supabase.
+        Private messages go to OneSIT moderators. Public suggestions appear immediately.
       </p>
     </div>
   );

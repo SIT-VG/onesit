@@ -5,7 +5,7 @@ const origin = (
   process.env.VITE_SITE_URL || "https://onesit.app"
 ).replace(/\/$/, "");
 const tribes = Object.keys(tribePages);
-const routes = ["/", "/services", "/academic-calendar", "/transport", "/useful-links", "/support", ...tribes, "/events", "/more", "/about", "/coming-soon"];
+const routes = ["/", "/services", "/feedback", "/academic-calendar", "/transport", "/useful-links", "/support", ...tribes, "/events", "/more", "/about", "/coming-soon"];
 await fs.writeFile(
   "dist/robots.txt",
   `User-agent: *\nAllow: /\nDisallow: /tools/\nSitemap: ${origin}/sitemap.xml\n`,
@@ -21,6 +21,7 @@ const manifest = JSON.parse(
   await fs.readFile("dist/.vite/manifest.json", "utf8"),
 );
 const routeChunks = {
+  "feedback/index.html": "src/pages/Feedback.tsx",
   "academic-calendar/index.html": "src/pages/AcademicCalendar.tsx",
   ...Object.fromEntries(tribes.map(route => [route.slice(1) + "/index.html", "src/pages/Tribes.tsx"])),
   "transport/index.html": "src/pages/Transport.tsx",

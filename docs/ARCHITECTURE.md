@@ -2,7 +2,7 @@
 
 ## Application
 
-Preact renders a shared shell and routes with preact-iso. Vite prerenders every public page. The service directory is local to the build; the transport page requests bus estimates from ArriveLah in the browser. There is no database, backend function or authenticated API.
+Preact renders a shared shell and routes with preact-iso. Vite prerenders every public page. The service directory is local to the build; the transport page requests bus estimates from ArriveLah in the browser. Only [feedback](FEEDBACK.md) uses a backend, with one Vercel function and a separate Supabase project.
 
 Primary screens share a small bundle. Academic Calendar, Transport, Useful Links, Find Your Tribe, Support & Financial Aid and the newsletter editor are separate dynamic imports. The newsletter parser runs in a worker and never loads on ordinary app pages. The build enforces an initial JavaScript budget of 60 KiB gzip and a CSS budget of 15 KiB gzip, including static imports. The generated `dist/bundle-report.json` records measured bytes.
 
@@ -19,7 +19,7 @@ Support & Financial Aid keeps contact links and the application guide in `src/pa
 - Catalogue: section ID and title, then entries with stable IDs, titles, summaries, organisers, displayed dates and venues, local poster paths, preview paths, image dimensions, addition dates and labelled external actions. Home and Events use `currentCatalogue` to filter the same `src/data/catalogue.json` records in newsletter order. Optional `registrationCloses` and `endDate` fields use Singapore calendar dates. Individual actions may have a `closesOn` date. Empty event sections disappear, and Announcements retains the three newest `addedOn` dates. Registration and other action URLs come from the newsletter or decoded poster QR codes.
 - Newsletter review exports: dated event summaries with timezones, source URLs and optional registration deadlines. These are a separate format used by the local review tool, not the displayed catalogue.
 
-School service icons are original category illustrations. They are checked-in SVGs, including the greyed-out future services. The Slido favicon is also stored locally. No favicon service or third-party image host is contacted by a visitor.
+School service icons are original category illustrations. They are checked-in SVGs, including the greyed-out future services. No favicon service or third-party image host is contacted by a visitor.
 
 ## Preferences and dates
 

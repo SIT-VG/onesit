@@ -16,6 +16,10 @@ For a fork, import the repository into Vercel, select Vite, use `npm run build` 
 
 Bus estimates use the public ArriveLah endpoint. No API key is required. The content security policy permits connections to `https://arrivelah2.busrouter.sg`; see [Transport data](TRANSPORT.md) for refresh behaviour and source limitations.
 
+## Feedback
+
+Share [onesit.app/feedback](https://onesit.app/feedback) or the [printable QR code](media/feedback-qr.svg). Only the [feedback page](FEEDBACK.md) uses the database. Browser tests use synthetic data. Contributors need no database keys or moderator access.
+
 ## Testing
 
 ```sh

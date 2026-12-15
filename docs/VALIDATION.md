@@ -2,6 +2,12 @@
 
 Validation records through 15 December 2026, using production builds.
 
+## Native feedback, 15 December 2026
+
+- TypeScript, ESLint, 31 logic tests and the production build passed. All 32 applicable browser tests passed. The optional private newsletter test was skipped.
+- Checked the empty form, public board and moderation view at 320, 390, 768, 1024 and 1440 pixels. The automated accessibility checks reported no violations or horizontal overflow.
+- Verified two synthetic messages in the separate feedback database. The private item stayed out of the public list. The public item appeared immediately. Repeat votes counted once and removing the vote worked. Private reads, status changes and deletion required the moderator key. Both messages were removed after testing.
+
 ## Academic Calendar, 15 December 2026
 
 - TypeScript, ESLint, 28 logic tests and 28 applicable production browser tests passed. The private newsletter test was skipped.

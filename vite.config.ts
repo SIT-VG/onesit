@@ -9,6 +9,7 @@ export default defineConfig({
         renderTarget: "#app",
         additionalPrerenderRoutes: [
           "/services",
+          "/feedback",
           "/academic-calendar",
           "/transport",
           "/useful-links",

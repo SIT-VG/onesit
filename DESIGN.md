@@ -4,7 +4,7 @@
 
 OneSIT is a mobile campus companion. The owner selected Campus Dock: compact academic context, one selectable countdown, favourite service icons and What’s Happening. Remove the large week number and Today at SIT heading. Use RBS and Campus Map as service labels. Use the selected wordmark without bottom text.
 
-Keep Preact, Vite and TypeScript. Static pages, local assets and system fonts keep loading quick. No login, calendar integration, server or additional animation library.
+Keep Preact, Vite and TypeScript. Static pages, local assets and system fonts keep loading quick. Only anonymous feedback uses a backend. Keep the rest of the app static and free of login screens, calendar integration and additional animation libraries.
 
 ## Concepts considered
 
@@ -85,38 +85,11 @@ The academic information supports the shortcuts. Do not restore the large week c
 
 ## Anonymous feedback
 
-The owner chose Home, directly below the shortcuts, for a small link to the supplied Slido event. Keep Preact, Vite, system fonts and existing CSS; this addition needs no runtime dependency or embedded form.
+The Home link below the shortcuts opens /feedback. Use the local message icon and an internal arrow. Do not load feedback records on Home.
 
-Three component directions were considered:
+Private is the default. Keep the audience visible beside the form and name the action on the submit button. Public posts appear immediately. Students can jump to suggestions on phones. Wider screens place the form and the board side by side.
 
-| Direction | Anchor and treatment | Signature, emotion and frame | Originality / fit / feasibility / portability |
-| --- | --- | --- | --- |
-| Dock note | The chosen Campus Dock gains one compact feedback row after All services. | The external-link icon moves towards its destination on hover. Calm and available; a small favicon and two lines below the dock. | 3 / 5 / 5 / 3 |
-| Campus dropbox | Campus suggestion boxes inform a wide ruled feedback strip. | A line opens on focus. Inviting; a larger slot between shortcuts and events. | 4 / 3 / 4 / 3 |
-| Utility chip | The app's existing utility controls gain a single icon and label. | Press feedback matches settings. Immediate; a small isolated chip below the dock. | 2 / 4 / 5 / 4 |
-
-Choose Dock note: it fits the requested placement and gives the anonymous purpose enough space without adding a new section heading.
-
-Idea: Make feedback as easy to reach as a campus shortcut.
-Metaphor: A note attached to the existing app dock.
-Signature: A small external-link icon moves up and right, using the current 160ms easing.
-Emotion: Easy to approach.
-Motion verb: Slot into place.
-Screenshot: Shortcuts, All services, then a single feedback row before What's Happening.
-
-Use the existing white, charcoal, grey and red palette. Keep Slido's official green favicon at 24px as the destination identifier. The row uses a 12px radius, 12px inner gap, a 15px label and 12px supporting text. The whole row is a touch target at least 72px high. Keep it still at rest and remove motion under reduced-motion preferences.
-
-```text
-[favourite shortcuts]
-All services                         8 available
-[Slido] Anonymous feedback                    ↗
-        Any topic, via Slido.
-What's Happening
-```
-
-The genericness check removed a separate feedback heading and decorative icon container. This remains a small utility within the selected Campus Dock. It opens Slido in a new tab without loading Slido code, sending a referrer or submitting responses from OneSIT. The event's composer showed an optional name field when checked on 19 November 2026; its host controls future settings.
-
-The first review prompted naming Slido in the visible supporting text. The title already states that feedback is anonymous; the second line identifies the destination without claiming a specific recipient that the event does not name.
+The private moderator link opens an inbox and a separate public board. Require confirmation before removing a message. Leave the moderation key out of the address bar and browser storage.
 
 ## Useful Links
 

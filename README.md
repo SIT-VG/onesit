@@ -29,7 +29,7 @@ Not affiliated with SIT.
 - Check [Punggol Coast bus arrivals and MRT timings](https://onesit.app/transport).
 - Download [Brightspace Pulse and MediHub](https://onesit.app/useful-links) or learn to export your timetable.
 - Find [counselling, accessibility and financial aid contacts](https://onesit.app/support).
-- Send anonymous feedback through Slido from Home.
+- Send [private feedback](https://onesit.app/feedback), post public suggestions and upvote ideas.
 
 OneSIT saves your preferences in your browser. No OneSIT account is required.
 
@@ -43,6 +43,8 @@ OneSIT saves your preferences in your browser. No OneSIT account is required.
 </p>
 
 </details>
+
+[Feedback screenshot](docs/media/mobile-feedback.png) · [Printable feedback QR code](docs/media/feedback-qr.svg)
 
 ## Run locally
 
@@ -61,6 +63,6 @@ The [newsletter tool](docs/NEWSLETTERS.md) processes email files locally for rev
 
 ## Credits and licence
 
-A member of SIT Vanguard piloted OneSIT. The wordmark draws on SIT Vanguard’s identity. OneSIT uses original service icons and [Slido’s favicon](public/services/ATTRIBUTION.md) for feedback.
+A member of SIT Vanguard piloted OneSIT. The wordmark draws on SIT Vanguard’s identity. OneSIT uses original service icons.
 
 The [MIT licence](LICENSE) covers the application code and original assets. Third-party names and materials retain their respective rights.

@@ -13,6 +13,8 @@ playwright-report/
 *.eml
 private/
 drafts/
+supabase/.temp/
+supabase/.branches/
 *.log
 *.tsbuildinfo
 .DS_Store
