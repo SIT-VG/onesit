@@ -4,9 +4,13 @@
 
 Preact renders a shared shell and routes with preact-iso. Vite prerenders every public page. The service directory is local to the build; the transport page requests bus estimates from ArriveLah in the browser. There is no database, backend function or authenticated API.
 
-Primary screens share a small bundle. Transport and the newsletter editor are separate dynamic imports. The newsletter parser runs in a worker and never loads on ordinary app pages. The build enforces an initial JavaScript budget of 60 KiB gzip and a CSS budget of 15 KiB gzip, including static imports. The generated `dist/bundle-report.json` records measured bytes.
+Primary screens share a small bundle. Academic Calendar, Transport, Useful Links, Find Your Tribe, Support & Financial Aid and the newsletter editor are separate dynamic imports. The newsletter parser runs in a worker and never loads on ordinary app pages. The build enforces an initial JavaScript budget of 60 KiB gzip and a CSS budget of 15 KiB gzip, including static imports. The generated `dist/bundle-report.json` records measured bytes.
 
-The build adds the transport chunk's stylesheet and module preload to `/transport` HTML only. This prevents delayed route styling without increasing Home's downloads. The browser requests bus data only while the Bus arrivals panel is visible; see [Transport data](TRANSPORT.md).
+The build includes the stylesheet and module preload for Academic Calendar, Transport, Useful Links, Support & Financial Aid and [Find Your Tribe](TRIBES.md) in each page's own HTML. This prevents delayed styling without adding those files to Home. The browser requests bus data only while the Bus arrivals panel is visible. See [Transport data](TRANSPORT.md).
+
+Useful Links keeps its destinations and guide copy in `src/data/useful-links.tsx` and illustrations in `public/links/`. Update search terms in `src/data/services.ts` when adding a new group or app. The guides work with native HTML disclosure controls. OneSIT does not load third-party feeds, collect credentials or import calendar files.
+
+Support & Financial Aid keeps contact links and the application guide in `src/pages/Support.tsx`. Check [Student Wellness](https://www.singaporetech.edu.sg/life-at-sit/student-wellness), [mindline SIT](https://mindline.sg/sit), [Financial Aid](https://www.singaporetech.edu.sg/admissions/financial-aid), [Contact Us](https://www.singaporetech.edu.sg/contact-us) and the [Office Directory](https://www.singaporetech.edu.sg/contact-us/office-directory) when updating the page. The Estates number came from the project owner. SIT's [matriculation contacts](https://www.singaporetech.edu.sg/admissions/undergraduate/matriculation/contact-us) list it for the IT Helpdesk. Keep that distinction visible.
 
 ## Public records
 
@@ -19,11 +23,17 @@ School service icons are original category illustrations. They are checked-in SV
 
 ## Preferences and dates
 
+The traditions list selects the trimester containing full weeks of that month. Its highlight includes the partial weeks at both ends within that trimester. In particular, January belongs to trimester 2 and August to trimester 3. Choosing another year or trimester clears the month selection.
+
+The [SIT and joint degree calendar](https://www.singaporetech.edu.sg/admissions/undergraduate/academic-calendar-sit-and-joint-programmes) supplies all nine term boundaries in `src/data/calendar.ts`. The calendar at `/academic-calendar` builds inclusive Monday to Sunday ranges from those boundaries. Home uses the same boundaries for its week and countdowns. The public calendar does not apply personal overrides.
+
+When adding a year, check the schedule against SIT, update the verification date and transcribe the holiday marks by term ID and week in `src/data/academic-calendar.ts`. A week may have both marks. Verify any change to the 18, 17 and 17-week pattern before extending the tests. The traditions list records typical months supplied by the project owner. It contains no inferred event dates. The Club Fair name follows [SIT's first-year programme](https://www.singaporetech.edu.sg/life-at-sit/life-campus).
+
 `onesit.preferences.v1` stores favourites, date overrides and the selected countdown in localStorage. The reader validates the version and filters invalid service IDs and dates. Existing preferences without a countdown selection retain their favourites and dates and default to Final assessment. Invalid countdown values also fall back to Final assessment. Corrupt data returns defaults; unavailable storage leaves changes in memory and shows a warning in settings. Tabs receive storage events.
 
 Academic calculations use calendar days in Asia/Singapore, including week 7 as recess, week 14 as final assessment and subsequent weeks as the break. A 30-second check and a visibility-change check refresh the date after midnight or device suspension. Unpublished periods do not invent a week number. Countdown targets include the current ongoing period, then the next published period. Personal dates replace their respective target and never display a negative countdown.
 
-The same clock updates catalogue expiry. A dated deadline remains visible through that Singapore date. The static HTML is filtered at build time; JavaScript updates it using the visitor's current date. Capacity-based closures and undated forms still need review because OneSIT does not poll organisers' registration forms.
+The same clock updates catalogue expiry. A dated deadline remains visible through that Singapore date. The static HTML records its Singapore date in `data-catalogue-day`. Preact first matches that list, then checks the current date. This keeps posters and links paired with the correct entries when a registration deadline passes between builds. Capacity-based closures and undated forms still need review because OneSIT does not poll organisers' registration forms.
 
 ## Publication and privacy
 

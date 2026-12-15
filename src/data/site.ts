@@ -1,7 +1,10 @@
+import tribePages from "./tribe-pages.json";
+
+export const tribeRoutes = Object.keys(tribePages);
 export const site = {
   name: "OneSIT",
-  url: import.meta.env.VITE_SITE_URL || "https://onesit.vercel.app",
-  repository: "https://github.com/holsoma/onesit",
+  url: (import.meta.env.VITE_SITE_URL || "https://onesit.app").replace(/\/$/, ""),
+  repository: "https://github.com/SIT-VG/onesit",
   feedback: "https://app.sli.do/event/aTFUhNXvYZHENxDvqvCy8N",
   description:
     "Campus services, academic dates and student events in one place. An open-source companion for SIT students.",
@@ -20,10 +23,25 @@ export const pageMeta: Record<string, { title: string; description: string }> =
       description:
         "Current internal and external events, registration links, posters and the latest campus announcements.",
     },
+    "/academic-calendar": {
+      title: "Academic Calendar",
+      description: "Compare SIT and joint degree programme dates for AY2025/26, AY2026/27 and AY2027/28. Find study weeks, recess, assessments, breaks and SIT traditions.",
+    },
     "/transport": {
-      title: "Punggol transport",
+      title: "Punggol Transport",
       description: "Bus arrival estimates at Punggol Coast Interchange and official first and last MRT train times towards HarbourFront.",
     },
+    "/useful-links": {
+      title: "Useful Links",
+      description:
+        "Find SIT Instagram accounts, the Voices of SIT Punggol Telegram group, app downloads and guides for MediHub, Brightspace Pulse and SIT Timetable Grabber.",
+    },
+    "/support": {
+      title: "Support & Financial Aid",
+      description:
+        "Contact SIT counselling, explore mindline SIT, request accessibility support, apply for financial aid and find campus office contacts.",
+    },
+    ...tribePages,
     "/more": {
       title: "Your OneSIT",
       description:
@@ -37,7 +55,7 @@ export const pageMeta: Record<string, { title: string; description: string }> =
     "/coming-soon": {
       title: "Coming soon",
       description:
-        "Food ordering, healthcare, campus facilities and more on the OneSIT roadmap.",
+        "Food ordering, direct healthcare access and campus facilities on the OneSIT roadmap.",
     },
     "/tools/newsletter": {
       title: "Newsletter review",

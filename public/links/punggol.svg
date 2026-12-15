@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 114" fill="none">
+  <defs>
+    <pattern id="windows" width="10" height="9" patternUnits="userSpaceOnUse">
+      <path fill="#b67570" d="M0 0h6v5H0z"/>
+    </pattern>
+    <pattern id="fins" width="8" height="18" patternUnits="userSpaceOnUse">
+      <path fill="#983041" d="M0 0h8v18H0z"/>
+      <path fill="#dc4d53" d="M0 0h5v18H0z"/>
+      <path fill="#ed8581" d="M0 0h1v18H0z"/>
+    </pattern>
+    <g id="tree">
+      <path d="M-3-14v-11M-3-20l-6-6M-3-16l9-9M-3-20l3-6M-3-14v14" stroke="#41424c" stroke-width="2"/>
+      <path d="M-13-20c-9-1-10-13-1-15 1-9 16-10 19 0 12-3 17 13 5 15z" fill="currentColor"/>
+    </g>
+  </defs>
+  <path fill="#fbe9e4" d="M0 0h480v114H0z"/>
+  <circle cx="256" cy="64" r="49" fill="#ffc6a4"/>
+  <path d="M28 25h27m-9-6h22m125 31h34m-22-6h13m61-17h34m-21 5h31M4 73h34" stroke="#fffaf6" stroke-width="4" stroke-linecap="round"/>
+  <path fill="#f0cbca" d="M0 59h18v27h6V69h17v14h12V50h23v27h8V63h35v14h29V60h16v18h21v-9h19v14h36V58h8v-5h11v25h5V65h13V46h19v35h184v33H0z"/>
+  <path d="M-6 41c36 18 93 14 107-6 16-24-22-24-20-4 3 23 44 19 72-2" stroke="#cb4351" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <path fill="#f09d8f" d="m66 72 68-15 56 10v39H66z"/>
+  <path fill="url(#windows)" d="m66 76 68-15v43H66z"/>
+  <path fill="#c96565" d="m134 57 56 10v39h-56z"/>
+  <path d="m66 84 68-13 56 9M66 96l68-11 56 8" stroke="#ffd3b9" stroke-width="3"/>
+  <path fill="#814252" d="m300 56 77-23 103 15v63H300z"/>
+  <path fill="#e89079" d="m300 56 77-23v72h-77z"/>
+  <path d="m302 68 75-21 97 12M302 82l75-19 97 11" stroke="#fff1df" stroke-width="6"/>
+  <path fill="#792c42" d="m357 35 83-19 40 11v66H357z"/>
+  <path fill="url(#fins)" d="m349 31 92-19v78h-92z"/>
+  <path d="m347 32 94-20 39 10M347 50l94-18 39 8M347 67l94-15 39 6" stroke="#ffb49e" stroke-width="4"/>
+  <path d="m441 12 39 10v57l-39-6z" fill="#8f3040" fill-opacity=".7"/>
+  <path fill="#424756" d="m253 83 148-18 79 10v39H253z"/>
+  <path fill="#707786" d="m261 88 135-14v22H261z"/>
+  <path d="M275 85v20m15-21v21m16-23v23m17-25v25m18-26v26m19-30v30m19-31v31" stroke="#333847" stroke-width="3"/>
+  <path d="m243 84 158-18 79 8" stroke="#fff4e7" stroke-width="5"/>
+  <use href="#tree" transform="translate(236 107) scale(1.18)" color="#6d8579"/>
+  <use href="#tree" transform="translate(264 110) scale(.8)" color="#93a489"/>
+  <use href="#tree" transform="translate(43 109) scale(1.30)" color="#788e80"/>
+  <use href="#tree" transform="translate(81 109) scale(.75)" color="#465b60"/>
+  <use href="#tree" transform="translate(20 114)" color="#435b5e"/>
+  <use href="#tree" transform="translate(408 110) scale(1.2)" color="#9dab89"/>
+  <use href="#tree" transform="translate(459 114) scale(1.73)" color="#617b72"/>
+  <path d="M0 103q72-11 158-5t178-1q52-7 144 6v11H0z" fill="#faf4e9"/>
+  <path d="M0 108q175-6 300 6H0zm480-6q-78-3-163 12h163z" fill="#a8b397"/>
+  <path d="M105 105V85m102 20V85" stroke="#3a3b46" stroke-width="4"/>
+  <rect x="97" y="73" width="118" height="20" rx="4" fill="#343542"/>
+  <rect x="100" y="76" width="31" height="14" rx="3" fill="#9846a5"/>
+  <g fill="white" font-family="Arial,sans-serif" font-weight="bold">
+    <text x="104" y="86" font-size="9">NE18</text>
+    <text x="136" y="86.5" font-size="10">Punggol Coast</text>
+  </g>
+</svg>

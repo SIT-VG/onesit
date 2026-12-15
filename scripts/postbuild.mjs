@@ -1,9 +1,11 @@
 import fs from "node:fs/promises";
 import { gzipSync } from "node:zlib";
+import tribePages from "../src/data/tribe-pages.json" with { type: "json" };
 const origin = (
-  process.env.VITE_SITE_URL || "https://onesit.vercel.app"
+  process.env.VITE_SITE_URL || "https://onesit.app"
 ).replace(/\/$/, "");
-const routes = ["/", "/services", "/transport", "/events", "/more", "/about", "/coming-soon"];
+const tribes = Object.keys(tribePages);
+const routes = ["/", "/services", "/academic-calendar", "/transport", "/useful-links", "/support", ...tribes, "/events", "/more", "/about", "/coming-soon"];
 await fs.writeFile(
   "dist/robots.txt",
   `User-agent: *\nAllow: /\nDisallow: /tools/\nSitemap: ${origin}/sitemap.xml\n`,
@@ -19,13 +21,17 @@ const manifest = JSON.parse(
   await fs.readFile("dist/.vite/manifest.json", "utf8"),
 );
 const routeChunks = {
+  "academic-calendar/index.html": "src/pages/AcademicCalendar.tsx",
+  ...Object.fromEntries(tribes.map(route => [route.slice(1) + "/index.html", "src/pages/Tribes.tsx"])),
   "transport/index.html": "src/pages/Transport.tsx",
+  "useful-links/index.html": "src/pages/UsefulLinks.tsx",
+  "support/index.html": "src/pages/Support.tsx",
 };
 for (const file of files.filter((f) => f.endsWith(".html"))) {
   const path = `dist/${file}`;
   let html = await fs.readFile(path, "utf8");
   html = html
-    .replaceAll("https://onesit.vercel.app/og.png", origin + "/og.png")
+    .replaceAll("https://onesit.app/og.png", origin + "/og.png")
     .replace(/(<img\b[^>]*?\s)alt(?=[\s>])/g, '$1alt=""');
   const chunkKey = routeChunks[file.replaceAll("\\", "/")];
   if (chunkKey) {

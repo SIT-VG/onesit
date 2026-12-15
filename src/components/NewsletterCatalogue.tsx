@@ -4,15 +4,23 @@ import "./newsletter-catalogue.css";
 import { currentCatalogue } from "../lib/catalogue";
 import { singaporeDay } from "../lib/dates";
 
+// Match the static entries during hydration before applying today's deadlines.
+// Otherwise an event can inherit a previous entry's link and poster.
+const initialDay =
+  (typeof document !== "undefined" &&
+    document.querySelector<HTMLElement>("[data-catalogue-day]")?.dataset.catalogueDay) ||
+  singaporeDay();
+
 export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean; now?: Date | null }) {
   const SectionHeading = nested ? "h3" : "h2";
   const EntryHeading = nested ? "h4" : "h3";
-  const sections = currentCatalogue(catalogue, singaporeDay(now ?? new Date()));
+  const day = now ? singaporeDay(now) : initialDay;
+  const sections = currentCatalogue(catalogue, day);
 
-  if (!sections.length) return <p class="help-note">New entries will appear after the next newsletter update.</p>;
+  if (!sections.length) return <p class="help-note" data-catalogue-day={day}>New entries will appear after the next newsletter update.</p>;
 
   return (
-    <div class="newsletter-catalogue">
+    <div class="newsletter-catalogue" data-catalogue-day={day}>
       <nav class="catalogue-sections" aria-label="Newsletter sections">
         {sections.map((section) => (
           <a

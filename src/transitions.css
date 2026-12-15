@@ -63,10 +63,10 @@ main {
     animation-timing-function: var(--ease);
   }
   ::view-transition-old(page-content) {
-    animation: 120ms var(--ease) both page-leave;
+    animation: 80ms var(--ease) both page-leave;
   }
   ::view-transition-new(page-content) {
-    animation: 160ms var(--ease) both page-enter;
+    animation: 130ms 30ms var(--ease) both page-enter;
   }
 }
 @keyframes page-leave {

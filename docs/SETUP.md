@@ -8,11 +8,9 @@ Install Node.js 22.12 or later. Run `npm ci` and `npm run dev`. The website work
 
 ## Vercel
 
-Import the public GitHub repository, select Vite, use `npm run build` and publish `dist`. Production follows `main`. Use preview deployments for pull requests.
+[OneSIT](https://onesit.app) runs on Vercel. Production follows `main` in [SIT-VG/onesit](https://github.com/SIT-VG/onesit). Pull requests use preview deployments.
 
-The live website is https://onesit.vercel.app, connected to the GitHub repository for deployments from `main`. Preview deployments are handled by Vercel for pull requests.
-
-Set `VITE_SITE_URL` to a different production origin before building a fork, so canonical links, social metadata and the sitemap match its deployment. This is a public value, not a secret. The checked-in default is `https://onesit.vercel.app`.
+For a fork, import the repository into Vercel, select Vite, use `npm run build` and publish `dist`. Set the production environment variable `VITE_SITE_URL` to the public site address before building. It defaults to `https://onesit.app`. Rebuild after changing it to update canonical links, sharing previews and the sitemap.
 
 `vercel.json` sets caching and restrictive security headers. Hashed assets have a one-year immutable browser cache. Pages use the platform's normal static-file handling. The newsletter tool needs same-origin workers and local blob images, not a remote upload endpoint.
 

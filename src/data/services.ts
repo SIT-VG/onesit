@@ -2,6 +2,7 @@ export type Service = {
   id: string;
   name: string;
   description: string;
+  sections?: Record<string, string>;
   category: "Study" | "Campus" | "Life" | "Career";
   status: "available" | "soon";
   url?: string;
@@ -48,7 +49,7 @@ export const services: Service[] = [
   },
   {
     id: "intranet",
-    name: "Student intranet",
+    name: "Student Intranet",
     description: "Notices & student resources",
     category: "Study",
     status: "available",
@@ -57,11 +58,11 @@ export const services: Service[] = [
   },
   {
     id: "calendar",
-    name: "Academic calendar",
-    description: "Published trimester dates",
+    name: "Academic Calendar",
+    description: "Trimester dates, breaks & SIT traditions",
     category: "Study",
     status: "available",
-    url: "https://www.singaporetech.edu.sg/admissions/undergraduate/academic-calendar-sit-and-joint-programmes",
+    url: "/academic-calendar",
     icon: "calendar",
   },
   {
@@ -72,6 +73,55 @@ export const services: Service[] = [
     status: "available",
     url: "https://readytalent2.singaporetech.edu.sg/",
     icon: "career",
+  },
+  {
+    id: "transport",
+    name: "Punggol Transport",
+    description: "Bus arrivals & MRT operating hours",
+    category: "Campus",
+    status: "available",
+    url: "/transport",
+    icon: "transport",
+  },
+  {
+    id: "community",
+    name: "Useful Links",
+    description: "Student apps, guides & community groups",
+    sections: {
+      instagram: "Instagram SingaporeTech SIT Sports sitsports SIT Vanguard sit.vanguard sitvanguard Office of SITizen Experience sit.ose SITizen Ambassadors sit.sams",
+      "community-title": "Voices of Punggol Voices of SIT Punggol Telegram",
+      medihub: "Howden MediHub",
+      pulse: "Brightspace Pulse xSiTe",
+      timetable: "SIT Timetable Grabber Google Chrome extension Chrome Web Store IN4SIT Course Management My Weekly Schedule List View .ics",
+    },
+    category: "Life",
+    status: "available",
+    url: "/useful-links",
+    icon: "community",
+  },
+  {
+    id: "tribes",
+    name: "Find Your Tribe",
+    description: "Student clubs, CCAs & committees",
+    category: "Life",
+    status: "available",
+    url: "/find-your-tribe",
+    icon: "tribes",
+  },
+  {
+    id: "support",
+    name: "Support & Financial Aid",
+    description: "Student wellbeing & campus contacts",
+    sections: {
+      counselling: "Counselling counsellor mental health mindline SIT student wellness helpline appointment peer support 6592 2030",
+      accessibility: "Accessibility support disability disabilities special needs assistive technology exam arrangements Registrar 6592 2091",
+      "financial-aid": "Financial aid bursaries bursary scholarships tuition fees loans grants laptop support emergency funds FAS 6592 1136",
+      enquiries: "General enquiries Estates facilities IT Helpdesk Office Directory OSE student finance GIRO 6592 8511 6592 1189",
+    },
+    category: "Life",
+    status: "available",
+    url: "/support",
+    icon: "support",
   },
   {
     id: "cates",
@@ -90,39 +140,41 @@ export const services: Service[] = [
     icon: "food",
   },
   {
-    id: "transport",
-    name: "Punggol transport",
-    description: "Bus arrivals & MRT operating hours",
-    category: "Campus",
-    status: "available",
-    url: "/transport",
-    icon: "transport",
-  },
-  {
     id: "medihub",
     name: "MediHub",
-    description: "Student healthcare access",
+    description: "Direct access. Find the app in Useful Links.",
     category: "Life",
     status: "soon",
     icon: "health",
   },
   {
     id: "facilities",
-    name: "Campus facilities",
+    name: "Campus Facilities",
     description: "Rooms, studios, sports & printing",
     category: "Campus",
     status: "soon",
     icon: "facilities",
   },
-  {
-    id: "community",
-    name: "Useful links",
-    description: "Student tools & community channels",
-    category: "Life",
-    status: "soon",
-    icon: "community",
-  },
 ];
 
 export const defaultFavourites = ["in4sit", "xsite", "rbs", "map"];
 export const categories = ["All", "Study", "Campus", "Life", "Career"] as const;
+
+export function searchServices(category: string, query: string): Service[] {
+  const term = query.trim().toLowerCase()
+    .replace(/\band\b/g, "&")
+    .replace(/^(?:\+65\s*)?(\d{4})(\d{4})$/, "$1 $2");
+  return services.flatMap(service => {
+    if (category !== "All" && service.category !== category) return [];
+    if (service.name.toLowerCase().startsWith(term)) return [service];
+    if (service.sections && service.url) {
+      const match = Object.entries(service.sections).find(([, terms]) =>
+        terms.toLowerCase().includes(term),
+      );
+      if (match) return [{ ...service, url: `${service.url}#${match[0]}` }];
+    }
+    return `${service.name} ${service.description} ${service.category}`.toLowerCase().includes(term)
+      ? [service]
+      : [];
+  });
+}

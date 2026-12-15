@@ -1,0 +1,180 @@
+import { test, expect } from "@playwright/test";
+
+const directory = "/find-your-tribe";
+
+test("Services places inactive cards last and opens the directory on demand", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(request.url()));
+  await page.goto("/services");
+  await expect(page.locator(".service-grid h3")).toHaveText([
+    "IN4SIT",
+    "xSiTe",
+    "RBS",
+    "Campus Map",
+    "Student Intranet",
+    "Academic Calendar",
+    "ReadyTalent",
+    "Punggol Transport",
+    "Useful Links",
+    "Find Your Tribe",
+    "Support & Financial Aid",
+    "Cates",
+    "Wholesome",
+    "MediHub",
+    "Campus Facilities",
+  ]);
+  await expect(page.locator(".service-soon a, .service-soon button")).toHaveCount(0);
+  await page.getByRole("searchbox").fill("CCA");
+  expect(requests.some((url) => /Tribes-|\/tribes\//.test(url))).toBe(false);
+  await page.getByRole("link", { name: /^Find Your Tribe/ }).click();
+  await expect(page).toHaveURL(new RegExp(directory + "$"));
+  await expect(page.locator(".tribe-card")).toHaveCount(3);
+  await expect(page.locator(".tribe-columns summary")).toHaveCount(10);
+  await expect(page.locator(".tribe-list a")).toHaveCount(163);
+  await page.locator("summary").filter({ hasText: "Leadership" }).press("Enter");
+  await page.locator(".tribe-list").getByRole("link", { name: "SIT Vanguard" }).click();
+  await expect(page.locator("h1")).toHaveText("SIT Vanguard");
+  await expect(page.locator(".tribe-exco")).toHaveCount(0);
+  await expect(page.locator(".tribe-links a")).toHaveText(["@sit.vanguard", "Linktree"]);
+  await expect(page.getByRole("link", { name: "Linktree" })).toHaveAttribute(
+    "href",
+    "https://linktr.ee/sit.vanguard",
+  );
+  await expect(page.locator(".tribe-logo")).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/sit.vanguard/",
+  );
+  await page.locator(".back-link").click();
+  await expect(page.locator("h1")).toHaveText("Find Your Tribe");
+  expect(requests.some((url) => url.startsWith("https:") || url.includes("/tribes/cdm-"))).toBe(
+    false,
+  );
+});
+
+test("Vanguard replaces the post with the room and four event photos in order", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto(directory + "/vanguard");
+  await expect(page.getByRole("heading", { name: "AY26/27 Vanguard Programme" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Roles and responsibilities" })).toBeVisible();
+  await expect(page.locator("ol.tribe-roles li")).toHaveText([
+    "Represent the student voice and bridge staff perspectives with student feedback.",
+    "Build a unified community through fronting key SIT traditions with the Office of SITizen Experience.",
+    "Represent SIT externally as SITizen Ambassadors.",
+    "Develop student leaders and identify potential Vanguards.",
+  ]);
+  await expect(page.locator(".tribe-activity, .tribe-exco")).toHaveCount(0);
+  await expect(page.locator(".tribe-room img")).toHaveAttribute(
+    "src",
+    "/tribes/vanguard-room.webp",
+  );
+  await expect(page.locator(".tribe-room figcaption")).toHaveText(
+    "Our home away from home, the Vanguard room! You might catch some of us hanging out here a little too often...",
+  );
+  const photos = page.locator(".tribe-photos a");
+  await expect(photos.locator("figcaption")).toHaveText([
+    "Odyssey ’26",
+    "New Leaders’ Briefing (NLB)",
+    "SAms Orientation",
+    "PDD Opening Festival",
+  ]);
+  for (const [i, image] of [
+    "odyssey-2026",
+    "new-leaders-briefing-2026",
+    "sams-orientation",
+    "pdd-opening-festival",
+  ].entries()) {
+    const link = photos.nth(i);
+    await expect(link).toHaveAttribute("href", "/tribes/" + image + ".webp");
+    const preview = link.locator("img");
+    await expect(preview).toHaveAttribute("src", "/tribes/" + image + "-small.webp");
+    await preview.scrollIntoViewIfNeeded();
+    await preview.evaluate((img: HTMLImageElement) => img.decode());
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const [popup] = await Promise.all([page.waitForEvent("popup"), photos.last().press("Enter")]);
+  await expect(popup).toHaveURL(/\/tribes\/pdd-opening-festival\.webp$/);
+  await popup.locator("img").evaluate((img: HTMLImageElement) => img.decode());
+  await popup.close();
+  for (const [width, columns] of [
+    [390, 1],
+    [768, 1],
+    [1024, 2],
+    [1440, 4],
+  ]) {
+    await page.setViewportSize({ width, height: 960 });
+    const tops = await photos
+      .locator("figcaption")
+      .evaluateAll((captions) =>
+        captions.map((caption) => caption.getBoundingClientRect().top),
+      );
+    for (let i = 1; i < tops.length; i++) {
+      if (i % columns === 0) expect(tops[i]).toBeGreaterThan(tops[i - 1]);
+      else expect(Math.abs(tops[i] - tops[i - 1])).toBeLessThan(2);
+    }
+  }
+});
+
+test("directory search respects sports groups, handles and programme clusters", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto(directory);
+  const search = page.getByRole("searchbox");
+  await search.fill("badminton");
+  await expect(page.locator(".tribe-result h3")).toHaveText(["Varsity Teams", "Sports Clubs"]);
+  await expect(page.locator(".tribe-result a")).toHaveCount(2);
+  await search.fill("nothing matches this");
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await page.locator("summary").filter({ hasText: "Student Management Committees" }).click();
+  await expect(page.locator(".tribe-list h4:visible")).toHaveCount(5);
+  await search.fill("@SIT_CDM");
+  await expect(page.locator(".tribe-list h4")).toHaveText("Business, Communication and Design");
+  await page.locator(".tribe-list a").click();
+  await expect(page.locator("#exco")).toHaveText("AY25/26 EXCO");
+  await expect(page.locator(".tribe-exco li")).toHaveCount(10);
+  await expect(page.locator(".tribe-links a")).toHaveText(["@sit_cdm"]);
+  await expect(page.locator(".tribe-exco li").first().locator("a")).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/sit_cdm/p/DTzpgxfE5xx/",
+  );
+  await expect(page.locator(".tribe-logo")).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/sit_cdm/",
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("IEEE profile shows its own links and individual slides from the committee post", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(directory);
+  await page.getByRole("link", { name: /Student Industry Chapters IEEE/ }).click();
+  await expect(page.locator("h1")).toHaveText("IEEE SIT Student Branch");
+  await expect(page.locator(".tribe-logo")).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/ieee.sit/",
+  );
+  await expect(page.getByRole("link", { name: "Telegram" })).toHaveAttribute(
+    "href",
+    "https://t.me/+oBAa17YpcXMzNjU1",
+  );
+  await expect(page.locator(".tribe-links a")).toHaveText(["@ieee.sit", "Telegram"]);
+  await page.reload();
+  await expect(page.locator("#exco")).toHaveText("AY25/26 EXCO");
+  await expect(page.locator(".tribe-exco li")).toHaveCount(5);
+  await expect(page.locator(".tribe-exco li").last().locator("a")).toHaveAttribute(
+    "href",
+    /img_index=5$/,
+  );
+  await expect(page.locator(".tribe-exco li").last()).toContainText(
+    "Electronics and Data Engineering",
+  );
+  await expect(
+    page.locator("main a[target=_blank]:not([rel='noopener noreferrer'])"),
+  ).toHaveCount(0);
+});

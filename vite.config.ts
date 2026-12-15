@@ -1,5 +1,6 @@
 import preact from "@preact/preset-vite";
 import { defineConfig } from "vite";
+import tribePages from "./src/data/tribe-pages.json" with { type: "json" };
 export default defineConfig({
   plugins: [
     preact({
@@ -8,7 +9,11 @@ export default defineConfig({
         renderTarget: "#app",
         additionalPrerenderRoutes: [
           "/services",
+          "/academic-calendar",
           "/transport",
+          "/useful-links",
+          "/support",
+          ...Object.keys(tribePages),
           "/events",
           "/more",
           "/about",

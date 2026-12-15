@@ -87,10 +87,10 @@ test("transport can be favourited and opens inside OneSIT without background pol
   const requests: string[] = [];
   page.on("request", request => { if (request.url().includes("arrivelah2")) requests.push(request.url()); });
   await page.goto("/services");
-  await expect(page.locator(".service-soon").filter({hasText:"Punggol transport"})).toHaveCount(0);
-  await page.getByRole("button", { name: "Add Punggol transport to favourites", exact: true }).click();
+  await expect(page.locator(".service-soon").filter({hasText:"Punggol Transport"})).toHaveCount(0);
+  await page.getByRole("button", { name: "Add Punggol Transport to favourites", exact: true }).click();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Home", exact: true }).click();
-  const link = page.getByRole("link", { name: "Punggol transport", exact: true });
+  const link = page.getByRole("link", { name: "Punggol Transport", exact: true });
   await expect(link).not.toHaveAttribute("target", "_blank");
   expect(requests).toEqual([]);
   await link.click();

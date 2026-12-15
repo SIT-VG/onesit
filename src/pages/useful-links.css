@@ -1,0 +1,266 @@
+.useful-links {
+  max-width: 1040px;
+  --pad: clamp(16px, 2vw, 22px);
+}
+.useful-links .back-link { margin-bottom: 8px; }
+.useful-links .page-heading {
+  flex-flow: row wrap;
+  align-items: center;
+  margin-bottom: 26px;
+}
+.links-jump { display: none; }
+.links-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(24px, 3vw, 42px);
+}
+.links-columns h2 {
+  border-left: 3px solid var(--red);
+  padding-left: 11px;
+  margin-bottom: 16px;
+  scroll-margin-top: 24px;
+}
+.links-columns h3 { scroll-margin-top: 46px; }
+.links-tool:first-child h3 { scroll-margin-top: 86px; }
+@media (min-width: 1000px) and (min-height: 790px) {
+  .links-community { position: sticky; top: 24px; align-self: start; }
+}
+.links-telegram, .links-instagram, .links-tools {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.links-telegram, .links-account {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px var(--pad);
+}
+.links-telegram {
+  padding-top: 0;
+  padding-bottom: 16px;
+  row-gap: 16px;
+  margin-bottom: 16px;
+}
+.links-scene {
+  grid-column: 1 / -1;
+  position: relative;
+  margin-inline: calc(-1 * var(--pad));
+}
+.links-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px 11px 0 0;
+}
+.links-scene svg { position: absolute; inset: 0; width: 100%; }
+.links-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.links-avatar.plane { color: white; background: #209bd7; }
+.links-avatar.plane svg { width: 25px; height: 25px; }
+.links-avatar.campus { color: var(--red); background: var(--red-soft); }
+.links-avatar.sports { color: #a55221; background: #fcefe3; }
+.links-avatar.voice { color: #7553a0; background: #f1eafa; }
+.links-avatar.people { color: #24766d; background: #e6f1f0; }
+.links-avatar.cap { color: #3c65af; background: #e8eefb; }
+.links-label, .links-tool-title p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.links-label strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.15px;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.links-telegram strong { font-size: 17px; }
+.links-out { width: 15px; height: 15px; color: var(--muted); }
+.links-instagram h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 17px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+.links-instagram h3 svg { color: var(--red); }
+.links-instagram ul { list-style: none; padding: 0; margin: 0; }
+.links-instagram li + li { border-top: 1px solid var(--line); }
+.links-instagram li:last-child a { border-radius: 0 0 11px 11px; }
+
+.links-tool { padding: min(var(--pad), 18px) var(--pad) 6px; }
+.links-tool + .links-tool { border-top: 1px solid var(--line); }
+.links-tool-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.links-tool-title img { flex-shrink: 0; }
+.links-tool-title h3 { font-size: 17px; letter-spacing: -.4px; margin-bottom: 3px; }
+.links-setup { margin-bottom: 18px; }
+.links-example {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 18px auto 0;
+  border-radius: 9px;
+}
+.links-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 8px;
+}
+.links-download {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: 10px;
+  border: 1px solid #dcd9df;
+}
+.links-download small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.links-download .links-out { width: 13px; height: 13px; }
+.links-guide summary, .links-help, .links-jump {
+  cursor: pointer;
+  align-items: center;
+  min-height: 44px;
+  gap: 9px;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+}
+.links-guide summary {
+  display: flex;
+  list-style: none;
+  border-radius: 8px;
+  margin: 0 -8px;
+  padding: 8px;
+}
+.links-guide summary::-webkit-details-marker { display: none; }
+.links-guide summary:focus-visible { outline-offset: 1px; }
+.links-guide summary svg { width: 17px; height: 17px; }
+.links-guide summary svg:last-child { margin-left: auto; transform: rotate(90deg); }
+.links-guide[open] summary svg:last-child { transform: rotate(-90deg); }
+.links-instructions {
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  padding: 10px 0;
+}
+.links-instructions ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.links-instructions li {
+  position: relative;
+  padding-left: 38px;
+  counter-increment: step;
+}
+.links-instructions li:not(:last-child) { padding-bottom: 16px; }
+.links-instructions li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 30px;
+  bottom: 5px;
+  border-left: 1px solid #e9c4c8;
+}
+.links-instructions li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25px;
+  line-height: 25px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 650;
+}
+.links-instructions p {
+  margin-top: 16px;
+  padding: 13px 16px;
+  background: #f7f7f8;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.links-address {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  user-select: all;
+}
+.links-help {
+  display: inline-flex;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 6px;
+}
+.links-help .links-out { color: inherit; }
+@media (max-width: 999px) {
+  .useful-links { max-width: 580px; }
+  .links-columns { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .links-jump { display: inline-flex; gap: 4px; font-size: 13px; }
+  .links-jump svg { width: 16px; height: 16px; transform: rotate(90deg); }
+  .useful-links .page-heading { margin-bottom: 14px; }
+}
+@media (max-width: 720px) {
+  .useful-links .back-link { margin-top: -14px; margin-bottom: 0; }
+  .useful-links :is(a, summary) { scroll-margin-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .links-columns h2 { margin-bottom: 12px; }
+  .links-tool-title img { width: 50px; height: 50px; }
+  .links-label strong { font-size: 14px; }
+  .links-telegram strong { font-size: 16px; }
+  .links-account { padding-block: 10px; }
+  .links-download { gap: 7px; padding-inline: 4px; font-size: 13px; }
+}
+@media (max-width: 374px) {
+  .useful-links { --pad: 12px; }
+  .links-account, .links-telegram, .links-tool-title { gap: 10px; }
+  .links-actions { gap: 6px; }
+  .links-download { gap: 5px; }
+  .links-download .links-out { display: none; }
+  .links-tool-title h3 { font-size: 16px; }
+}
+@media (hover: hover) {
+  .links-account:hover, .links-telegram:hover, .links-guide summary:hover { background: #fff6f7; }
+  .links-download:hover { background: var(--red-soft); border-color: #e5b2b8; }
+  .links-help:hover, .links-jump:hover { text-decoration: underline; }
+  .links-columns a:hover .links-out { color: var(--red); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .links-columns a, .links-guide summary, .links-out, .links-jump svg, .links-guide summary svg {
+    transition: transform 160ms var(--ease), background-color 160ms, border-color 160ms;
+  }
+  .links-columns a:active, .links-guide summary:active { transform: scale(.985); }
+  .links-scene svg { transition: transform 220ms var(--ease); }
+  .links-telegram:is(:focus-visible, :active) .links-scene svg { transform: translate(2%, -3%); }
+  .links-guide[open] .links-instructions { animation: page-enter 160ms var(--ease); }
+  @media (hover: hover) {
+    .links-telegram:hover .links-scene svg { transform: translate(2%, -3%); }
+    .links-guide summary:hover svg:first-child { transform: translateY(-2px); }
+    .links-columns a:hover .links-out { transform: translate(2px, -2px); }
+    .links-jump:hover svg { transform: translateY(2px) rotate(90deg); }
+  }
+}

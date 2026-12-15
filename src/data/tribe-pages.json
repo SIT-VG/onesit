@@ -1,0 +1,18 @@
+{
+  "/find-your-tribe": {
+    "title": "Find Your Tribe",
+    "description": "Browse SIT clubs, varsity teams and student committees by type, search by name and find their Instagram pages."
+  },
+  "/find-your-tribe/vanguard": {
+    "title": "SIT Vanguard",
+    "description": "Explore the AY26/27 Vanguard Programme, see the Vanguard room and browse photos from four recent events."
+  },
+  "/find-your-tribe/ieee": {
+    "title": "IEEE SIT Student Branch",
+    "description": "Explore IEEE SIT events, find the Telegram channel and meet the AY25/26 student branch committee."
+  },
+  "/find-your-tribe/cdm": {
+    "title": "Communication and Digital Media SMC",
+    "description": "Meet the AY25/26 Communication and Digital Media Student Management Committee and see how it welcomes new students."
+  }
+}

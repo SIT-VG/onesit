@@ -1,0 +1,207 @@
+export const instagram = (handle: string) => `https://www.instagram.com/${handle}/`;
+
+type Member = {
+  name: string;
+  role: string;
+  course: string;
+  image: string;
+  post: string;
+};
+
+export type Photo = {
+  image: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
+export type ClubPost = {
+  date: string;
+  title: string;
+  text: string;
+  url: string;
+  image: string;
+  alt: string;
+  height: number;
+};
+
+export type Profile = {
+  handle: string;
+  name: string;
+  type: string;
+  links: { icon: "linktree" | "telegram"; label: string; url: string }[];
+} & (
+  | {
+      slug: "vanguard";
+      programme: string;
+      roles: string[];
+      room: Photo;
+      events: Photo[];
+    }
+  | {
+      slug: "ieee" | "cdm";
+      description: string;
+      quote: string;
+      quoteUrl?: string;
+      activity: ClubPost;
+      members: Member[];
+    }
+);
+
+const ieeePost = instagram("ieee.sit") + "p/DTolRyxE4tO/";
+const cdm = instagram("sit_cdm");
+
+function cdmMember(name: string, role: string, post: string): Member {
+  return {
+    name,
+    role,
+    course: "Communication and Digital Media",
+    image: "cdm-" + name.toLowerCase().replaceAll(" ", "-"),
+    post: cdm + "p/" + post + "/",
+  };
+}
+
+export const profiles: Profile[] = [
+  {
+    slug: "vanguard",
+    name: "SIT Vanguard",
+    handle: "sit.vanguard",
+    type: "Leadership",
+    programme: "AY26/27 Vanguard Programme",
+    roles: [
+      "Represent the student voice and bridge staff perspectives with student feedback.",
+      "Build a unified community through fronting key SIT traditions with the Office of SITizen Experience.",
+      "Represent SIT externally as SITizen Ambassadors.",
+      "Develop student leaders and identify potential Vanguards.",
+    ],
+    links: [{ icon: "linktree", label: "Linktree", url: "https://linktr.ee/sit.vanguard" }],
+    room: {
+      image: "vanguard-room",
+      alt: "Work tables, beanbags and a sofa in the Vanguard room",
+      caption:
+        "Our home away from home, the Vanguard room! You might catch some of us hanging out here a little too often...",
+      width: 1200,
+      height: 900,
+    },
+    events: [
+      {
+        image: "odyssey-2026",
+        caption: "Odyssey ’26",
+        alt: "Odyssey participants holding the red SIT flag beneath a mural of rafters",
+        width: 1200,
+        height: 800,
+      },
+      {
+        image: "new-leaders-briefing-2026",
+        caption: "New Leaders’ Briefing (NLB)",
+        alt: "The briefing team in Vanguard shirts in front of a red wall",
+        width: 1280,
+        height: 720,
+      },
+      {
+        image: "sams-orientation",
+        caption: "SAms Orientation",
+        alt: "SITizen Ambassadors posing in two rows at orientation",
+        width: 1200,
+        height: 800,
+      },
+      {
+        image: "pdd-opening-festival",
+        caption: "PDD Opening Festival",
+        alt: "Students showing their souvenirs at the Punggol Digital District festival booths",
+        width: 810,
+        height: 1080,
+      },
+    ],
+  },
+  {
+    slug: "ieee",
+    name: "IEEE SIT Student Branch",
+    handle: "ieee.sit",
+    type: "Student Industry Chapters",
+    quote: "Promoting IEEE’s mission through events & seminars at SIT.",
+    description:
+      "The student branch of the Institute of Electrical and Electronics Engineers brings students together for workshops, industry visits and talks with engineers.",
+    links: [{ icon: "telegram", label: "Telegram", url: "https://t.me/+oBAa17YpcXMzNjU1" }],
+    activity: {
+      date: "1 July 2026",
+      title: "Inside YTL PowerSeraya",
+      text: "In May, the branch and the Electrical Power Engineering SMC took students behind the scenes at a power station.",
+      url: instagram("sitepesmc") + "p/DaRe-kgE8Df/",
+      image: "ieee-visit",
+      height: 600,
+      alt: "Students visiting the YTL PowerSeraya power station",
+    },
+    // Each slide of this single post introduces a different member.
+    members: [
+      {
+        name: "Christopher Raphael Chan Sheng",
+        role: "President",
+        course: "Electrical Power Engineering",
+        image: "ieee-christopher",
+        post: ieeePost,
+      },
+      {
+        name: "Muhammad Irfan Bin Mohd Ikhlash",
+        role: "Vice-President",
+        course: "Electrical Power Engineering",
+        image: "ieee-irfan",
+        post: ieeePost + "?img_index=2",
+      },
+      {
+        name: "Tee Zi Jing",
+        role: "Secretary",
+        course: "Electrical and Electronic Engineering",
+        image: "ieee-zi-jing",
+        post: ieeePost + "?img_index=3",
+      },
+      {
+        name: "D Yang Eng",
+        role: "Logistics",
+        course: "Electronics and Data Engineering",
+        image: "ieee-yang-eng",
+        post: ieeePost + "?img_index=4",
+      },
+      {
+        name: "Eu Yan Jin",
+        role: "Safety IC",
+        course: "Electronics and Data Engineering",
+        image: "ieee-yan-jin",
+        post: ieeePost + "?img_index=5",
+      },
+    ],
+  },
+  {
+    slug: "cdm",
+    name: "Communication and Digital Media SMC",
+    handle: "sit_cdm",
+    type: "Student Management Committees",
+    quote: "We’re here to foster a strong and connected CDM community",
+    quoteUrl: cdm + "p/DTugxM0k_HI/",
+    description:
+      "The Student Management Committee represents Communication and Digital Media students. It raises academic concerns with lecturers, organises welfare activities and welcomes new students.",
+    links: [],
+    activity: {
+      date: "22 September 2026",
+      title: "Day One at the beach",
+      text: "The committee welcomed new CDM students with beach games and a water balloon challenge.",
+      url: cdm + "reel/DdlaoDNTpv3/",
+      image: "cdm-day-one",
+      height: 360,
+      alt: "CDM students posing for a group photo on the beach",
+    },
+    members: [
+      cdmMember("Ashley", "President", "DTzpgxfE5xx"),
+      cdmMember("Jeremiah", "Vice-President (Academic)", "DTr7tYRE2vl"),
+      cdmMember("Mubien", "Vice-President (Engagement & Safety)", "DTr7xuWE7Ze"),
+      cdmMember("Cheralyn", "Vice-President (Industry & Community)", "DTr7ws3ExYt"),
+      cdmMember("Hanira", "Secretary", "DTzpmkPkzLg"),
+      cdmMember("Khine", "Treasurer", "DTzpSY1EwCn"),
+      cdmMember("Stella", "Publicity Head", "DTug3NpE3yP"),
+      cdmMember("Brendan", "Logistics Officer", "DTugoIrAl9p"),
+      cdmMember("Russell", "Year 1 Representative", "DTxFWkUE7xZ"),
+      cdmMember("Abdul Rahim", "Year 2 Representative", "DTxFNPIk3Lc"),
+    ],
+  },
+];

@@ -31,6 +31,11 @@ export function formatDay(
     ...options,
   }).format(new Date(day.length === 10 ? day + "T12:00:00+08:00" : day));
 }
+export function weekPeriod(week: number) {
+  if (week === 7) return "Recess week";
+  if (week === 14) return "Final assessment";
+  return week >= 15 ? "Trimester break" : "Study week";
+}
 export function academicState(day: string, overrides: DateOverrides = {}) {
   const term = terms.find((t) => day >= t.start && day <= t.end);
   const start = isDate(overrides.start) ? overrides.start : term?.start;
@@ -38,15 +43,7 @@ export function academicState(day: string, overrides: DateOverrides = {}) {
     ? Math.floor((dayNumber(day) - dayNumber(start)) / 7) + 1
     : null;
   const validWeek = week && week >= 1 && week <= 18 ? week : null;
-  const period = !validWeek
-    ? "Dates not available"
-    : validWeek === 7
-      ? "Recess week"
-      : validWeek === 14
-        ? "Final assessment"
-        : validWeek >= 15
-          ? "Trimester break"
-          : "Study week";
+  const period = validWeek ? weekPeriod(validWeek) : "Dates not available";
   return { term, week: validWeek, period, custom: !!overrides.start };
 }
 export function countdowns(day: string, overrides: DateOverrides = {}) {

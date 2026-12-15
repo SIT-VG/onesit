@@ -22,7 +22,8 @@ describe("SIT dates", () => {
   it("handles term boundaries and unavailable schedules", () => {
     expect(academicState("2027-01-03").period).toBe("Trimester break");
     expect(academicState("2027-01-04").week).toBe(1);
-    expect(academicState("2028-01-01").week).toBe(null);
+    expect(academicState("2028-01-01").week).toBe(18);
+    expect(academicState("2028-08-28").week).toBe(null);
   });
   it("handles today, ongoing periods and upcoming recess", () => {
     expect(

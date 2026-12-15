@@ -19,9 +19,9 @@ import { CampusDock } from "./components/CampusDock";
 import { useRouteTransition } from "./lib/route-transition";
 import { ServiceCard } from "./components/ServiceCard";
 import { NewsletterCatalogue } from "./components/NewsletterCatalogue";
-import { services, categories } from "./data/services";
-import { calendarSource, calendarVerified } from "./data/calendar";
-import { pageMeta, site } from "./data/site";
+import { services, categories, searchServices } from "./data/services";
+import { calendarVerified } from "./data/calendar";
+import { pageMeta, site, tribeRoutes } from "./data/site";
 import {
   academicState,
   countdowns,
@@ -41,6 +41,10 @@ import "./transitions.css";
 
 const Newsletter = lazy(() => import("./pages/Newsletter"));
 const Transport = lazy(() => import("./pages/Transport"));
+const Calendar = lazy(() => import("./pages/AcademicCalendar"));
+const UsefulLinks = lazy(() => import("./pages/UsefulLinks"));
+const Support = lazy(() => import("./pages/Support"));
+const Tribes = lazy(() => import("./pages/Tribes"));
 const AppContext = createContext<{
   preferences: Preferences;
   update: (p: Preferences) => void;
@@ -71,7 +75,8 @@ function Navigation() {
           href={item.href}
           class={
             path === item.href ||
-            (item.href === "/services" && path === "/transport") ||
+            (item.href === "/services" &&
+              (["/academic-calendar", "/transport", "/useful-links", "/support"].includes(path) || tribeRoutes.includes(path))) ||
             (item.href === "/more" &&
               ["/about", "/coming-soon", "/tools/newsletter"].includes(path))
               ? "active"
@@ -131,6 +136,7 @@ function Shell() {
       firstRoute.current = false;
       return;
     }
+    if (window.location.hash) return;
     window.scrollTo({ top: 0, behavior: "instant" });
     document.getElementById("main")?.focus({ preventScroll: true });
   }, [location.path]);
@@ -185,7 +191,13 @@ function Shell() {
               <Router>
                 <Route path="/" component={Home} />
                 <Route path="/services" component={Services} />
+                <Route path="/academic-calendar" component={CalendarPage} />
                 <Route path="/transport" component={Transport} />
+                <Route path="/useful-links" component={UsefulLinks} />
+                <Route path="/support" component={Support} />
+                {tribeRoutes.map((path) => (
+                  <Route key={path} path={path} component={Tribes} />
+                ))}
                 <Route path="/events" component={Events} />
                 <Route path="/more" component={More} />
                 <Route path="/about" component={About} />
@@ -248,17 +260,15 @@ function PageHeading({
 function Home() {
   return <CampusDock {...useApp()} />;
 }
+function CalendarPage() {
+  const { now } = useApp();
+  return <Calendar today={now ? singaporeDay(now) : null} />;
+}
 function Services() {
   const { preferences, update, announce } = useApp();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("All");
-  const matches = services.filter(
-    (s) =>
-      (category === "All" || s.category === category) &&
-      `${s.name} ${s.description} ${s.category}`
-        .toLowerCase()
-        .includes(query.toLowerCase().trim()),
-  );
+  const matches = searchServices(category, query);
   const toggle = (id: string) => {
     const exists = preferences.favourites.includes(id);
     update({
@@ -439,8 +449,8 @@ function More() {
           </div>
         </form>
         <p class="source-note">
-          <a href={calendarSource} target="_blank" rel="noopener noreferrer">
-            SIT and joint-programme calendar <Icon name="external" />
+          <a href="/academic-calendar">
+            Academic Calendar <Icon name="arrow" />
           </a>{" "}
           · Checked {formatDay(calendarVerified)}
         </p>

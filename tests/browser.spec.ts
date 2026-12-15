@@ -4,7 +4,7 @@ import path from "node:path";
 for (const width of [320, 360, 430]) {
   test(`primary pages fit a ${width}px phone`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
-    for (const route of ["/", "/services", "/more", "/coming-soon"]) {
+    for (const route of ["/", "/services", "/useful-links", "/support", "/more", "/coming-soon"]) {
       await page.goto(route);
       expect(
         await page.evaluate(
@@ -128,7 +128,7 @@ test("Campus Dock handles extra favourites and an empty dock", async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/services");
-  for (const name of ["Student intranet", "Academic calendar", "ReadyTalent"]) {
+  for (const name of ["Student Intranet", "Academic Calendar", "ReadyTalent"]) {
     await page
       .getByRole("button", { name: `Add ${name} to favourites`, exact: true })
       .click();
@@ -149,8 +149,8 @@ test("Campus Dock handles extra favourites and an empty dock", async ({
     "xSiTe",
     "RBS",
     "Campus Map",
-    "Student intranet",
-    "Academic calendar",
+    "Student Intranet",
+    "Academic Calendar",
     "ReadyTalent",
   ]) {
     await page
@@ -245,6 +245,9 @@ test("catalogue deadlines update on both pages across Singapore midnight", async
   await expect(page.locator(".catalogue-entry")).toHaveCount(8);
   await page.goto("/");
   await expect(page.locator(".catalogue-entry")).toHaveCount(8);
+  await expect(page.locator("#catalogue-external .catalogue-action").first()).toHaveAttribute(
+    "href", "https://luma.com/0rzcuc75",
+  );
   await expect(page.locator("#catalogue-announcements article")).toHaveCount(3);
 });
 

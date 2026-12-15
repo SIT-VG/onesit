@@ -1,8 +1,44 @@
 # OneSIT validation
 
-Validation records through 4 December 2026, using production builds.
+Validation records through 15 December 2026, using production builds.
 
-## Functional checks
+## Academic Calendar, 15 December 2026
+
+- TypeScript, ESLint, 28 logic tests and 28 applicable production browser tests passed. The private newsletter test was skipped.
+- Compared the rendered date ranges with all 156 weeks and 31 holiday-marked weeks on [SIT's calendar](https://www.singaporetech.edu.sg/admissions/undergraduate/academic-calendar-sit-and-joint-programmes). All matched. Tests cover the 2028 leap day, Singapore midnight at a trimester boundary, the saved Home shortcut, keyboard navigation and the 14 month-only traditions.
+- Checked 12 widths from 320 to 1920 pixels. The first accessibility pass identified six buttons with mismatched labels. After using the visible text for each name, axe reported no violations for all three years across five screen sizes. The page audit found no failures or warnings across 14 routes.
+- On the third visual pass the throttled phone recorded a 1.12 second largest contentful paint, zero layout shift and 60 frames per second while scrolling. Reduced motion left all text visible. The browser action tests verify that selecting October from a different trimester highlights its five overlapping weeks in AY2025/26, and that clearing the highlight returns focus to the selected trimester.
+
+## SIT Timetable Grabber for Chrome, 15 December 2026
+
+- TypeScript, ESLint, 26 logic tests and 25 browser tests passed. The optional private newsletter test was skipped.
+- The [Chrome extension listing](https://chromewebstore.google.com/detail/sit-timetable-grabber/cnffedmfildfgejcckjcmhabbdkpcibh) confirms the ICS export format. The guide follows the four controls in the supplied screenshots. The diagram omits class records and staff names. No extension was installed and no credentials were used.
+- Tested the expanded guide between 320 and 1920 pixels at nine widths. No horizontal overflow, browser errors, missing images, background requests to external sites or automated WCAG A/AA violations were detected. The production build contains the Chrome Web Store and IN4SIT links. Initial downloads measured 21.6 KiB of compressed JavaScript and 6.6 KiB of compressed CSS.
+
+## Support & Financial Aid, 15 December 2026
+
+- TypeScript, ESLint, all 26 logic tests, the production build and 24 browser tests passed. The optional private newsletter test was skipped.
+- Checked the support page at widths of 320, 360, 390, 430, 768, 1024, 1160, 1440 and 1920 pixels with both guides open. No horizontal overflow, missing images, external requests, browser errors or automated WCAG A/AA violations were detected. Visible links and controls reached 44px in height.
+- Verified topic shortcuts, Services search results, saving the full page to Home and keyboard access. Tests inspected phone and email destinations without calling or sending messages. The initial bundle measured 21.5 KiB of compressed JavaScript and 6.6 KiB of compressed CSS.
+
+## Find Your Tribe, 15 December 2026
+
+- TypeScript, ESLint, 28 logic tests and the production build passed. All 29 applicable Chromium tests passed. The optional private newsletter test was skipped.
+- Checked the Vanguard room caption, the order of the four event photos and the gallery layout at 13 widths. All larger photos loaded. The browser test opens the festival photo by keyboard and checks caption alignment across one, two and four columns. All three profiles omit expired forms.
+- Checked Services, the directory and the three profiles at 320, 390, 768, 1024, 1440 and 1920 pixels. No horizontal overflow, missing images, browser errors, external requests or automated WCAG A/AA violations were detected. The tested links and disclosure controls measured at least 44px high.
+- Verified service order, the inactive cards, all ten categories, 163 listings, five programme clusters, search, a keyboard-opened category, profile navigation, links and the two committee lists. The [profile sources](TRIBES.md) include the groups' posts and the basis for the course labels.
+- The initial bundle measured 21.9 KiB of compressed JavaScript and 6.6 KiB of compressed CSS. The directory and profile data load separately. Home and Services do not download committee artwork or event photos from club profiles.
+
+## Useful links, 15 December 2026
+
+- The production build passed TypeScript, ESLint, 24 logic tests and 18 browser tests. The optional private newsletter test was skipped. Services search opens the matching section. The saved Home shortcut opens the whole directory.
+- All three guides were opened at widths of 320, 390, 768, 1024, 1440 and 1920 pixels. There were no horizontal overflows, missing images, external requests, browser errors or automated WCAG A/AA violations. The main controls measured at least 44px high. Keyboard and reduced motion checks passed.
+- Initial downloads measured 20.5 KiB of compressed JavaScript and 6.6 KiB of compressed CSS. Useful links loads its own script, stylesheet and four local illustrations. A throttled phone test recorded a 1.11 second largest contentful paint and zero layout shift.
+- Public profile titles confirmed all five Instagram accounts and the Telegram invitation. No group was joined. Both app store listings were checked for each app. [Howden](https://www.howdengroup.com/sg-en/cover/howden-medihub-members) confirms how to check clinic coverage and show the card. The $5 amount is a student report. The guide directs students to their individual cover.
+- Testing with a different Singapore date from the build exposed a catalogue mismatch. The regression check verifies the correct event link after the 6 December deadline.
+- All eight public pages have distinct descriptions. The social preview image returned HTTP 200 and a missing page returned HTTP 404. Chromium recorded both page entry and exit animations on the return to Services.
+
+## Functional checks, 4 December 2026
 
 - TypeScript, ESLint, 24 logic tests and the production build pass.
 - All 15 applicable browser tests pass locally; the optional private newsletter fixture test was skipped. The suite covers phone layouts, services, favourites, academic dates, countdown persistence, catalogue sections, Singapore midnight expiry, keyboard poster opening, external action buttons, newsletter imports/exports and transport states.

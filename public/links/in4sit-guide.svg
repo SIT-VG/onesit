@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 214" font-family="Arial,sans-serif" font-size="12" fill="#fff">
+  <title>IN4SIT timetable export controls</title>
+  <rect width="340" height="214" rx="9" fill="#171c21"/>
+  <rect x="9" y="10" width="322" height="46" rx="5" fill="#252d35"/>
+  <text x="19" y="37" font-weight="bold">Student Homepage</text>
+  <path d="m138 30 3 3-3 3" fill="none" stroke="#9aaabe" stroke-width="2"/>
+  <rect x="165" y="16" width="159" height="34" rx="4" stroke="#fb786e" fill="#171c21"/>
+  <path d="M179 34v5q6 4 12 0v-5" fill="#f4b54b"/>
+  <path d="m175 31 10-5 10 5-10 5z" fill="#9dbddc"/>
+  <text x="199" y="37" fill="#aed7ff" font-weight="bold">Course Management</text>
+  <path d="M0 65h340M135 65v149" stroke="#49535e"/>
+  <text x="13" y="87" fill="#c6cdd6">View My Classes</text>
+  <rect x="4" y="97" width="128" height="43" rx="4" fill="#164c39" stroke="#57b88a"/>
+  <text x="34" y="115" font-weight="bold">My Weekly<tspan x="34" dy="14">Schedule</tspan></text>
+  <text x="13" y="161" fill="#c6cdd6">Enrolment</text>
+  <text x="13" y="185" fill="#c6cdd6">Feedback</text>
+  <text x="148" y="87" fill="#c6cdd6">Select Display Option</text>
+  <circle cx="182" cy="106" r="6" fill="#b263be" stroke="#fff"/>
+  <circle cx="182" cy="106" r="3" fill="#fff"/>
+  <text x="195" y="110" font-weight="bold">List View</text>
+  <rect x="148" y="126" width="178" height="30" rx="3" fill="#242e35"/>
+  <path d="M148 141h178m-125-15v30m53-30v30" stroke="#49535e"/>
+  <path d="M156 134h34m19 0h32m21 0h55m-161 14h34m19 0h32m21 0h55" stroke="#687783" stroke-width="3"/>
+  <rect x="147" y="172" width="184" height="30" rx="5" fill="#1262b7"/>
+  <text x="239" y="191" text-anchor="middle" font-size="11.2" font-weight="bold">EXTRACT MODULE TIMETABLE</text>
+  <g fill="#c72535" stroke="#ffb9b4">
+    <circle cx="161" cy="32" r="10"/>
+    <circle cx="19" cy="118" r="10"/>
+    <circle cx="158" cy="106" r="10"/>
+    <circle cx="143" cy="172" r="10"/>
+  </g>
+  <g font-weight="bold" text-anchor="middle">
+    <text x="161" y="36">1</text>
+    <text x="19" y="122">2</text>
+    <text x="158" y="110">3</text>
+    <text x="143" y="176">4</text>
+  </g>
+</svg>
