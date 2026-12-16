@@ -4,7 +4,7 @@
 
 A student-built mobile guide to Singapore Institute of Technology.
 
-**[Open onesit.app](https://onesit.app)** · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/SIT-VG/onesit/issues)
+**[Open onesit.app](https://onesit.app)** · [Proposed additions](#proposed-additions) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/SIT-VG/onesit/issues)
 
 [![Checks](https://github.com/SIT-VG/onesit/actions/workflows/checks.yml/badge.svg)](https://github.com/SIT-VG/onesit/actions/workflows/checks.yml)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-C72535?labelColor=242327)](LICENSE)
@@ -45,6 +45,21 @@ OneSIT saves your preferences in your browser. No OneSIT account is required.
 </details>
 
 [Feedback screenshot](docs/media/mobile-feedback.png) · [Printable feedback QR code](docs/media/feedback-qr.svg)
+
+## Proposed additions
+
+**Campus Facilities** is the next planned service. The other ideas are open for discussion. No release dates are set.
+
+| Addition | How you can help |
+| --- | --- |
+| **Campus Facilities** | Share the building, floor and room number of a studio, sports facility or printing point. Include a public map or booking link where available. |
+| **Room code lookup** | Match a timetable code to the room name, building and floor on the campus map. |
+| **Board game directory** | List games available on campus, where to find them and any borrowing rules. |
+| **[Android app](docs/SETUP.md#android-later) (longer term)** | Suggest tests for the Android back button, screen cut-outs and saved favourites. |
+
+[Check open issues](https://github.com/SIT-VG/onesit/issues) before starting. Comment on a matching issue or [suggest an addition](https://github.com/SIT-VG/onesit/issues/new?template=feature.yml). Include a public source if you have one. Share room codes without uploading your timetable.
+
+You can also [update club profiles and results](docs/TRIBES.md) or [add campus events](docs/NEWSLETTERS.md). See the [contribution guide](CONTRIBUTING.md) for pull requests.
 
 ## Run locally
 
