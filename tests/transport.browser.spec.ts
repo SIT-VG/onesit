@@ -34,6 +34,27 @@ test("transport fits phones, shows real estimate types and has keyboard-operable
   }
 });
 
+test("the first available departure is visible without moving route rows", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.route(endpoint, route => route.fulfill({ json: {
+    services: [
+      { no: "44", next: { time: new Date(epoch + 900_000).toISOString(), monitored: 1 } },
+      { no: "381", next: { time: new Date(epoch + 210_000).toISOString(), monitored: 0 } },
+    ],
+  }, headers }));
+  await page.goto("/transport");
+  const next = page.locator(".bus-next");
+  await expect(next).toContainText("Next bus · 381");
+  await expect(next).toContainText("3 min");
+  await expect(next).toContainText("Scheduled");
+  await expect(page.locator(".bus-row h3").first()).toHaveText("34");
+  await expect(next).toHaveAttribute("href", "#bus-381");
+  for (const source of await page.locator(".bus-sources a").all()) {
+    const box = (await source.boundingBox())!;
+    expect(Math.min(box.height, box.width)).toBeGreaterThanOrEqual(44);
+  }
+});
+
 test("polling pauses on the MRT tab, when hidden and after navigating away", async ({ page }) => {
   let requests = 0;
   await page.route(endpoint, route => { requests++; return route.fulfill({ json: fixture, headers }); });
@@ -70,6 +91,7 @@ test("unavailable and stale feeds do not invent departure times", async ({ page,
   await context.setOffline(true);
   await expect(page.locator(".transport-notice").first()).toContainText("offline");
   await page.clock.runFor(95_000);
+  await expect(page.locator(".bus-next")).toHaveCount(0);
   await expect(page.locator(".bus-times")).toHaveCount(0);
   await expect(page.locator(".bus-no-times").first()).toHaveText("Refresh for current times");
   await context.setOffline(false);

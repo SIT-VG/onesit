@@ -149,6 +149,7 @@
 }
 .fb-reload {
   width: 44px;
+  transition: color 160ms, background-color 160ms, border-color 160ms;
   color: var(--red);
   border: 1px solid var(--line);
   background: white;
@@ -235,9 +236,13 @@
   cursor: default;
 }
 @media (hover: hover) {
-  .fb-vote:hover,
-  .fb-reload:hover {
+  .fb-vote:hover {
     color: #a31c2f;
+  }
+  .fb-reload:enabled:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
   }
 }
 @container (max-width:760px) {

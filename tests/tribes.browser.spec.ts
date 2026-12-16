@@ -2,6 +2,29 @@ import { test, expect } from "@playwright/test";
 
 const directory = "/find-your-tribe";
 
+test("returning from a shared club restores the selected result, search and open groups", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(directory);
+  const search = page.getByRole("searchbox");
+  await search.fill("bowling");
+  const result = page.locator(".tribe-list a").last();
+  await result.click();
+  await expect(page.locator("h1")).toContainText("Bowling");
+  await page.goBack();
+  await expect(search).toHaveValue("bowling");
+  await expect(result).toBeFocused();
+  await search.fill("");
+  const groups = page.locator("details").filter({ hasText: "Sports Clubs" });
+  await groups.locator("summary").click();
+  const club = groups.locator('a[href$="/futsal"]');
+  await club.scrollIntoViewIfNeeded();
+  const y = await page.evaluate(() => scrollY);
+  await club.click();
+  await page.getByRole("link", { name: "Find Your Tribe", exact: true }).click();
+  await expect(club).toBeFocused();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(y);
+});
+
 test("Services places inactive cards last and opens the directory on demand", async ({
   page,
 }) => {

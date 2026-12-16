@@ -29,7 +29,7 @@ Screenshot: Small week label, one countdown, four service icons and dated events
 
 - Home surface: #FFFFFF. Other pages: #F7F7F8. Ink: #242327. Secondary text: #69666E. Lines: #E7E5E9. Accent: #C72535. Soft accent: #FBECEF. Wordmark red: #F0323C.
 - System sans typography. On phones: 24px shortcut heading, 18px section headings, 12px week label, 15px countdown value. Native select text stays 16px to avoid automatic zoom on mobile browsers.
-- Phone gutters: 20px, reducing to 16px at 320px. Four shortcuts per row, wrapping when more are saved. Keep the bottom navigation and safe-area padding.
+- Phone gutters are 20px, reducing to 16px at 320px. Keep four shortcuts per row, the bottom navigation and safe-area padding. Reserve scroll padding above the tabs for keyboard focus. In short landscape windows the compact sidebar keeps all four tabs visible and scrolls if needed.
 - Desktop keeps the navigation rail. Where the content area has at least 740px, shortcuts sit on the left. The date, academic week, countdown and feedback share the right column. The newsletter spans both columns. Posters use three columns on wide screens, two on tablets and one on phones.
 - Main controls use 12px corners. Shortcut icons use 16px corners. Avoid framing every service in a separate card on Home.
 - Show one countdown for the current period or the next one during study weeks. Count remaining days through the last day of the period. The native selector offers Final assessment, Trimester break and Recess week. Remember a manual choice until the period changes.
@@ -43,9 +43,10 @@ Phone:
 
 ```text
 OneSIT                         settings
-Wednesday, 18 November          Week 12
+Wednesday 18 November  Trimester 1  Week 12
 [Final assessment v          In 12 days]
 [30 Nov                              ]
+[Trimester strip with current week    ]
 
 Your shortcuts                     Edit
 IN4SIT       xSiTe      RBS     Campus Map
@@ -54,8 +55,7 @@ All services                 11 available
 What’s Happening
 [Internal] [External] [Announcements]
 Internal events
-[poster opens original]
-title, organiser, summary, date and venue
+[thumbnail, title and date open event]
 ...remaining newsletter sections
 
 Not affiliated with SIT.    About OneSIT
@@ -64,9 +64,9 @@ Home       Services       Events    More
 
 On desktop Home, place the newsletter links beside the What’s Happening heading. Stack them below it on smaller screens. Home and Events share the current newsletter catalogue. Section links jump to each populated newsletter section. Omit empty sections and their links. Services retains its searchable directory. More keeps personal dates and local preferences. About includes the app introduction, the GitHub feature suggestion form, the contribution link and the exact affiliation notice. The owner removed the Vanguard attribution section.
 
-The newsletter section links form one compact control, with a pale grey background and white buttons. Use four columns on wide screens and two on phones, with at least 46px touch height. Entry counts appear beside the labels when space permits. Hover and keyboard focus use the red accent. Keep the links free of underlines and avoid adding a second divider below the section title.
+The newsletter section links form one compact control with a pale grey background and white buttons. Include the visible count in each link name. Home previews link directly to the matching entry in Events. On phones the title, date and venue precede the full poster. On desktop a single event uses a two-column layout with details beside the poster.
 
-Each catalogue item ends with an outlined red action button for its registration or other source link, recovered from the newsletter or poster QR code. Use a destination-specific label and an external-link icon. Buttons are at least 44px high and open in a new tab. Preserve the original poster action separately on the image.
+Full Events entries keep the outlined red buttons for registration and source links. Use a destination-specific label and an external-link icon. Buttons are at least 44px high and open in a new tab. Preserve the original poster action separately on the image.
 
 Transport is a separate page with Bus arrivals and MRT timings tabs. Show the next three available bus estimates per service, with explicit Scheduled or Estimated labels. Preserve missing-data and offline states. Bus data stops refreshing when the page is hidden, when the MRT tab is selected, or after navigation. The owner chose official first/last MRT train times because routine live train predictions are not available from the chosen public sources. Do not invent a countdown from train frequencies.
 

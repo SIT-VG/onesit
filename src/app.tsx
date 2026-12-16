@@ -17,6 +17,8 @@ import {
 import { Icon } from "./components/Icon";
 import { CampusDock } from "./components/CampusDock";
 import { useRouteTransition } from "./lib/route-transition";
+import { useServiceSection } from "./lib/use-service-section";
+import { DirectoryContext, restoreDirectory, useDirectory, type DirectoryHistory } from "./lib/directory-state";
 import { ServiceCard } from "./components/ServiceCard";
 import { NewsletterCatalogue } from "./components/NewsletterCatalogue";
 import { categories, searchServices } from "./data/services";
@@ -102,7 +104,7 @@ function Shell() {
   const [storageWarning, setStorageWarning] = useState(false);
   const [notice, setNotice] = useState("");
   const noticeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const firstRoute = useRef(true);
+  const directories = useContext(DirectoryContext);
   useEffect(() => {
     const tick = () => setNow(new Date());
     tick();
@@ -134,14 +136,13 @@ function Shell() {
     document
       .querySelector('link[rel="canonical"]')
       ?.setAttribute("href", site.url + location.path);
-    if (firstRoute.current) {
-      firstRoute.current = false;
-      return;
-    }
+  }, [location.path]);
+  function focusRoute() {
     if (window.location.hash) return;
+    if (restoreDirectory(directories, location.path)) return;
     window.scrollTo({ top: 0, behavior: "instant" });
     document.getElementById("main")?.focus({ preventScroll: true });
-  }, [location.path]);
+  }
   function update(next: Preferences) {
     setPreferences(next);
     try {
@@ -190,7 +191,7 @@ function Shell() {
         <div class="app-content">
           <main id="main" tabIndex={-1}>
             <ErrorBoundary>
-              <Router>
+              <Router onRouteChange={focusRoute}>
                 <Route path="/" component={Home} />
                 <Route path="/feedback" component={Feedback} />
                 <Route path="/services" component={Services} />
@@ -231,9 +232,12 @@ function Shell() {
   );
 }
 export function App() {
+  const directories = useRef<DirectoryHistory>(new Map());
   return (
     <LocationProvider>
-      <Shell />
+      <DirectoryContext.Provider value={directories.current}>
+        <Shell />
+      </DirectoryContext.Provider>
     </LocationProvider>
   );
 }
@@ -266,8 +270,7 @@ function CalendarPage() {
 }
 function Services() {
   const { preferences, update, announce } = useApp();
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<string>("All");
+  const { query, setQuery, category, setCategory, remember } = useDirectory("/services");
   const matches = searchServices(category, query);
   const toggle = (id: string) => {
     const exists = preferences.favourites.includes(id);
@@ -316,11 +319,11 @@ function Services() {
         </p>
         <span>
           <Icon name="star" />
-          Star to keep on Home
+          Star for Home
         </span>
       </div>
       <h2 class="sr-only">Service directory</h2>
-      <div class="service-grid">
+      <div class="service-grid" onClickCapture={remember}>
         {matches.map((service) => (
           <ServiceCard
             key={service.id}
@@ -354,6 +357,7 @@ function Services() {
 }
 function Events() {
   const { now } = useApp();
+  useServiceSection(".catalogue-page");
   return (
     <div class="page catalogue-page">
       <PageHeading title="What’s Happening" />
@@ -374,6 +378,14 @@ function More() {
         ),
       }
     : {};
+  const dateFields: [keyof DateOverrides, string][] = [
+    ["start", "Trimester starts"],
+    ["assessment", "Final assessment"],
+    ["break", "Trimester break"],
+    ["recess", "Recess week"],
+  ];
+  // Sort saved dates only, so typing into a date field never moves it.
+  dateFields.sort(([a], [b]) => (activeDates[a] ?? "z").localeCompare(activeDates[b] ?? "z"));
   useLayoutEffect(() => setDraft(preferences.dates), [preferences.dates]);
   return (
     <div class="page narrow-page">
@@ -401,35 +413,35 @@ function More() {
           }}
         >
           <div class="form-grid">
-            {(
-              [
-                ["start", "Trimester starts"],
-                ["assessment", "Final assessment"],
-                ["break", "Trimester break"],
-                ["recess", "Recess week"],
-              ] as const
-            ).map(([key, label]) => (
-              <div class="field">
-                <label for={`date-${key}`}>{label}</label>
-                <input
-                  id={`date-${key}`}
-                  aria-describedby={`date-${key}-hint`}
-                  type="date"
-                  value={draft[key] || ""}
-                  onInput={(e) =>
-                    setDraft({
-                      ...draft,
-                      [key]: e.currentTarget.value || undefined,
-                    })
-                  }
-                />
-                <small class="field-hint" id={`date-${key}-hint`}>
-                  {activeDates[key]
-                    ? `In use: ${formatDay(activeDates[key]!, { day: "numeric", month: "short", year: "numeric" })} (${preferences.dates[key] || preferences.dates.start ? "your dates" : "SIT"})`
-                    : "Published dates not available"}
-                </small>
-              </div>
-            ))}
+            {dateFields.map(([key, label]) => {
+              const date = activeDates[key];
+              const term = date && academicState(date).term;
+              return (
+                <div class="field" key={key}>
+                  <div class="date-field-label">
+                    <label for={`date-${key}`}>{label}</label>
+                    {term && <span id={`date-${key}-term`}>Trimester {term.number}</span>}
+                  </div>
+                  <input
+                    id={`date-${key}`}
+                    aria-describedby={term ? `date-${key}-term date-${key}-hint` : `date-${key}-hint`}
+                    type="date"
+                    value={draft[key] || ""}
+                    onInput={(e) =>
+                      setDraft({
+                        ...draft,
+                        [key]: e.currentTarget.value || undefined,
+                      })
+                    }
+                  />
+                  <small class="field-hint" id={`date-${key}-hint`}>
+                    {date
+                      ? `In use: ${formatDay(date, { day: "numeric", month: "short", year: "numeric" })} (${preferences.dates[key] || preferences.dates.start ? "your dates" : "SIT"})`
+                      : "Published dates not available"}
+                  </small>
+                </div>
+              );
+            })}
           </div>
           <div class="form-actions">
             <button class="button button-primary" type="submit">

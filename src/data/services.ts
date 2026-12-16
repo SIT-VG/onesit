@@ -136,6 +136,18 @@ export const services: Service[] = [
 export const defaultFavourites = ["in4sit", "xsite", "rbs", "map"];
 export const categories = ["All", "Study", "Campus", "Life", "Career"] as const;
 
+const sectionNames: Record<string, string> = {
+  instagram: "SIT Instagram accounts",
+  "community-title": "Voices of SIT Punggol",
+  medihub: "Howden MediHub",
+  pulse: "Brightspace Pulse",
+  timetable: "SIT Timetable Grabber",
+  counselling: "Counselling and mindline SIT",
+  accessibility: "Accessibility and exam arrangements",
+  "financial-aid": "Bursaries, loans and grants",
+  enquiries: "General enquiries and Estates",
+};
+
 export function searchServices(category: string, query: string): Service[] {
   const term = query.trim().toLowerCase()
     .replace(/\band\b/g, "&")
@@ -147,7 +159,11 @@ export function searchServices(category: string, query: string): Service[] {
       const match = Object.entries(service.sections).find(([, terms]) =>
         terms.toLowerCase().includes(term),
       );
-      if (match) return [{ ...service, url: `${service.url}#${match[0]}` }];
+      if (match) return [{
+        ...service,
+        description: sectionNames[match[0]] ?? service.description,
+        url: `${service.url}#${match[0]}`,
+      }];
     }
     return `${service.name} ${service.description} ${service.category}`.toLowerCase().includes(term)
       ? [service]

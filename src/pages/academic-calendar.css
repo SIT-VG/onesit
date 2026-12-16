@@ -69,28 +69,6 @@
 .ac-term-title { font-size: 16px; font-weight: 650; letter-spacing: -.25px; }
 .ac-now { color: var(--red); font-size: 12px; font-weight: 600; letter-spacing: 0; }
 .ac-term-dates { display: block; margin-top: 2px; font-size: 13px; color: var(--cal-ink); }
-.ac-ticks {
-  margin-top: 14px;
-  display: flex;
-  gap: 3px;
-  align-items: center;
-}
-.ac-study { --week: #747584; --tick: #b3b5bf; }
-.ac-recess { --week: #176859; --tick: #379181; --paper: #eaf6f2; }
-.ac-assessment { --week: #b91d35; --tick: #cd3345; --paper: #fcecf0; }
-.ac-break { --week: #655282; --tick: #9174b5; --paper: #f4f0fa; }
-.ac-ticks span { height: 8px; background: var(--tick); border-radius: 2px; flex: 1; }
-.ac-ticks .is-now { position: relative; }
-.ac-ticks .is-now::after {
-  content: "";
-  position: absolute;
-  inset: -4px 0;
-  width: 4px;
-  margin: auto;
-  border-radius: 4px;
-  background: var(--red);
-  box-shadow: 0 0 0 2px white;
-}
 .ac-layout {
   display: grid;
   grid-template-columns: minmax(0, 2.15fr) minmax(290px, 1fr);
@@ -311,9 +289,9 @@
   .ac-today-week { display: inline-block; color: var(--red); margin-left: 10px; font-weight: 600; }
   .ac-months { display: block; font-size: 12px; margin-top: 1px; letter-spacing: 0; }
   .ac-months { color: var(--cal-ink); font-weight: 400; }
-  .ac-ticks { margin-top: 10px; gap: 1px; }
-  .ac-ticks span { border-radius: 1px; height: 7px; }
-  .ac-ticks .is-now::after { width: 3px; box-shadow: 0 0 0 1px white; }
+  .ac-ruler .ac-ticks { margin-top: 10px; gap: 1px; }
+  .ac-ruler .ac-ticks span { border-radius: 1px; height: 7px; }
+  .ac-ruler .ac-ticks .is-now::after { width: 3px; box-shadow: 0 0 0 1px white; }
   .ac-weeks .ac-other, .ac-extra { display: none; }
   .ac-weeks tbody tr:last-child .ac-selected, .ac-weeks tr:has(+ .ac-extra) .ac-selected { border-radius: 0 0 11px; }
   .ac-weeks tr:has(+ .ac-extra) th { border-radius: 0 0 0 11px; }
@@ -337,7 +315,6 @@
   .ac-weeks table { font-size: 13px; }
   .ac-legend strong { width: 100%; }
   .ac-key button { padding: 9px 3px; font-size: 12px; }
-  .ac-key-value { font-size: 11px; }
 }
 @container (max-width: 335px) {
   .academic-calendar header p { font-size: 13px; }

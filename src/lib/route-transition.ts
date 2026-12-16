@@ -18,7 +18,8 @@ export function useRouteTransition(route:(url:string)=>void) {
       });
       active.ready.catch(()=>{});
     };
-    document.addEventListener('click',navigate,true);
-    return()=>{document.removeEventListener('click',navigate,true);active?.skipTransition()};
+    // Let the page record the selected result before the router changes pages.
+    document.addEventListener('click',navigate);
+    return()=>{document.removeEventListener('click',navigate);active?.skipTransition()};
   },[]);
 }

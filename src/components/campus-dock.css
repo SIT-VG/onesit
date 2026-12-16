@@ -32,6 +32,11 @@
   color: var(--muted);
   font-size: 13px;
 }
+.dock-term {
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
 .dock-week {
   display: inline-flex;
   gap: 8px;
@@ -51,8 +56,8 @@
   transition: transform 160ms var(--ease);
 }
 .dock-countdown {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   background: var(--red-soft);
@@ -61,6 +66,13 @@
   margin-top: 0;
   min-height: 85px;
 }
+.dock-countdown .ac-ticks {
+  grid-column: 1 / -1;
+  height: 8px;
+  margin: 0 0 2px;
+}
+.dock-countdown .ac-ticks span { height: 6px; }
+.dock-countdown .ac-ticks .is-now::after { box-shadow: 0 0 0 2px var(--red-soft); }
 .dock-countdown-copy {
   min-width: 0;
   flex: 1;
@@ -123,6 +135,8 @@
   font-size: 19px;
 }
 .dock-section-heading .text-link {
+  min-width: 44px;
+  justify-content: flex-end;
   color: var(--muted);
   font-size: 12px;
   white-space: nowrap;
@@ -415,9 +429,6 @@
     font-size: 15px;
     max-width: 92px;
   }
-  .dock-countdown-date {
-    font-size: 11px;
-  }
   .dock-favourites {
     margin-top: 0;
   }
@@ -452,6 +463,7 @@
   }
 }
 @media (max-width: 359px) {
+  .dock-context { gap: 6px; }
   .dock-countdown {
     padding-left: 12px;
     padding-right: 12px;

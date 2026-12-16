@@ -1,4 +1,4 @@
-import { terms, type Term } from "./calendar";
+import { terms, type Term, weekColours } from "./calendar";
 import { addDays, dayNumber, weekPeriod } from "../lib/dates";
 
 // SIT marks affected weeks. A week can carry both kinds of holiday.
@@ -23,13 +23,6 @@ export const traditions = [
   ["March", "Inter-Cluster Games", "Wellness Day"],
   ["August", "Helix", "Club Fair", "Day Zero", "Welcome Tea"],
 ] as const;
-
-const colours = {
-  "Study week": "study",
-  "Recess week": "recess",
-  "Final assessment": "assessment",
-  "Trimester break": "break",
-};
 
 const shortDate = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -57,7 +50,7 @@ function timetable(term: Term) {
       firstMonth: monthName.format(new Date(start)),
       lastMonth: monthName.format(new Date(end)),
       range: dateRange(start, end),
-      colour: colours[period],
+      colour: weekColours[period],
       holiday: holidays[term.id][number],
     };
   });

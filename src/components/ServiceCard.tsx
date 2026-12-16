@@ -42,6 +42,7 @@ export function ServiceCard({
       ) : (
         <a
           class="service-body"
+          data-result={service.id}
           href={service.url}
           target={internal ? undefined : "_blank"}
           rel={internal ? undefined : "noopener noreferrer"}

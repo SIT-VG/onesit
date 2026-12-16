@@ -15,6 +15,31 @@ for (const width of [320, 360, 430]) {
     }
   });
 }
+test("all four tabs remain in reach on short landscape screens", async ({ page }) => {
+  await page.goto("/");
+  for (const height of [294, 320, 390]) {
+    await page.setViewportSize({ width: 780, height });
+    const links = page.getByRole("navigation", { name: "Main navigation" }).getByRole("link");
+    await expect(links).toHaveCount(4);
+    for (const link of await links.all()) await expect(link).toBeInViewport({ ratio: 1 });
+  }
+  await page.locator(".navigation a[href='/more']").click();
+  await expect(page.locator("h1")).toHaveText("Your OneSIT");
+});
+
+test("tabbing through date settings keeps focus above the bottom bar", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/more");
+  const save = page.getByRole("button", { name: "Save my dates" });
+  for (let i = 0; i < 30; i++) {
+    await page.keyboard.press("Tab");
+    if (await save.evaluate(el => el === document.activeElement)) break;
+  }
+  await expect(save).toBeFocused();
+  const box = (await save.boundingBox())!;
+  expect(box.y + box.height).toBeLessThan((await page.locator(".navigation").boundingBox())!.y);
+});
+
 test("mobile navigation stays above the page throughout a tab switch", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -198,6 +223,9 @@ test("desktop Home keeps the four shortcuts beside the countdown and feedback", 
   await page.clock.install({ time: new Date("2026-12-15T12:00:00+08:00") });
   await page.goto("/");
   await expect(page.locator(".dock-week")).toHaveText("Week 16");
+  await expect(page.locator(".dock-term")).toHaveText("Trimester 1");
+  await expect(page.locator(".dock-countdown .ac-ticks span")).toHaveCount(18);
+  await expect(page.locator(".dock-countdown .ac-ticks span").nth(15)).toHaveClass(/is-now/);
   await expect(page.locator("#home-countdown")).toHaveValue("break");
   await expect(page.locator(".dock-countdown-value")).toHaveText("20 days left");
   for (const width of [1024, 1280, 1440, 1920]) {
@@ -264,6 +292,36 @@ test("Campus Dock handles extra favourites and an empty dock", async ({
   await expect(page.locator(".dock-shortcut")).toHaveCount(0);
   await expect(page.locator(".dock-countdown")).toHaveCount(1);
 });
+test("date settings show the correct term in chronological order", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-16T12:00:00+08:00") });
+  await page.goto("/more");
+  await expect(page.locator(".date-field-label label")).toHaveText([
+    "Trimester starts", "Trimester break", "Recess week", "Final assessment",
+  ]);
+  await expect(page.locator(".date-field-label span")).toHaveText([
+    "Trimester 1", "Trimester 1", "Trimester 2", "Trimester 2",
+  ]);
+});
+
+test("event previews open the right details and Back returns to the preview", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-16T12:00:00+08:00") });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".catalogue-poster")).toHaveCount(0);
+  const preview = page.locator("#catalogue-external .catalogue-preview").first();
+  await preview.scrollIntoViewIfNeeded();
+  const scroll = await page.evaluate(() => scrollY);
+  await preview.click();
+  const entry = page.locator("#event-ymun-singapore-2027");
+  await expect(entry).toBeFocused();
+  await expect(entry.locator("h3")).toBeInViewport();
+  expect((await entry.locator(".catalogue-facts").boundingBox())!.y)
+    .toBeLessThan((await entry.locator(".catalogue-poster").boundingBox())!.y);
+  await page.goBack();
+  await expect(preview).toBeFocused();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(scroll);
+});
+
 test("newsletter catalogue keeps its sections and opens original posters", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-04T12:00:00+08:00") });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -278,7 +336,10 @@ test("newsletter catalogue keeps its sections and opens original posters", async
     for (const [section, count] of [["internal", 3], ["external", 3], ["announcements", 3]] as const) {
       await expect(page.locator(`#catalogue-${section} article`)).toHaveCount(count);
     }
-    await page.getByRole("navigation", { name: "Newsletter sections" }).getByRole("link", { name: "External events", exact: true }).click();
+    const sections = page.getByRole("navigation", { name: "Newsletter sections" });
+    await expect(sections.getByRole("link").first()).toHaveAccessibleName("Internal events 3");
+    await expect(sections.getByRole("link").last()).toHaveAccessibleName("Announcements 3");
+    await sections.getByRole("link", { name: "External events 3", exact: true }).click();
     await expect(page).toHaveURL(/#catalogue-external$/);
     await expect(page.getByRole("heading", { name: "External events", exact: true })).toBeInViewport();
   }
@@ -342,7 +403,12 @@ test("catalogue deadlines update on both pages across Singapore midnight", async
   await expect(page.locator(".catalogue-entry")).toHaveCount(8);
   await page.goto("/");
   await expect(page.locator(".catalogue-entry")).toHaveCount(8);
-  await expect(page.locator("#catalogue-external .catalogue-action").first()).toHaveAttribute(
+  const preview = page.locator("#catalogue-external .catalogue-preview").first();
+  await expect(preview).toHaveAttribute("href", "/events#event-ai-career-unlocked");
+  await expect(page.locator("#catalogue-announcements article")).toHaveCount(3);
+  await preview.click();
+  await expect(page.locator("#event-ai-career-unlocked")).toBeFocused();
+  await expect(page.locator("#event-ai-career-unlocked .catalogue-action").first()).toHaveAttribute(
     "href", "https://luma.com/0rzcuc75",
   );
   await expect(page.locator("#catalogue-announcements article")).toHaveCount(3);

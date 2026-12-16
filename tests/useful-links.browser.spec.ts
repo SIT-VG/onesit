@@ -1,5 +1,20 @@
 import { expect, test } from "@playwright/test";
 
+test("a section match names its destination and restores the Services filter", async ({ page }) => {
+  await page.goto("/services");
+  const life = page.getByRole("button", { name: "Life", exact: true });
+  await life.click();
+  const search = page.getByRole("searchbox");
+  await search.fill("MediHub");
+  const link = page.getByRole("link", { name: /Useful Links.*Howden MediHub/ });
+  await link.click();
+  await expect(page.locator("#medihub")).toBeInViewport();
+  await page.goBack();
+  await expect(life).toHaveAttribute("aria-pressed", "true");
+  await expect(search).toHaveValue("MediHub");
+  await expect(link).toBeFocused();
+});
+
 test("Useful Links is searchable and can be saved as a local shortcut", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const requests: string[] = [];

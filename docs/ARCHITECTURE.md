@@ -25,6 +25,10 @@ School service icons are original category illustrations. They are checked-in SV
 
 ## Preferences and dates
 
+Services, Find Your Tribe and Home remember the last result opened in each list in memory. On return the router restores the search, filter, open groups, scroll position and focus. Search terms stay out of shared URLs and persistent storage. A full reload starts a new session.
+
+Home and Academic Calendar share the trimester strip. More orders the saved dates by date and labels each with its published trimester. Changing a draft does not move the inputs while someone is typing.
+
 The traditions list selects the trimester containing full weeks of that month. Its highlight includes the partial weeks at both ends within that trimester. In particular, January belongs to trimester 2 and August to trimester 3. Choosing another year or trimester clears the month selection.
 
 The [SIT and joint degree calendar](https://www.singaporetech.edu.sg/admissions/undergraduate/academic-calendar-sit-and-joint-programmes) supplies all nine term boundaries in `src/data/calendar.ts`. The calendar at `/academic-calendar` builds inclusive Monday to Sunday ranges from those boundaries. Home uses the same boundaries for its week and countdowns. The public calendar does not apply personal overrides.
@@ -39,7 +43,7 @@ The same clock updates catalogue expiry. A dated deadline remains visible throug
 
 ## Publication and privacy
 
-The newsletter tool has no GitHub token or upload endpoint. It reads the local file, extracts inert content and exports only the allowed event fields. The catalogue and selected posters are published through a reviewed repository change followed by a static deployment. Raw emails and recipient metadata remain private. The first WebP poster preview loads eagerly; the remaining previews load lazily. Full originals load only when opened. Existing school websites control their own authentication and loading speed.
+The newsletter tool has no GitHub token or upload endpoint. It reads the local file, extracts inert content and exports only the allowed event fields. The catalogue and selected posters are published through a reviewed repository change followed by a static deployment. Raw emails and recipient metadata remain private. Home uses lazy thumbnails linked to the entry ID on Events. Events loads its first preview eagerly and the rest lazily. Full originals load only when opened. Existing school websites control their own authentication and loading speed.
 
 ## Dependency audit
 

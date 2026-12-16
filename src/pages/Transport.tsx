@@ -10,6 +10,16 @@ function BusBoard() {
   const stale = snapshot ? isStale(snapshot, now) : false;
   const numbers = [...new Set([...busRoutes.map(route => route.number), ...(snapshot?.services.map(service => service.number) ?? [])])]
     .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  const rows = numbers.map(number => ({
+    number,
+    route: busRoutes.find(route => route.number === number),
+    arrivals: snapshot && !stale
+      ? upcomingBuses(snapshot.services.find(service => service.number === number), now)
+      : [],
+  }));
+  const next = rows.flatMap(({ number, route, arrivals }) =>
+    arrivals.map(arrival => ({ number, route, arrival })),
+  ).sort((a, b) => a.arrival.at - b.arrival.at)[0];
   return (
     <section aria-labelledby="bus-heading">
       <div class="transport-stop">
@@ -24,15 +34,23 @@ function BusBoard() {
       {(issue || stale) && <p class="transport-notice" role="status">
         {issue === "offline" ? "You’re offline. Reconnect to update the times." : issue === "unavailable" ? "Bus times could not be refreshed. Try again shortly." : "These times are out of date. Refresh for the latest estimates."}
       </p>}
+      {next && (
+        <a class="bus-next" href={`#bus-${next.number}`}>
+          <span>Next bus · {next.number}{next.route && <small>{next.route.destination}</small>}</span>
+          <strong>
+            {arrivalLabel(next.arrival, now)}
+            {next.arrival.basis !== "unknown" && (
+              <small>{next.arrival.basis === "schedule" ? "Scheduled" : "Estimated"}</small>
+            )}
+          </strong>
+        </a>
+      )}
       <div class="bus-board" aria-label="Bus departures">
-        {numbers.map(number => {
-          const route = busRoutes.find(route => route.number === number);
-          const service = snapshot?.services.find(service => service.number === number);
-          const arrivals = snapshot && !stale ? upcomingBuses(service, now) : [];
+        {rows.map(({ number, route, arrivals }) => {
           return (
             <article class="bus-row" key={number} aria-labelledby={`bus-${number}`}>
               <div class="bus-route-heading">
-                <h3 id={`bus-${number}`}>{number}</h3>
+                <h3 id={`bus-${number}`} tabIndex={-1}>{number}</h3>
                 {route ? <a href={route.url} target="_blank" rel="noopener noreferrer" aria-label={`Service ${number} route to ${route.destination} (opens in a new tab)`}>{route.destination}<Icon name="external" /></a> : <span>Service {number}</span>}
               </div>
               {arrivals.length ? <ol class="bus-times" aria-label={`Next departures for service ${number}`}>
@@ -50,7 +68,8 @@ function BusBoard() {
         })}
       </div>
       <p class="transport-help">Times are estimates. “Scheduled” means based on the operator’s timetable. Missing estimates do not necessarily mean a service has stopped.</p>
-      <p class="transport-source">Bus data: <a href="https://datamall.lta.gov.sg/" target="_blank" rel="noopener noreferrer">LTA</a> via <a href="https://github.com/cheeaun/arrivelah" target="_blank" rel="noopener noreferrer">ArriveLah</a>. Updates every 30 seconds while this screen is open.</p>
+      <p class="transport-source">Updates every 30 seconds while this screen is open.</p>
+      <div class="bus-sources">Bus data from <a href="https://datamall.lta.gov.sg/" target="_blank" rel="noopener noreferrer">LTA</a> via <a href="https://github.com/cheeaun/arrivelah" target="_blank" rel="noopener noreferrer">ArriveLah</a></div>
     </section>
   );
 }

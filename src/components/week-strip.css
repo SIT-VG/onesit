@@ -1,0 +1,22 @@
+.ac-ticks {
+  margin-top: 14px;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.ac-study { --week: #747584; --tick: #b3b5bf; }
+.ac-recess { --week: #176859; --tick: #379181; --paper: #eaf6f2; }
+.ac-assessment { --week: #b91d35; --tick: #cd3345; --paper: #fcecf0; }
+.ac-break { --week: #655282; --tick: #9174b5; --paper: #f4f0fa; }
+.ac-ticks span { height: 8px; background: var(--tick); border-radius: 2px; flex: 1; }
+.ac-ticks .is-now { position: relative; }
+.ac-ticks .is-now::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+  width: 4px;
+  margin: auto;
+  border-radius: 4px;
+  background: var(--red);
+  box-shadow: 0 0 0 2px white;
+}

@@ -20,6 +20,12 @@ export const terms: Term[] = [
   { id: "2027-3", year: "2027/28", number: 3, start: "2028-05-01", end: "2028-08-27" },
 ];
 export type CountdownKind = "recess" | "assessment" | "break";
+export const weekColours = {
+  "Study week": "study",
+  "Recess week": "recess",
+  "Final assessment": "assessment",
+  "Trimester break": "break",
+};
 export const countdownNames: Record<CountdownKind, string> = {
   recess: "Recess week",
   assessment: "Final assessment",

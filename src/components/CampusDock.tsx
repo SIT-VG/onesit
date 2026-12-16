@@ -1,4 +1,6 @@
 import { Icon } from "./Icon";
+import { WeekStrip } from "./WeekStrip";
+import { useDirectory } from "../lib/directory-state";
 import { NewsletterCatalogue } from "./NewsletterCatalogue";
 import { services } from "../data/services";
 import { site } from "../data/site";
@@ -6,6 +8,7 @@ import { countdownNames } from "../data/calendar";
 import type { CountdownKind } from "../data/calendar";
 import {
   academicState,
+  dayNumber,
   homeCountdown,
   formatDay,
   singaporeDay,
@@ -23,7 +26,10 @@ export function CampusDock({
   update: (next: Preferences) => void;
 }) {
   const day = now ? singaporeDay(now) : null;
+  const { remember } = useDirectory("/");
   const academic = day ? academicState(day, preferences.dates) : null;
+  const term = academic?.term;
+  const weekCount = term ? (dayNumber(term.end) - dayNumber(term.start) + 1) / 7 : 0;
   const selection = day ? homeCountdown(day, preferences) : null;
   const counter = selection?.counter;
   const favourites = preferences.favourites
@@ -49,6 +55,7 @@ export function CampusDock({
                   })
                 : "Your campus companion"}
             </time>
+            {term && <span class="dock-term">Trimester {term.number}</span>}
             <a
               class="dock-week"
               href="/more"
@@ -97,6 +104,7 @@ export function CampusDock({
             <strong class="dock-countdown-value" role="status">
               {counter?.status ?? "Checking dates"}
             </strong>
+            <WeekStrip count={weekCount} current={academic?.week ?? undefined} />
           </section>
         </div>
         <section aria-labelledby="shortcuts-heading" class="dock-favourites">
@@ -164,7 +172,7 @@ export function CampusDock({
           <Icon name="arrow" />
         </a>
       </div>
-      <section class="dock-catalogue" aria-labelledby="happening-heading">
+      <section class="dock-catalogue" aria-labelledby="happening-heading" onClickCapture={remember}>
         <div class="dock-section-heading">
           <h2 id="happening-heading">What’s Happening</h2>
         </div>

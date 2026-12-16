@@ -12,6 +12,8 @@ The next three absolute timestamps are converted to minutes using the device clo
 
 `monitored: 0` is labelled Scheduled. `monitored: 1` is labelled Estimated. Missing estimates are not treated as proof that a bus is out of service. Interchange times commonly come from the operator's timetable.
 
+The next bus summary links to the service with the earliest available time. Refreshes keep the route list in numerical order. The summary and list use the same freshness and expiry checks.
+
 The listed routes and destinations were checked on 18 November 2026:
 
 | Service | Destination | Source |

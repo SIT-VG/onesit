@@ -11,7 +11,24 @@
 .transport-refresh:disabled { opacity: .65; cursor: wait; }
 .transport-update { color: var(--muted); font-size: 12px; min-height: 18px; margin: 16px 0 12px; font-variant-numeric: tabular-nums; }
 .transport-notice { padding: 14px 16px; margin: 16px 0; border-left: 3px solid var(--red); background: var(--red-soft); font-size: 14px; line-height: 1.6; }
+.bus-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: var(--red-soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+.bus-next strong { text-align: right; color: var(--red); font-variant-numeric: tabular-nums; }
+.bus-next > * { min-width: 0; }
+.bus-next > strong { flex-shrink: 0; white-space: nowrap; }
+.bus-next small { display: block; color: #55535c; font-size: 12px; font-weight: 400; }
 .bus-board { border-top: 1px solid var(--line); }
+.bus-route-heading h3 { scroll-margin-top: 20px; }
 .bus-row { padding: 18px 0; border-bottom: 1px solid var(--line); }
 .bus-route-heading { display: flex; align-items: center; gap: 14px; }
 .bus-route-heading h3 { display: flex; align-items: center; justify-content: center; min-width: 58px; min-height: 40px; padding: 4px 9px; border-radius: 9px; background: var(--ink); color: white; font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.3px; }
@@ -19,13 +36,14 @@
 .bus-route-heading a svg { width: 13px; height: 13px; transition: transform 160ms var(--ease); }
 .bus-times { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; padding: 0 0 0 72px; list-style: none; margin: 10px 0 0; }
 .bus-times li { display: flex; flex-direction: column; gap: 3px; }
-.bus-order, .bus-basis { font-size: 11px; color: var(--muted); }
+.bus-order, .bus-basis { font-size: 12px; color: var(--muted); }
 .bus-times strong { font-size: 22px; line-height: 1.35; letter-spacing: -.6px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bus-times li:first-child strong { color: var(--red); }
 .bus-no-times { margin: 8px 0 0 72px; color: var(--muted); font-size: 13px; min-height: 32px; display: flex; align-items: center; }
 .transport-help { margin-top: 20px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .transport-source { margin-top: 16px; color: var(--muted); font-size: 12px; line-height: 1.7; }
-.transport-source a { text-decoration: underline; text-underline-offset: 3px; }
+.bus-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+.bus-sources a { display: grid; place-items: center; min-height: 44px; min-width: 44px; padding-inline: 6px; text-decoration: underline; text-underline-offset: 3px; }
 .mrt-heading { display: flex; align-items: center; gap: 14px; }
 .mrt-heading h2 { font-size: 22px; }
 .mrt-code { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 9px; background: #8838a5; color: white; font-weight: 650; font-size: 15px; }
@@ -45,8 +63,10 @@
 }
 @media (hover: hover) {
   .transport-tabs button:hover { background: var(--surface); }
+  .transport-tabs button[aria-selected=true]:hover { color: white; background: var(--red); }
+  .bus-next:hover { box-shadow: inset 0 0 0 1px var(--red); }
   .bus-route-heading a:hover svg { transform: translate(1px,-1px); }
-  .transport-source a:hover { color: var(--red); }
+  .bus-sources a:hover { color: var(--red); text-decoration-thickness: 2px; }
 }
 @media (max-width: 720px) {
   .transport-page .page-heading h1 { font-size: 30px; }
@@ -58,6 +78,14 @@
   .mrt-timetable th, .mrt-timetable td { padding-inline: 8px; }
   .mrt-timetable tbody th { width: 50%; }
   .mrt-heading p { font-size: 12px; }
+}
+@media (max-width: 720px) and (max-height: 650px) {
+  .transport-tabs { margin-bottom: 16px; }
+  .transport-page .page-heading { margin-bottom: 14px; }
+  .transport-code { margin-bottom: 2px; }
+  .transport-stop h2 { font-size: 16px; }
+  .transport-update { margin: 8px 0; }
+  .bus-next { padding: 9px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .transport-tabs button, .bus-route-heading a svg { transition: none; }

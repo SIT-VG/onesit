@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { Icon } from "../components/Icon";
+import { WeekStrip } from "../components/WeekStrip";
 import { calendarSource, calendarVerified } from "../data/calendar";
 import {
   calendars,
@@ -53,15 +54,11 @@ function TermRuler({
               </span>
             </span>
             <span class="ac-term-dates">{dateRange(term.start, term.end)}</span>
-            <span class="ac-ticks" aria-hidden="true">
-              {term.weeks.map((w) => (
-                <span
-                  key={w.number}
-                  data-marked={marked?.weeks.includes(w) || undefined}
-                  class={`ac-${w.colour}${current === w ? " is-now" : ""}`}
-                />
-              ))}
-            </span>
+            <WeekStrip
+              count={term.weeks.length}
+              current={current?.number}
+              marked={marked?.term === term ? marked.weeks.map((w) => w.number) : undefined}
+            />
           </button>
         );
       })}

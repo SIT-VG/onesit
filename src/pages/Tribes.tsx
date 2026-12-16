@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { useDirectory } from "../lib/directory-state";
 import { useLocation } from "preact-iso";
 import { Icon } from "../components/Icon";
 import { SocialIcon } from "../components/SocialIcon";
@@ -49,7 +49,7 @@ function Featured() {
         {featured.map((club) => (
           <div key={club.slug} class={`tribe-card tribe-${club.slug}`}>
             <Logo club={club} />
-            <a href={base + "/" + club.slug} class="tribe-open">
+            <a href={base + "/" + club.slug} class="tribe-open" data-result={`featured-${club.slug}`}>
               <span class="tribe-type">{club.type}</span>
               <h3>{club.name}</h3>
               <Icon name="arrow" />
@@ -69,7 +69,7 @@ function ClubList({ group }: { group: (typeof directory)[number] }) {
         return (
           <div key={handle}>
             {cluster && cluster !== group.entries[i - 1]?.cluster && <h4>{cluster}</h4>}
-            <a href={base + "/" + club.slug}>
+            <a href={base + "/" + club.slug} data-result={`${group.type}-${club.slug}`}>
               <Badge club={club} />
               <span>{featured.includes(club) ? club.name : name}</span>
               <Icon name="arrow" />
@@ -82,7 +82,7 @@ function ClubList({ group }: { group: (typeof directory)[number] }) {
 }
 
 function Directory() {
-  const [query, setQuery] = useState("");
+  const { query, setQuery, remember } = useDirectory(base);
   const term = query.trim().toLowerCase();
   const results = term
     ? directory
@@ -100,7 +100,7 @@ function Directory() {
   const count = results.reduce((sum, group) => sum + group.entries.length, 0);
 
   return (
-    <div class="page tribes">
+    <div class="page tribes" onClickCapture={remember}>
       <a class="back-link" href="/services">
         <Icon name="back" /> All services
       </a>
