@@ -1,4 +1,5 @@
-// SIT's Find Your Tribe directory, checked 15 December 2026. Vanguard is an additional entry.
+// SIT's Find Your Tribe directory, with club handles checked on 16 December 2026.
+// Vanguard is an additional entry.
 // A sport can have both a varsity team and a recreational club.
 export const directorySource = "https://www.singaporetech.edu.sg/life-at-sit/find-your-tribe";
 
@@ -19,13 +20,13 @@ const clubs = {
   "Student Industry Chapters": {
     Cyberh4ts: "sit.cyberh4ts",
     "Information Systems Audit and Control Association (ISACA)": "isaca.sit",
-    "The Institution of Engineers Singapore (IES)": "sit.iessc",
+    "The Institution of Engineers Singapore (IES)": "ies.sit",
     "Institute of Electrical and Electronics Engineers (IEEE)": "ieee.sit",
     "Institution of Mechanical Engineers (IMechE)": "situofg.imeche.sc",
     "Professional Convention Management Association (PCMA)": "sitpcma",
     "Project Management Institute (PMI)": "sit.pmi",
     "Society of Women Engineers (SWE)": "sit.swe",
-    "The American Society of Mechanical Engineers (ASME)": "sitasme",
+    "The American Society of Mechanical Engineers (ASME)": "sit.asme",
   },
   "Special Interest": {
     "Action for Environmental Conservation": "aec.sit",
@@ -133,7 +134,7 @@ const clubs = {
     Karate: "sit_karate",
     Kickboxing: "sit.kickboxing",
     "Lion & Dragon Cultural Arts": "sit.liondragondance",
-    "Mind Sports": "sit_mindsports",
+    "Mind Sports": "sit.mindsports",
     Pickleball: "sitpickleball",
     Powerlifting: "sitpowerlifting",
     "Rock Climbing": "sitrockclimbingclub",
@@ -167,9 +168,9 @@ const committees = {
     "Electrical Power Engineering": "sitepesmc",
     "Electronics and Data Engineering": "sit.tum.ede",
     "Engineering Systems": "SIT.ESE",
-    "Infrastructure System Engineering": "sit.ise",
+    "Infrastructure System Engineering": "sit.mec.smc",
     "Mechanical Design and Manufacturing Engineering": "sit.mdme",
-    "Mechanical Engineering": "SIT.MECSMC",
+    "Mechanical Engineering": "sit.uofg.mec",
     "Mechatronics Systems": "sitdp.mets",
     "Naval Architecture and Marine Engineering": "sit.name",
     "Robotics Systems": "SIT_RS_SMC",

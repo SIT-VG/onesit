@@ -1,6 +1,6 @@
 # Find Your Tribe
 
-Reviewed on 15 December 2026. OneSIT has 150 profiles across 163 listings. The directory and photos load from OneSIT. External sites open only when the reader selects a social link, a linked logo or a post.
+Reviewed on 16 December 2026. OneSIT has 150 profiles across 163 listings. The directory and photos load from OneSIT. External sites open only when the reader selects a social link, a linked logo or a post.
 
 ## Directory
 
@@ -18,9 +18,16 @@ Both committees introduced their 2026 teams in January. OneSIT groups these intr
 
 ## Other profiles
 
-The directory uses public account pictures and covers from the clubs’ posts. The Institution of Engineers Singapore, ASME and Mind Sports use logos from SIT’s directory. Mechanical Engineering uses its [committee page](https://www.linkedin.com/company/sitmecsmc) and [Hyundai visit](https://www.linkedin.com/posts/sitmecsmc_sit-mechanicalengineering-hmgics-activity-7477155498790703104-4m2t). Infrastructure System Engineering uses initials. These five profiles omit unverified Instagram destinations.
+All 150 profiles link to Instagram. [IES](https://www.instagram.com/ies.sit/), [ASME](https://www.instagram.com/sit.asme/) and [Mind Sports](https://www.instagram.com/sit.mindsports/) use their current account pictures. Keep the two engineering accounts separate.
 
-56 profiles include AY25/26 committee introductions. Some clubs publish only part of their committee. Futsal uses the [second slide](https://www.instagram.com/sitfutsalclub/p/DUR6JLwk4kB/?img_index=2), which shows the group without names. For teams that use calendar years, use the 2026 teams introduced during AY25/26. Explicit term labels take precedence. For example, Track and Field names [Kaylene](https://www.instagram.com/sit.tracknfield/p/DNZph90JFZB/) and [Daryl](https://www.instagram.com/sit.tracknfield/p/DNZpkfrpF-8/) as its AY25/26 captains.
+- [@sit.mec.smc](https://www.instagram.com/sit.mec.smc/) identifies its previous programme as Infrastructure and Systems Engineering. Its [February introductions](https://www.instagram.com/sit.mec.smc/p/DUlAqVrkpMw/) name the first ISE committee.
+- [@sit.uofg.mec](https://www.instagram.com/sit.uofg.mec/) represents the joint SIT and University of Glasgow degree. The three January 2026 covers spell out MEC 2026 SMC. The slides introduce [four leaders](https://www.instagram.com/sit.uofg.mec/p/DTahPhAE4zq/), [five more officers](https://www.instagram.com/sit.uofg.mec/p/DTaO2YSDAZd/) and [seven year representatives](https://www.instagram.com/sit.uofg.mec/p/DTaOmdVkx_U/). Keep the [LinkedIn page](https://www.linkedin.com/company/sitmecsmc) as a separate link.
+
+134 profiles include AY25/26 EXCO introductions. Some clubs publish only part of their committee. Futsal uses the [second slide](https://www.instagram.com/sitfutsalclub/p/DUR6JLwk4kB/?img_index=2), which shows the group without names. For clubs that use calendar years, use the 2026 team serving during AY25/26. Explicit term labels take precedence. For example, Track and Field names [Kaylene](https://www.instagram.com/sit.tracknfield/p/DNZph90JFZB/) and [Daryl](https://www.instagram.com/sit.tracknfield/p/DNZpkfrpF-8/) as its AY25/26 captains.
+
+The [Cyberh4ts introduction](https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/) uses the term printed on its cover, bringing the total to 135 profiles with EXCO introductions. Three more profiles show captains confirmed by match reports or tournament line-ups. Use `introductionHeading` for these exceptions. The [EXCO review](EXCO-REVIEW.md) records which profiles have no committee information.
+
+The HTM SMC portraits come from the individual slides in the 27 February 2026 posts for [the president and vice-presidents](https://www.instagram.com/sithtmsmc/p/DVPxteNCWT4/?img_index=2), [committee officers](https://www.instagram.com/sithtmsmc/p/DVPycrmCb_H/?img_index=2) and [year representatives](https://www.instagram.com/sithtmsmc/p/DVPyCeeiZW3/?img_index=2). List [Michelle Tan’s two roles](https://www.instagram.com/sithtmsmc/p/Dbpe-rEpVSa/) together under her [Academic Vice-President portrait](https://www.instagram.com/sithtmsmc/p/DVPxteNCWT4/?img_index=4).
 
 Check all slides and neighbouring posts in the series. Keep each person's name, role and any stated course under the original post cover. Leave out names that appear only as social handles. Distinguish subcommittee members from heads and deputies. The SITizen Yearbook posts use Instagram's square cover previews and link to the full introductions.
 

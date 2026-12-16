@@ -219,17 +219,69 @@ test("all listings link to local profiles and shared teams keep both categories"
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("shared committee covers, club links and directory-only profiles", async ({ page }) => {
+test("shared committee covers and the correct term for Dikir Barat", async ({ page }) => {
   await page.goto(directory + "/reading");
   await expect(page.locator(".tribe-exco img")).toHaveCount(1);
   await expect(page.locator(".tribe-exco h3")).toHaveText(["Jeevan", "Naeema", "Jernin", "Zi Siang"]);
   await page.goto(directory + "/dikir-barat");
   await expect(page.locator(".tribe-links a")).toHaveText(["@sitdikirbarat", "Telegram", "Linktree", "Registration form"]);
-  await expect(page.locator(".tribe-exco")).toHaveCount(0);
+  await expect(page.locator(".tribe-exco li")).toHaveCount(6);
+  await expect(page.locator(".tribe-exco li").first()).toContainText("Muhammad Nafis Bin Idris");
+  await expect(page.locator(".tribe-exco")).not.toContainText("Khairul Hakim");
+});
+
+test("the two engineering committees keep their own officers, logos and sources", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
   await page.goto(directory + "/mechanical-engineering-smc");
-  await expect(page.locator(".tribe-logo")).toHaveAttribute("href", "https://www.linkedin.com/company/sitmecsmc");
+  await expect(page.locator(".tribe-logo")).toHaveAttribute("href", "https://www.instagram.com/sit.uofg.mec/");
+  await expect(page.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/company/sitmecsmc");
+  await expect(page.locator(".tribe-exco img")).toHaveCount(3);
+  await expect(page.locator(".tribe-exco h4")).toHaveCount(16);
+  await expect(page.locator(".tribe-exco h4").first()).toHaveText("Ashvin");
   await page.goto(directory + "/infrastructure-system-engineering-smc");
-  await expect(page.locator(".tribe-initials")).toHaveText("ISE");
-  await expect(page.getByRole("link", { name: "SIT club directory" })).toBeVisible();
-  await expect(page.locator("a[href*='instagram.com']")).toHaveCount(0);
+  await expect(page.locator(".tribe-logo")).toHaveAttribute("href", "https://www.instagram.com/sit.mec.smc/");
+  await expect(page.locator(".tribe-exco h3")).toHaveText(["Bhuvana", "Fareen", "Kaye", "Jun Hong"]);
+});
+
+test("Cyberh4ts uses the club’s term and five named officers, while unverified rosters stay hidden", async ({ page }) => {
+  await page.goto(directory + "/cyberh4ts");
+  await expect(page.locator("#exco")).toHaveText("Term 26/27 EXCO");
+  const team = page.locator(".tribe-exco");
+  await expect(team.locator("a")).toHaveAttribute("href", "https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/");
+  await expect(team.locator("img")).toHaveAttribute("src", "/tribes/posts/DTRVKz7ErXH.webp");
+  await expect(team.locator("h3")).toHaveText(["Rithvik", "Ezra", "Winson", "Isaac", "Ivy"]);
+  await expect(team.locator("strong")).toHaveText([
+    "President", "Vice-President", "Secretary", "Tech Lead", "Publicity Head",
+  ]);
+  await page.goto(directory + "/volleyball");
+  await expect(page.locator("h1")).toContainText("Volleyball");
+  await expect(page.locator(".tribe-exco")).toHaveCount(0);
+});
+
+test("team sheets identify captains without assigning committee positions", async ({ page }) => {
+  await page.goto(directory + "/tchoukball");
+  await expect(page.locator("#exco")).toHaveText("AY25/26 Team Captains");
+  await expect(page.locator(".tribe-exco h4")).toHaveText(["Jake", "Kai Wen", "Kermine", "Sheryl", "Mavis"]);
+  await page.goto(directory + "/mens-football");
+  await expect(page.locator(".tribe-exco")).toContainText("Captain, SUniG 2025");
+  await expect(page.locator(".tribe-exco")).not.toContainText("EXCO");
+});
+
+test("Golf and Kickboxing link each officer to their own EXCO introduction", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  for (const [slug, handle, count] of [
+    ["golf", "sitgolfclub", 7],
+    ["kickboxing", "sit.kickboxing", 4],
+  ] as const) {
+    await page.goto(directory + "/" + slug);
+    await expect(page.locator("#exco")).toHaveText("AY25/26 EXCO");
+    const officers = page.locator(".tribe-exco li a");
+    await expect(officers).toHaveCount(count);
+    for (const officer of await officers.all()) {
+      const cover = await officer.locator("img").getAttribute("src");
+      const code = cover?.match(/\/posts\/([\w-]+)\.webp$/)?.[1];
+      expect(code).toBeTruthy();
+      await expect(officer).toHaveAttribute("href", `https://www.instagram.com/${handle}/p/${code}/`);
+    }
+  }
 });

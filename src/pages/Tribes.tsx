@@ -244,7 +244,7 @@ function Cover({ card }: { card: Introduction }) {
   );
 }
 
-function Committee({ posts }: { posts: Introduction[] }) {
+function Committee({ posts, heading = "AY25/26 EXCO" }: { posts: Introduction[]; heading?: string }) {
   const mosaic = posts.some((post) => post.tile);
   const grouped = posts.some(({ label, people }) => label && people.length);
   const roster = (
@@ -277,7 +277,7 @@ function Committee({ posts }: { posts: Introduction[] }) {
   );
   return (
     <section class="tribe-exco" aria-labelledby="exco">
-      <h2 id="exco">AY25/26 EXCO</h2>
+      <h2 id="exco">{heading}</h2>
       {mosaic ? (
         <div class="tribe-projects">
           <div class="tribe-mosaic">
@@ -369,7 +369,7 @@ function ClubProfile({ club }: { club: Profile }) {
         <EventPhotos events={club.events} />
       ) : (
         club.introductions && (
-          <Committee posts={club.introductions} />
+          <Committee posts={club.introductions} heading={club.introductionHeading} />
         )
       )}
     </div>

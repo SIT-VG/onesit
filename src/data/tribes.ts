@@ -57,6 +57,8 @@ export type ClubRecord = Identity & {
   quote?: string;
   quoteUrl?: string;
   activity?: ClubPost;
+  /** Use the published term or team title when the default AY25/26 EXCO label would be misleading. */
+  introductionHeading?: string;
   introductions?: Introduction[];
 };
 

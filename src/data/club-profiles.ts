@@ -1,6 +1,6 @@
 import type { ClubRecord } from "./tribes";
 
-// Public club pages and introduction posts, reviewed 15 December 2026.
+// Public club pages and introduction posts, reviewed 16 December 2026.
 export const clubRecords: ClubRecord[] = [
   {
     slug: "community-service-club",
@@ -443,7 +443,86 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitintegrates/p/Dg9Qa42BvmX/",
       image: "posts/Dg9Qa42BvmX",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitintegrates/p/DTr89TlAYnO/",
+        image: "posts/DTr89TlAYnO",
+        height: 600,
+        people: [
+          {
+            name: "Pal",
+            role: "President",
+            course: "Accountancy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitintegrates/p/DTr8soUAde3/",
+        image: "posts/DTr8soUAde3",
+        height: 600,
+        people: [
+          {
+            name: "Xavier",
+            role: "Vice-President",
+            course: "Computer Science in Real-Time Interactive Simulation"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitintegrates/p/DTryXEEAa1j/",
+        image: "posts/DTryXEEAa1j",
+        height: 600,
+        label: "Programmes",
+        people: [
+          {
+            name: "Anupriya Panneerselvan",
+            role: "Head of Programmes",
+            course: "Nursing"
+          },
+          {
+            name: "Wei Bin",
+            role: "Head of Programmes",
+            course: "Electronics and Data Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitintegrates/p/DTrvSFGgcEt/",
+        image: "posts/DTrvSFGgcEt",
+        height: 600,
+        label: "Logistics",
+        people: [
+          {
+            name: "Sharizwan",
+            role: "Head of Logistics",
+            course: "Mechanical Design and Manufacturing Engineering"
+          },
+          {
+            name: "Yu Xuan",
+            role: "Head of Logistics",
+            course: "Computer Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitintegrates/p/DTrvFwqAcII/",
+        image: "posts/DTrvFwqAcII",
+        height: 600,
+        label: "Publicity",
+        people: [
+          {
+            name: "Htet",
+            role: "Head of Publicity",
+            course: "Computer Science in Real-Time Interactive Simulation"
+          },
+          {
+            name: "Grace",
+            role: "Head of Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "sitizen-ambassadors",
@@ -537,7 +616,37 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.cyberh4ts/p/De84_x1kcJC/",
       image: "posts/De84_x1kcJC",
       height: 480
-    }
+    },
+    introductionHeading: "Term 26/27 EXCO",
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/",
+        image: "posts/DTRVKz7ErXH",
+        height: 480,
+        people: [
+          {
+            name: "Rithvik",
+            role: "President"
+          },
+          {
+            name: "Ezra",
+            role: "Vice-President"
+          },
+          {
+            name: "Winson",
+            role: "Secretary"
+          },
+          {
+            name: "Isaac",
+            role: "Tech Lead"
+          },
+          {
+            name: "Ivy",
+            role: "Publicity Head"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "isaca",
@@ -621,9 +730,34 @@ export const clubRecords: ClubRecord[] = [
   },
   {
     slug: "ies",
-    handle: "sit.iessc",
-    noInstagram: true,
-    links: []
+    handle: "ies.sit",
+    links: [],
+    introductions: [
+      {
+        post: "https://www.instagram.com/ies.sit/p/DdMD8sgEy6D/",
+        image: "posts/DdMD8sgEy6D",
+        height: 600,
+        label: "Outgoing 2026 Committee",
+        people: [
+          {
+            name: "Ganesh",
+            role: "President"
+          },
+          {
+            name: "Naresh",
+            role: "Vice-President"
+          },
+          {
+            name: "Naveen",
+            role: "Secretary"
+          },
+          {
+            name: "Aung",
+            role: "Programmes"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "imeche",
@@ -904,9 +1038,70 @@ export const clubRecords: ClubRecord[] = [
   },
   {
     slug: "asme",
-    handle: "sitasme",
-    noInstagram: true,
-    links: []
+    handle: "sit.asme",
+    links: [],
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.asme/p/DTSn0XsGM33/",
+        image: "posts/DTSn0XsGM33",
+        height: 600,
+        people: [
+          {
+            name: "Cynthia",
+            role: "President",
+            course: "Mechanical Design and Manufacturing Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.asme/p/DTSntrnGIZi/",
+        image: "posts/DTSntrnGIZi",
+        height: 600,
+        people: [
+          {
+            name: "Jia Jun",
+            role: "Vice-President",
+            course: "Mechanical Design and Manufacturing Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.asme/p/DTSno5FGIIt/",
+        image: "posts/DTSno5FGIIt",
+        height: 600,
+        people: [
+          {
+            name: "Christine",
+            role: "Secretary",
+            course: "Engineering Systems"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.asme/p/DTSnjyOGBcy/",
+        image: "posts/DTSnjyOGBcy",
+        height: 600,
+        people: [
+          {
+            name: "Anthony",
+            role: "Treasurer and Head of Logistics",
+            course: "Robotics Systems Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.asme/p/DTSnfDWmGgT/",
+        image: "posts/DTSnfDWmGgT",
+        height: 600,
+        people: [
+          {
+            name: "Aaron",
+            role: "Head of Publicity and Marketing",
+            course: "Mechanical Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "action-for-environmental-conservation",
@@ -930,7 +1125,64 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/aec.sit/p/Dd_fEzsTqQ8/",
       image: "posts/Dd_fEzsTqQ8",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/aec.sit/p/DT1t91Jk19u/",
+        image: "posts/DT1t91Jk19u",
+        height: 640,
+        people: [
+          {
+            name: "Jacqueline",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/aec.sit/p/DT1t8VXE2YR/",
+        image: "posts/DT1t8VXE2YR",
+        height: 640,
+        people: [
+          {
+            name: "Joan",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/aec.sit/p/DT1t62hk6jX/",
+        image: "posts/DT1t62hk6jX",
+        height: 640,
+        people: [
+          {
+            name: "Nemo",
+            role: "Secretary"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/aec.sit/p/DT1t6J5Eyk_/",
+        image: "posts/DT1t6J5Eyk_",
+        height: 640,
+        people: [
+          {
+            name: "Adeleane",
+            role: "Head of Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/aec.sit/p/DT1t5M2E9Ie/",
+        image: "posts/DT1t5M2E9Ie",
+        height: 640,
+        people: [
+          {
+            name: "Elvin",
+            role: "Head of Logistics"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "adventure",
@@ -1195,7 +1447,69 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.cdlionhearters/p/DFsU4uiv_Cz/",
       image: "posts/DFsU4uiv_Cz",
       height: 598
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.cdlionhearters/p/DT7D5MegZqr/",
+        image: "posts/DT7D5MegZqr",
+        height: 600,
+        people: [
+          {
+            name: "Aqeel",
+            role: "President",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.cdlionhearters/p/DT7D4AngegB/",
+        image: "posts/DT7D4AngegB",
+        height: 600,
+        people: [
+          {
+            name: "Zhi Ai",
+            role: "Vice-President",
+            course: "Hospitality Business"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.cdlionhearters/p/DT7D4PDAdKH/",
+        image: "posts/DT7D4PDAdKH",
+        height: 600,
+        people: [
+          {
+            name: "Kay Cheng",
+            role: "Head of Programmes",
+            course: "Applied Artificial Intelligence"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.cdlionhearters/p/DT7D21rASCu/",
+        image: "posts/DT7D21rASCu",
+        height: 600,
+        people: [
+          {
+            name: "Yion Waye",
+            role: "Head of Publicity",
+            course: "Hospitality Business"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.cdlionhearters/p/DT7D9hmAbZ5/",
+        image: "posts/DT7D9hmAbZ5",
+        height: 600,
+        people: [
+          {
+            name: "Iman",
+            role: "Head of Logistics",
+            course: "Mechanical Design and Manufacturing Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "darts",
@@ -1377,7 +1691,75 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.filmsociety/p/De1g9xcpTW0/",
       image: "posts/De1g9xcpTW0",
       height: 592
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.filmsociety/p/DTZZ0C7CWkz/",
+        image: "posts/DTZZ0C7CWkz",
+        height: 600,
+        people: [
+          {
+            name: "Rong Yan",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.filmsociety/p/DTZaHilifLO/",
+        image: "posts/DTZaHilifLO",
+        height: 600,
+        people: [
+          {
+            name: "Hailie",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.filmsociety/p/DTZaYmDCbMC/",
+        image: "posts/DTZaYmDCbMC",
+        height: 600,
+        people: [
+          {
+            name: "Nabilah",
+            role: "Secretary"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.filmsociety/p/DTZawGViSZv/",
+        image: "posts/DTZawGViSZv",
+        height: 600,
+        people: [
+          {
+            name: "Angel",
+            role: "Head of Programmes"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.filmsociety/p/DTZbCI5CQqC/",
+        image: "posts/DTZbCI5CQqC",
+        height: 600,
+        people: [
+          {
+            name: "Declan",
+            role: "Head of Logistics"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.filmsociety/p/DTZcGDPCXUU/",
+        image: "posts/DTZcGDPCXUU",
+        height: 600,
+        people: [
+          {
+            name: "Deepan",
+            role: "Head of Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "foodie-connect",
@@ -1389,7 +1771,81 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitfoodieconnect/p/DX0Y8L7EZBD/",
       image: "posts/DX0Y8L7EZBD",
       height: 480
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitfoodieconnect/p/DTkZJIfkVfw/",
+        image: "posts/DTkZJIfkVfw",
+        height: 600,
+        people: [
+          {
+            name: "Lynette",
+            role: "President",
+            course: "Occupational Therapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitfoodieconnect/p/DTkZGAvERlH/",
+        image: "posts/DTkZGAvERlH",
+        height: 600,
+        people: [
+          {
+            name: "Rei",
+            role: "Vice-President",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitfoodieconnect/p/DTkZFNIEQ3a/",
+        image: "posts/DTkZFNIEQ3a",
+        height: 600,
+        people: [
+          {
+            name: "Rui En",
+            role: "Secretary",
+            course: "Communication and Digital Media"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitfoodieconnect/p/DTkZDsfkVev/",
+        image: "posts/DTkZDsfkVev",
+        height: 600,
+        people: [
+          {
+            name: "Syazana",
+            role: "Safety IC",
+            course: "Diagnostic Radiography"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitfoodieconnect/p/DTkZBiFkZ2c/",
+        image: "posts/DTkZBiFkZ2c",
+        height: 600,
+        people: [
+          {
+            name: "Yi Xuan",
+            role: "Head of Publicity",
+            course: "Food Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitfoodieconnect/p/DTkY-ooEQRi/",
+        image: "posts/DTkY-ooEQRi",
+        height: 600,
+        people: [
+          {
+            name: "Malcolm",
+            role: "Head of Logistics",
+            course: "Computer Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "gamers-guild",
@@ -1413,7 +1869,86 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/dp.smc/p/Dg7wzw2kpGg/",
       image: "posts/Dg7wzw2kpGg",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.gg/p/DTo6bE9j_OA/",
+        image: "posts/DTo6bE9j_OA",
+        height: 640,
+        people: [
+          {
+            name: "Romanda",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.gg/p/DTo6SuxjxhE/",
+        image: "posts/DTo6SuxjxhE",
+        height: 640,
+        people: [
+          {
+            name: "Nicholas",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.gg/p/DTo6NBOD8Sq/",
+        image: "posts/DTo6NBOD8Sq",
+        height: 640,
+        people: [
+          {
+            name: "Zane",
+            role: "Head of Programmes"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.gg/p/DTo6Fx5D1U2/",
+        image: "posts/DTo6Fx5D1U2",
+        height: 640,
+        people: [
+          {
+            name: "Wei Loong",
+            role: "Head of Programmes"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.gg/p/DTo5_Y7j_L6/",
+        image: "posts/DTo5_Y7j_L6",
+        height: 640,
+        people: [
+          {
+            name: "Justin",
+            role: "Secretariat"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.gg/p/DTo59Dmj5l8/",
+        image: "posts/DTo59Dmj5l8",
+        height: 640,
+        people: [
+          {
+            name: "Wei Jun",
+            role: "Volunteer Manager"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.gg/p/DTo5uR5D7u3/",
+        image: "posts/DTo5uR5D7u3",
+        height: 640,
+        people: [
+          {
+            name: "Peter",
+            role: "Head of Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "indian-cultural-club",
@@ -1426,7 +1961,75 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.indianculturalclub/reel/Dg9Yanap3a4/",
       image: "posts/Dg9Yanap3a4",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.indianculturalclub/p/DTMtbidD3gj/",
+        image: "posts/DTMtbidD3gj",
+        height: 640,
+        people: [
+          {
+            name: "Rahana",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.indianculturalclub/p/DTMtaH1D7PO/",
+        image: "posts/DTMtaH1D7PO",
+        height: 640,
+        people: [
+          {
+            name: "Tarakesh",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.indianculturalclub/p/DTMtI8UDyC-/",
+        image: "posts/DTMtI8UDyC-",
+        height: 640,
+        people: [
+          {
+            name: "Dharshini",
+            role: "Secretary"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.indianculturalclub/p/DTMtVjND5sE/",
+        image: "posts/DTMtVjND5sE",
+        height: 640,
+        people: [
+          {
+            name: "Anupriya",
+            role: "Treasurer"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.indianculturalclub/p/DTMtABejwHi/",
+        image: "posts/DTMtABejwHi",
+        height: 640,
+        people: [
+          {
+            name: "Akash",
+            role: "Head of Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.indianculturalclub/p/DTMs7kbD4eh/",
+        image: "posts/DTMs7kbD4eh",
+        height: 640,
+        people: [
+          {
+            name: "Saran",
+            role: "Head of Logistics"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "international-student-network",
@@ -1439,7 +2042,79 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.internationalstudents/p/Dgoh7tnSB9i/",
       image: "posts/Dgoh7tnSB9i",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.internationalstudents/p/DTru2_0EiMI/",
+        image: "posts/DTru2_0EiMI",
+        height: 600,
+        people: [
+          {
+            name: "Min",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.internationalstudents/p/DTruia8kh-2/",
+        image: "posts/DTruia8kh-2",
+        height: 600,
+        people: [
+          {
+            name: "San Htet Lin",
+            role: "Vice-President",
+            course: "Mechanical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.internationalstudents/p/DTruxYpkqc_/",
+        image: "posts/DTruxYpkqc_",
+        height: 600,
+        people: [
+          {
+            name: "Sophia",
+            role: "Secretary",
+            course: "Applied Artificial Intelligence"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.internationalstudents/p/DTrsBW0EhUG/",
+        image: "posts/DTrsBW0EhUG",
+        height: 600,
+        people: [
+          {
+            name: "Ka En",
+            role: "Head of Programmes"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.internationalstudents/p/DTrsoTSkrSq/",
+        image: "posts/DTrsoTSkrSq",
+        height: 600,
+        people: [
+          {
+            name: "Wenxin",
+            role: "Head of Logistics",
+            course: "Computing Science"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.internationalstudents/p/DTrte2NEkpI/",
+        image: "posts/DTrte2NEkpI",
+        height: 600,
+        people: [
+          {
+            name: "Pauline (Reese)",
+            role: "Publicity",
+            course: "Digital Media and Communications"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "investment-and-commerce",
@@ -1558,7 +2233,81 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/throttletherapysg/p/DgozEHBhRz8/",
       image: "posts/DgozEHBhRz8",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitmotorcycleclub/p/DUA7KIckRP8/",
+        image: "posts/DUA7KIckRP8",
+        height: 600,
+        people: [
+          {
+            name: "Firdaus",
+            role: "President",
+            course: "Hospitality Business"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitmotorcycleclub/p/DUA7HDzkYS8/",
+        image: "posts/DUA7HDzkYS8",
+        height: 600,
+        people: [
+          {
+            name: "Javier",
+            role: "Vice-President",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitmotorcycleclub/p/DUA7FJ4kTmv/",
+        image: "posts/DUA7FJ4kTmv",
+        height: 600,
+        people: [
+          {
+            name: "Jia Kai",
+            role: "Head of Events",
+            course: "Computer Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitmotorcycleclub/p/DUA7CJykV94/",
+        image: "posts/DUA7CJykV94",
+        height: 600,
+        people: [
+          {
+            name: "Diana",
+            role: "Head of Publicity",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitmotorcycleclub/p/DUA6_MbkbIg/",
+        image: "posts/DUA6_MbkbIg",
+        height: 600,
+        people: [
+          {
+            name: "Xavier",
+            role: "Secretary",
+            course: "Air Transport Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitmotorcycleclub/p/DUA66-EkdtF/",
+        image: "posts/DUA66-EkdtF",
+        height: 600,
+        people: [
+          {
+            name: "Ryan",
+            role: "Head of Outreach",
+            course: "Information Security"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "public-speaking",
@@ -1582,7 +2331,69 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.publicspeakingclub/p/DfPZ-7nlITC/",
       image: "posts/DfPZ-7nlITC",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.publicspeakingclub/p/DTVNJNEkbMw/",
+        image: "posts/DTVNJNEkbMw",
+        height: 600,
+        people: [
+          {
+            name: "Saahil",
+            role: "President",
+            course: "Interactive Media and Game Development"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.publicspeakingclub/p/DTVNkOFEeZa/",
+        image: "posts/DTVNkOFEeZa",
+        height: 600,
+        people: [
+          {
+            name: "Yu Xuan",
+            role: "Vice-President",
+            course: "Real-Time Interactive Simulation"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.publicspeakingclub/p/DTVNylMEacX/",
+        image: "posts/DTVNylMEacX",
+        height: 600,
+        people: [
+          {
+            name: "Jeremy",
+            role: "Secretary",
+            course: "Chemical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.publicspeakingclub/p/DTVN-FYkZSo/",
+        image: "posts/DTVN-FYkZSo",
+        height: 600,
+        people: [
+          {
+            name: "Jia Xin",
+            role: "Head of Publicity",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.publicspeakingclub/p/DTVOniaEZP5/",
+        image: "posts/DTVOniaEZP5",
+        height: 600,
+        people: [
+          {
+            name: "Bradley",
+            role: "Head of Logistics & Safety IC",
+            course: "Engineering Systems"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "reading",
@@ -1639,7 +2450,69 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/aec.sit/p/DX9tNNZk9PA/",
       image: "posts/DX9tNNZk9PA",
       height: 480
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.scuba/p/DT2fc7UkQF1/",
+        image: "posts/DT2fc7UkQF1",
+        height: 600,
+        people: [
+          {
+            name: "Tong Wei",
+            role: "President",
+            course: "ICT (Software Engineering)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.scuba/p/DT2e27OkUdz/",
+        image: "posts/DT2e27OkUdz",
+        height: 600,
+        people: [
+          {
+            name: "Nic",
+            role: "Vice-President",
+            course: "Aviation Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.scuba/p/DT2eorokYEE/",
+        image: "posts/DT2eorokYEE",
+        height: 600,
+        people: [
+          {
+            name: "Si Yi",
+            role: "Secretary",
+            course: "Computing Science"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.scuba/p/DT2eXacERi_/",
+        image: "posts/DT2eXacERi_",
+        height: 600,
+        people: [
+          {
+            name: "Darylyn",
+            role: "Safety IC",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.scuba/p/DT2eBSqEfSv/",
+        image: "posts/DT2eBSqEfSv",
+        height: 600,
+        people: [
+          {
+            name: "Hui Shan",
+            role: "Publicity",
+            course: "Electrical and Electronic Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "sign-language",
@@ -1663,7 +2536,69 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.signlanguage/reel/DfclCZJzEo5/",
       image: "posts/DfclCZJzEo5",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.signlanguage/p/DS93KYhCeCR/",
+        image: "posts/DS93KYhCeCR",
+        height: 628,
+        people: [
+          {
+            name: "Kimberley",
+            role: "President",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.signlanguage/p/DS93RIiCWGC/",
+        image: "posts/DS93RIiCWGC",
+        height: 626,
+        people: [
+          {
+            name: "Shale",
+            role: "Vice-President",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.signlanguage/p/DS93fJ6iYVK/",
+        image: "posts/DS93fJ6iYVK",
+        height: 632,
+        people: [
+          {
+            name: "Nicholas",
+            role: "Secretary",
+            course: "Diagnostic Radiography"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.signlanguage/p/DS93aCkifsC/",
+        image: "posts/DS93aCkifsC",
+        height: 626,
+        people: [
+          {
+            name: "Yun Xi",
+            role: "Head of Education",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.signlanguage/p/DS93j0NiQr_/",
+        image: "posts/DS93j0NiQr_",
+        height: 628,
+        people: [
+          {
+            name: "Irwin",
+            role: "Head of Safety & Publicity",
+            course: "Nursing"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "sitech-developers",
@@ -1687,7 +2622,53 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitech.developersclub/p/DguGRBFCPkU/",
       image: "posts/DguGRBFCPkU",
       height: 592
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitech.developersclub/p/DTczfBDlDSB/",
+        image: "posts/DTczfBDlDSB",
+        height: 600,
+        label: "Developers Club",
+        people: [
+          {
+            name: "Jin Kang",
+            role: "President"
+          },
+          {
+            name: "Xinbei",
+            role: "Vice-President (AWS)"
+          },
+          {
+            name: "Jaga",
+            role: "Vice-President (AWS)"
+          },
+          {
+            name: "Alvin",
+            role: "Vice-President (SCS)"
+          },
+          {
+            name: "Zhi Kai",
+            role: "External Lead"
+          },
+          {
+            name: "Shi Qi",
+            role: "AI Lead"
+          },
+          {
+            name: "Eileen",
+            role: "Full Stack Lead"
+          },
+          {
+            name: "Jasmine",
+            role: "Publicity Lead"
+          },
+          {
+            name: "Cheng Yin",
+            role: "Secretary"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "sitourism",
@@ -1773,7 +2754,81 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitvivavoce/p/Dfw7XtwmuVA/",
       image: "posts/Dfw7XtwmuVA",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitvivavoce/p/DUuzKaKgU3o/",
+        image: "posts/DUuzKaKgU3o",
+        height: 600,
+        people: [
+          {
+            name: "Colette",
+            role: "President",
+            course: "Information Security"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitvivavoce/p/DUuzNAmAbHU/",
+        image: "posts/DUuzNAmAbHU",
+        height: 600,
+        people: [
+          {
+            name: "Kandro",
+            role: "Vice-President",
+            course: "Chemical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitvivavoce/p/DUuzN_yATgN/",
+        image: "posts/DUuzN_yATgN",
+        height: 600,
+        people: [
+          {
+            name: "Jauza",
+            role: "Secretary",
+            course: "Mechanical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitvivavoce/p/DUuy-4XAQIH/",
+        image: "posts/DUuy-4XAQIH",
+        height: 600,
+        people: [
+          {
+            name: "Yuan Yuan",
+            role: "Head of Outreach",
+            course: "Digital Communications and Integrated Media"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitvivavoce/p/DUuy4rkgb_J/",
+        image: "posts/DUuy4rkgb_J",
+        height: 600,
+        people: [
+          {
+            name: "Faraha",
+            role: "Head of Relations",
+            course: "Communication and Digital Media"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitvivavoce/p/DUuy2vXAX_D/",
+        image: "posts/DUuy2vXAX_D",
+        height: 600,
+        people: [
+          {
+            name: "Apple",
+            role: "Head of Publicity",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "wau-malay-cultural-society",
@@ -1796,7 +2851,139 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.waumcs/reel/Dg4odUvR4PD/",
       image: "posts/Dg4odUvR4PD",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.waumcs/p/DUaeR7nDyXq/",
+        image: "posts/DUaeR7nDyXq",
+        height: 598,
+        label: "Executive Committee",
+        people: [
+          {
+            name: "Humaira",
+            role: "President",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Nur Fadhilah",
+            role: "Vice-President",
+            course: "Electronics and Data Engineering"
+          },
+          {
+            name: "Nurin Nadia",
+            role: "Executive Secretary",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Nurul Huda",
+            role: "Logistics Director",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Nurul Aida",
+            role: "Programme Director",
+            course: "Information Security"
+          },
+          {
+            name: "Mahira Nursyaza",
+            role: "Creative Director",
+            course: "Civil Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.waumcs/p/DUadHGRjwNI/",
+        image: "posts/DUadHGRjwNI",
+        height: 600,
+        label: "Administration",
+        people: [
+          {
+            name: "Nashrul",
+            role: "Administration",
+            course: "Hospitality and Tourism Management"
+          },
+          {
+            name: "Shahirah",
+            role: "Administration",
+            course: "Digital Supply Chain"
+          },
+          {
+            name: "Syalinah",
+            role: "Administration",
+            course: "Applied Computing (Fintech)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.waumcs/p/DUabTHhj5xU/",
+        image: "posts/DUabTHhj5xU",
+        height: 600,
+        label: "Publicity",
+        people: [
+          {
+            name: "Ayu Nabilah",
+            role: "Publicity",
+            course: "Civil Engineering"
+          },
+          {
+            name: "Syaqira",
+            role: "Publicity",
+            course: "Communication and Digital Media"
+          },
+          {
+            name: "Queena",
+            role: "Publicity",
+            course: "User Experience and Game Design"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.waumcs/p/DUaaWNVDx5a/",
+        image: "posts/DUaaWNVDx5a",
+        height: 598,
+        label: "Programmes",
+        people: [
+          {
+            name: "Husni",
+            role: "Programmes",
+            course: "Applied Computing (Fintech)"
+          },
+          {
+            name: "Hannah",
+            role: "Programmes",
+            course: "Digital Supply Chain"
+          },
+          {
+            name: "Mubien",
+            role: "Programmes",
+            course: "Communication and Digital Media"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.waumcs/p/DUaZXLOj_CD/",
+        image: "posts/DUaZXLOj_CD",
+        height: 598,
+        label: "Logistics",
+        people: [
+          {
+            name: "Insyirah",
+            role: "Logistics",
+            course: "Diagnostic Radiography"
+          },
+          {
+            name: "Rasyiqah",
+            role: "Logistics",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Adam",
+            role: "Logistics",
+            course: "Mechanical Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "whiskurs",
@@ -1814,7 +3001,64 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitwhiskurs/p/Dg4uwFYFEU1/",
       image: "posts/Dg4uwFYFEU1",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitwhiskurs/p/DTsODFYEaOQ/",
+        image: "posts/DTsODFYEaOQ",
+        height: 640,
+        people: [
+          {
+            name: "Hani",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitwhiskurs/p/DTsN3d7EWmj/",
+        image: "posts/DTsN3d7EWmj",
+        height: 640,
+        people: [
+          {
+            name: "Mathias",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitwhiskurs/p/DTsNlQsER9_/",
+        image: "posts/DTsNlQsER9_",
+        height: 640,
+        people: [
+          {
+            name: "Ming Xuan",
+            role: "Safety IC"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitwhiskurs/p/DTsNaAWEdby/",
+        image: "posts/DTsNaAWEdby",
+        height: 640,
+        people: [
+          {
+            name: "Evelyn",
+            role: "Head of Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitwhiskurs/p/DTsMvyDEeB-/",
+        image: "posts/DTsMvyDEeB-",
+        height: 640,
+        people: [
+          {
+            name: "Adeleane",
+            role: "Head of Programmes"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "diversity-and-inclusion-student-advocates",
@@ -1906,7 +3150,57 @@ export const clubRecords: ClubRecord[] = [
       title: "Managing exam stress",
       date: "9 November 2026",
       url: "https://www.instagram.com/sit.peersupporters/p/DfhG1aYArXV/"
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.peersupporters/p/DTSSriXjybw/",
+        image: "posts/DTSSriXjybw",
+        height: 480,
+        label: "President and Vice-President",
+        people: [
+          {
+            name: "Caroline",
+            role: "President"
+          },
+          {
+            name: "Bryan",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.peersupporters/p/DTSSypHDzM1/",
+        image: "posts/DTSSypHDzM1",
+        height: 480,
+        label: "Welfare & Publicity",
+        people: [
+          {
+            name: "Klaryce",
+            role: "Head of Welfare"
+          },
+          {
+            name: "Claudia",
+            role: "Head of Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.peersupporters/p/DTSS20ej0D4/",
+        image: "posts/DTSS20ej0D4",
+        height: 480,
+        label: "Programmes",
+        people: [
+          {
+            name: "Timothy",
+            role: "Head of Programme"
+          },
+          {
+            name: "Daya",
+            role: "Head of Programme"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "audiowerks",
@@ -1918,7 +3212,69 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/artsfest.sit/p/DcaNq7ARQAr/",
       image: "posts/DcaNq7ARQAr",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.audiowerks/p/DUA2mInk2xX/",
+        image: "posts/DUA2mInk2xX",
+        height: 598,
+        people: [
+          {
+            name: "Winson",
+            role: "President",
+            course: "ICT (Information Security)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.audiowerks/p/DUA1sO_k8Tc/",
+        image: "posts/DUA1sO_k8Tc",
+        height: 598,
+        people: [
+          {
+            name: "Sam",
+            role: "Vice-President",
+            course: "Software Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.audiowerks/p/DUAzg7bk7md/",
+        image: "posts/DUAzg7bk7md",
+        height: 598,
+        people: [
+          {
+            name: "G-Ian",
+            role: "Secretary",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.audiowerks/p/DUA1JGFE8J5/",
+        image: "posts/DUA1JGFE8J5",
+        height: 598,
+        people: [
+          {
+            name: "Joyce",
+            role: "Publicity",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.audiowerks/p/DUA0OJME30U/",
+        image: "posts/DUA0OJME30U",
+        height: 598,
+        people: [
+          {
+            name: "Ryan",
+            role: "Logistics",
+            course: "Applied Computing (Fintech)"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "ballroom",
@@ -1994,7 +3350,41 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.brio/p/DgV_qfISDqn/",
       image: "posts/DgV_qfISDqn",
       height: 480
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.brio/p/DUITH9rkgaK/",
+        image: "posts/DUITH9rkgaK",
+        height: 600,
+        label: "BRIO",
+        people: [
+          {
+            name: "Cheryl-Ann",
+            role: "President"
+          },
+          {
+            name: "Iaian",
+            role: "Vice-President"
+          },
+          {
+            name: "Daniel",
+            role: "Secretary"
+          },
+          {
+            name: "Yan Qi",
+            role: "Head of Events"
+          },
+          {
+            name: "Hasanah",
+            role: "Publicity"
+          },
+          {
+            name: "Dawn",
+            role: "Logistics"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "breakers",
@@ -2006,7 +3396,64 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.breakers/p/De3v1MHI7rv/",
       image: "posts/De3v1MHI7rv",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.breakers/p/DT2MYKdEdrO/",
+        image: "posts/DT2MYKdEdrO",
+        height: 598,
+        people: [
+          {
+            name: "Hafiz",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.breakers/p/DT2MLHiEbZ_/",
+        image: "posts/DT2MLHiEbZ_",
+        height: 598,
+        people: [
+          {
+            name: "Valencia",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.breakers/p/DT2MFoeEcd5/",
+        image: "posts/DT2MFoeEcd5",
+        height: 598,
+        people: [
+          {
+            name: "Fox",
+            role: "Secretary"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.breakers/p/DT2L-Qakblc/",
+        image: "posts/DT2L-Qakblc",
+        height: 598,
+        people: [
+          {
+            name: "Lance",
+            role: "Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.breakers/p/DT2L3yYkWVl/",
+        image: "posts/DT2L3yYkWVl",
+        height: 598,
+        people: [
+          {
+            name: "Russell",
+            role: "Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "chinese-orchestra",
@@ -2024,7 +3471,81 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.symphonique/p/DeY6mlhn6qW/",
       image: "posts/DeY6mlhn6qW",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitchineseorchestra/p/DT96gGQEpc6/",
+        image: "posts/DT96gGQEpc6",
+        height: 600,
+        people: [
+          {
+            name: "Darren",
+            role: "President",
+            course: "Applied Artificial Intelligence"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitchineseorchestra/p/DT96KdNEt76/",
+        image: "posts/DT96KdNEt76",
+        height: 600,
+        people: [
+          {
+            name: "Charis",
+            role: "Vice-President",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitchineseorchestra/p/DT96InWkklL/",
+        image: "posts/DT96InWkklL",
+        height: 600,
+        people: [
+          {
+            name: "Denise",
+            role: "Secretary",
+            course: "Food Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitchineseorchestra/p/DT95vRSkvbl/",
+        image: "posts/DT95vRSkvbl",
+        height: 600,
+        people: [
+          {
+            name: "Liwu",
+            role: "Treasurer",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitchineseorchestra/p/DT95x4lkvDJ/",
+        image: "posts/DT95x4lkvDJ",
+        height: 600,
+        people: [
+          {
+            name: "Adelyn",
+            role: "Logistics",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitchineseorchestra/p/DT95sF-kh_R/",
+        image: "posts/DT95sF-kh_R",
+        height: 600,
+        people: [
+          {
+            name: "Bianca",
+            role: "Publicity",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "dstreak-flo",
@@ -2042,7 +3563,75 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.df/p/DcP20l9xhSl/",
       image: "posts/DcP20l9xhSl",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.df/p/DVYMQdEkT3N/",
+        image: "posts/DVYMQdEkT3N",
+        height: 640,
+        people: [
+          {
+            name: "Celia Ning",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.df/p/DVYMNUzkdhg/",
+        image: "posts/DVYMNUzkdhg",
+        height: 640,
+        people: [
+          {
+            name: "Gan Hin Jing",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.df/p/DVYMIiBEYMo/",
+        image: "posts/DVYMIiBEYMo",
+        height: 640,
+        people: [
+          {
+            name: "Trenyce Teo",
+            role: "Secretary"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.df/p/DVYMF_bEerA/",
+        image: "posts/DVYMF_bEerA",
+        height: 640,
+        people: [
+          {
+            name: "Meghan Ng",
+            role: "Treasurer"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.df/p/DVYMCU2kQat/",
+        image: "posts/DVYMCU2kQat",
+        height: 640,
+        people: [
+          {
+            name: "Fitri Ayu",
+            role: "Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.df/p/DVYL-0RkSud/",
+        image: "posts/DVYL-0RkSud",
+        height: 640,
+        people: [
+          {
+            name: "Kimberly Charlotte",
+            role: "Assistant Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "dancesport",
@@ -2065,7 +3654,81 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.dancesport/reel/DgxBFgaz0sd/",
       image: "posts/DgxBFgaz0sd",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.dancesport/p/DG8Kr3eByvO/",
+        image: "posts/DG8Kr3eByvO",
+        height: 600,
+        people: [
+          {
+            name: "Megan",
+            role: "President",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.dancesport/p/DG7ykucBBq3/",
+        image: "posts/DG7ykucBBq3",
+        height: 600,
+        people: [
+          {
+            name: "Yi Ning",
+            role: "Vice-President",
+            course: "Hospitality Business"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.dancesport/p/DG2pB1nBDhI/",
+        image: "posts/DG2pB1nBDhI",
+        height: 600,
+        people: [
+          {
+            name: "Jia Lu",
+            role: "Secretary",
+            course: "Diagnostic Radiography"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.dancesport/p/DG2pjcVBqct/",
+        image: "posts/DG2pjcVBqct",
+        height: 600,
+        people: [
+          {
+            name: "Celine",
+            role: "Publicity",
+            course: "Digital Communications and Integrated Media"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.dancesport/p/DGxkUaXhJMw/",
+        image: "posts/DGxkUaXhJMw",
+        height: 600,
+        people: [
+          {
+            name: "Jie Min",
+            role: "Logistics",
+            course: "Speech and Language Therapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.dancesport/p/DGxglAUBg3F/",
+        image: "posts/DGxglAUBg3F",
+        height: 600,
+        people: [
+          {
+            name: "Bao Li",
+            role: "Safety IC",
+            course: "Nursing"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "dikir-barat",
@@ -2093,7 +3756,81 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/luffingseal/reel/Dg7hdq4zr4M/",
       image: "posts/Dg7hdq4zr4M",
       height: 270
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitdikirbarat/p/DU287L2lC4l/",
+        image: "posts/DU287L2lC4l",
+        height: 600,
+        people: [
+          {
+            name: "Muhammad Nafis Bin Idris",
+            role: "President",
+            course: "Information Security"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdikirbarat/p/DU28inJlBpr/",
+        image: "posts/DU28inJlBpr",
+        height: 600,
+        people: [
+          {
+            name: "Nur Ashikin Binte Mohamed",
+            role: "Vice-President",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdikirbarat/p/DU2SJRckz7p/",
+        image: "posts/DU2SJRckz7p",
+        height: 600,
+        people: [
+          {
+            name: "Seri Ariqah Binte Shahri",
+            role: "Secretary",
+            course: "Diagnostic Radiography"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdikirbarat/p/DU28PoWFHKc/",
+        image: "posts/DU28PoWFHKc",
+        height: 600,
+        people: [
+          {
+            name: "Muhd Faaiz Bin Faris",
+            role: "Head of Welfare",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdikirbarat/p/DU2SwK1ExAC/",
+        image: "posts/DU2SwK1ExAC",
+        height: 600,
+        people: [
+          {
+            name: "Nurul Natasha Binte Ismawi",
+            role: "Head of Publicity",
+            course: "Diagnostic Radiography"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdikirbarat/p/DU2SYuME17C/",
+        image: "posts/DU2SYuME17C",
+        height: 600,
+        people: [
+          {
+            name: "Muhammad Irfan Bin Adam",
+            role: "Head of Logistics",
+            course: "Aircraft Systems Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "guitar-ensemble",
@@ -2105,7 +3842,64 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitguitar/p/DVnsiDXFHdm/",
       image: "posts/DVnsiDXFHdm",
       height: 480
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitguitar/p/DUDnSd5jzm7/",
+        image: "posts/DUDnSd5jzm7",
+        height: 600,
+        people: [
+          {
+            name: "Ryan",
+            role: "President, Secretary & Student Conductor"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitguitar/p/DUDnKDDj0QE/",
+        image: "posts/DUDnKDDj0QE",
+        height: 600,
+        people: [
+          {
+            name: "Jarrod",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitguitar/p/DUDnEkQj0K1/",
+        image: "posts/DUDnEkQj0K1",
+        height: 600,
+        people: [
+          {
+            name: "Victor",
+            role: "Logistics"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitguitar/p/DUDnBIZj2Eo/",
+        image: "posts/DUDnBIZj2Eo",
+        height: 600,
+        people: [
+          {
+            name: "Xin Rong",
+            role: "Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitguitar/p/DUDm3U-Dx1H/",
+        image: "posts/DUDm3U-Dx1H",
+        height: 600,
+        people: [
+          {
+            name: "Shane",
+            role: "Safety IC"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "just-singers",
@@ -2124,7 +3918,75 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.justsingers/p/DdwLX01z3kn/",
       image: "posts/DdwLX01z3kn",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.justsingers/p/DVi5FJXE2GZ/",
+        image: "posts/DVi5FJXE2GZ",
+        height: 640,
+        people: [
+          {
+            name: "Brannon",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.justsingers/p/DVi3b1TE0yP/",
+        image: "posts/DVi3b1TE0yP",
+        height: 640,
+        people: [
+          {
+            name: "Amritha",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.justsingers/p/DVi3_BIE4Uz/",
+        image: "posts/DVi3_BIE4Uz",
+        height: 640,
+        people: [
+          {
+            name: "Ashley",
+            role: "Music Director"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.justsingers/p/DVisXAuk-Dz/",
+        image: "posts/DVisXAuk-Dz",
+        height: 640,
+        people: [
+          {
+            name: "Alberto",
+            role: "Secretary"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.justsingers/p/DVirgtWE2zz/",
+        image: "posts/DVirgtWE2zz",
+        height: 640,
+        people: [
+          {
+            name: "Shay",
+            role: "Logistics"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.justsingers/p/DViqGGak9t9/",
+        image: "posts/DViqGGak9t9",
+        height: 640,
+        people: [
+          {
+            name: "Crystal",
+            role: "Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "malay-dance",
@@ -2302,7 +4164,57 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.nritya/reel/Dg1P1TaoWlO/",
       image: "posts/Dg1P1TaoWlO",
       height: 852
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.nritya/p/DUIGKEqEtBC/",
+        image: "posts/DUIGKEqEtBC",
+        height: 600,
+        people: [
+          {
+            name: "Sphurti",
+            role: "President",
+            course: "Accountancy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.nritya/p/DUIC6qXEgqG/",
+        image: "posts/DUIC6qXEgqG",
+        height: 600,
+        people: [
+          {
+            name: "Subhashini",
+            role: "Vice-President",
+            course: "Computing Science"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.nritya/p/DUH_yn7EpJw/",
+        image: "posts/DUH_yn7EpJw",
+        height: 600,
+        people: [
+          {
+            name: "Anupriya",
+            role: "Secretary",
+            course: "Nursing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.nritya/p/DUH8Tpskud_/",
+        image: "posts/DUH8Tpskud_",
+        height: 600,
+        people: [
+          {
+            name: "Preethi",
+            role: "Head of Publicity & Safety IC",
+            course: "Diagnostic Radiography"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "photo-and-media",
@@ -2321,7 +4233,64 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.pamc/reel/DaC3JBkCzZR/",
       image: "posts/DaC3JBkCzZR",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.pamc/p/DW526sfE2YI/",
+        image: "posts/DW526sfE2YI",
+        height: 600,
+        people: [
+          {
+            name: "Avril",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pamc/p/DW52uuWk9sA/",
+        image: "posts/DW52uuWk9sA",
+        height: 600,
+        people: [
+          {
+            name: "Alexander",
+            role: "Vice-President (Photography)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pamc/p/DW52hG1Ex03/",
+        image: "posts/DW52hG1Ex03",
+        height: 600,
+        people: [
+          {
+            name: "Lucas",
+            role: "Vice-President (Videography)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pamc/p/DW52RU-kxVw/",
+        image: "posts/DW52RU-kxVw",
+        height: 600,
+        people: [
+          {
+            name: "Dylan",
+            role: "Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pamc/p/DW51iz2E_7-/",
+        image: "posts/DW51iz2E_7-",
+        height: 600,
+        people: [
+          {
+            name: "Charlotte",
+            role: "Safety & Logistics"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "pianissimo",
@@ -2333,7 +4302,33 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.pianissimo/p/DgDJ4RgmzID/",
       image: "posts/DgDJ4RgmzID",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.pianissimo/p/DXGdxsWE4Pr/",
+        image: "posts/DXGdxsWE4Pr",
+        height: 480,
+        label: "Pianissimo",
+        people: [
+          {
+            name: "Ethan",
+            role: "President"
+          },
+          {
+            name: "Jonathan",
+            role: "Vice-President"
+          },
+          {
+            name: "Austin",
+            role: "Secretary"
+          },
+          {
+            name: "Li Kai",
+            role: "Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "poco-a-poco",
@@ -2444,7 +4439,45 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.recreationaldance/reel/DfB_gf8SnOz/",
       image: "posts/DfB_gf8SnOz",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.recreationaldance/p/DULLUZ6Ev1k/",
+        image: "posts/DULLUZ6Ev1k",
+        height: 600,
+        people: [
+          {
+            name: "Sabrina",
+            role: "President",
+            course: "Digital Communications and Integrated Media"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.recreationaldance/p/DULLpAeksSd/",
+        image: "posts/DULLpAeksSd",
+        height: 600,
+        people: [
+          {
+            name: "Bei Lin",
+            role: "Vice-President",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.recreationaldance/p/DUK0GxqEnIU/",
+        image: "posts/DUK0GxqEnIU",
+        height: 600,
+        people: [
+          {
+            name: "Pauline",
+            role: "Head of Publicity",
+            course: "Communication and Digital Media"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "soul-extreme",
@@ -2462,7 +4495,81 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/soul.extreme/reel/Debe1YvJaj5/",
       image: "posts/Debe1YvJaj5",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/soul.extreme/p/DUKexYfgd9K/",
+        image: "posts/DUKexYfgd9K",
+        height: 640,
+        people: [
+          {
+            name: "Gwyneth",
+            role: "President",
+            course: "Accountancy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/soul.extreme/p/DUKekkzAXdJ/",
+        image: "posts/DUKekkzAXdJ",
+        height: 640,
+        people: [
+          {
+            name: "Kar Yu",
+            role: "Vice-President & Hip Hop Dance Captain",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/soul.extreme/p/DUKesCzgT84/",
+        image: "posts/DUKesCzgT84",
+        height: 640,
+        people: [
+          {
+            name: "Si Qi",
+            role: "Popping Dance Captain",
+            course: "Accountancy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/soul.extreme/p/DUKeoTYAYEK/",
+        image: "posts/DUKeoTYAYEK",
+        height: 640,
+        people: [
+          {
+            name: "Celest",
+            role: "Secretary",
+            course: "Speech and Language Therapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/soul.extreme/p/DUKeeVEganE/",
+        image: "posts/DUKeeVEganE",
+        height: 640,
+        people: [
+          {
+            name: "Caris",
+            role: "Publicity",
+            course: "Accountancy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/soul.extreme/p/DUKeaf5AaZi/",
+        image: "posts/DUKeaf5AaZi",
+        height: 640,
+        people: [
+          {
+            name: "Charmaine",
+            role: "Safety IC",
+            course: "Applied Artificial Intelligence"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "string-ensemble",
@@ -2474,7 +4581,64 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.stringensemble/p/Dfm380Kkwj0/",
       image: "posts/Dfm380Kkwj0",
       height: 480
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.stringensemble/p/DXHfjLnE8FW/",
+        image: "posts/DXHfjLnE8FW",
+        height: 640,
+        people: [
+          {
+            name: "Jau Min",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.stringensemble/p/DXKEVQyE4CV/",
+        image: "posts/DXKEVQyE4CV",
+        height: 640,
+        people: [
+          {
+            name: "Zacharias",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.stringensemble/p/DXMo3yVE23t/",
+        image: "posts/DXMo3yVE23t",
+        height: 640,
+        people: [
+          {
+            name: "Kristine",
+            role: "Secretary"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.stringensemble/p/DXPWae5kxlv/",
+        image: "posts/DXPWae5kxlv",
+        height: 640,
+        people: [
+          {
+            name: "Xuan Liang",
+            role: "Logistics"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.stringensemble/p/DXSBgO3E-rC/",
+        image: "posts/DXSBgO3E-rC",
+        height: 640,
+        people: [
+          {
+            name: "Alister",
+            role: "Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "symphonique",
@@ -2497,7 +4661,75 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.symphonique/p/De_lsTAn4H8/",
       image: "posts/De_lsTAn4H8",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.symphonique/p/DW6CPMuiWO7/",
+        image: "posts/DW6CPMuiWO7",
+        height: 600,
+        people: [
+          {
+            name: "Lideon",
+            role: "President & Concert Master"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.symphonique/p/DW57ZmWCXDc/",
+        image: "posts/DW57ZmWCXDc",
+        height: 600,
+        people: [
+          {
+            name: "Evan",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.symphonique/p/DW50cdvCRNt/",
+        image: "posts/DW50cdvCRNt",
+        height: 600,
+        people: [
+          {
+            name: "Brent",
+            role: "Quartermaster & Safety IC"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.symphonique/p/DW5t7ktCSyn/",
+        image: "posts/DW5t7ktCSyn",
+        height: 600,
+        people: [
+          {
+            name: "Wei En",
+            role: "Secretary"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.symphonique/p/DW5m0ESCRuF/",
+        image: "posts/DW5m0ESCRuF",
+        height: 600,
+        people: [
+          {
+            name: "Zi Qian",
+            role: "Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.symphonique/p/DW5hzpVCeOS/",
+        image: "posts/DW5hzpVCeOS",
+        height: 600,
+        people: [
+          {
+            name: "Yue Feng",
+            role: "Librarian"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "vocalist-insight",
@@ -3375,7 +5607,32 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit_archery/p/De9qY-pGfAv/",
       image: "posts/De9qY-pGfAv",
       height: 360
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit_archery/p/DTmQAimk8q-/",
+        image: "posts/DTmQAimk8q-",
+        height: 480,
+        label: "Archery",
+        people: [
+          {
+            name: "Yinghui",
+            role: "Captain",
+            course: "Accountancy"
+          },
+          {
+            name: "Srinivas",
+            role: "Vice-Captain",
+            course: "Naval Architecture and Marine Engineering"
+          },
+          {
+            name: "Vivyan",
+            role: "Vice-Captain",
+            course: "Mechanical Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "badminton",
@@ -3387,7 +5644,75 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitshuttlers/p/Df3XcS6AsSo/",
       image: "posts/Df3XcS6AsSo",
       height: 590
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitshuttlers/p/DTHuHCHgJLd/",
+        image: "posts/DTHuHCHgJLd",
+        height: 600,
+        label: "Badminton Club",
+        people: [
+          {
+            name: "Justin",
+            role: "President",
+            course: "Computer Science in Real-Time Interactive Simulation"
+          },
+          {
+            name: "Celeste",
+            role: "Vice-President",
+            course: "Nursing (Post-Registration)"
+          },
+          {
+            name: "Kai Min",
+            role: "Secretary",
+            course: "Applied Computing (Fintech)"
+          },
+          {
+            name: "Marc",
+            role: "Logistics IC",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Lynn",
+            role: "Publicity",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Nabil",
+            role: "Safety IC",
+            course: "Computing Science"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitshuttlers/p/DTHuICDgIEb/",
+        image: "posts/DTHuICDgIEb",
+        height: 600,
+        label: "Varsity Team",
+        people: [
+          {
+            name: "Yu Yang",
+            role: "Captain",
+            course: "Physiotherapy"
+          },
+          {
+            name: "Sean Brian",
+            role: "Vice-Captain",
+            course: "Electronics and Data Engineering"
+          },
+          {
+            name: "Mindy",
+            role: "Captain",
+            course: "Engineering Systems"
+          },
+          {
+            name: "Wynn",
+            role: "Vice-Captain",
+            course: "Occupational Therapy"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "basketball",
@@ -3399,7 +5724,81 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitbasketball/p/DeUGJVXtMea/",
       image: "posts/DeUGJVXtMea",
       height: 596
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitbasketball/p/DGXVJJIxTST/",
+        image: "posts/DGXVJJIxTST",
+        height: 480,
+        people: [
+          {
+            name: "Bess Nar",
+            role: "Women’s Captain",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitbasketball/p/DGXVB39RqYW/",
+        image: "posts/DGXVB39RqYW",
+        height: 480,
+        people: [
+          {
+            name: "Xenia Chiew",
+            role: "Women’s Vice-Captain",
+            course: "Art and Animation"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitbasketball/p/DGXU-RTR0fX/",
+        image: "posts/DGXU-RTR0fX",
+        height: 480,
+        people: [
+          {
+            name: "Emi Chow",
+            role: "Women’s Vice-Captain",
+            course: "ICT (Information Security)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitbasketball/p/DGXUvolRSKt/",
+        image: "posts/DGXUvolRSKt",
+        height: 480,
+        people: [
+          {
+            name: "Azel Tsai",
+            role: "Men’s Captain",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitbasketball/p/DGXUk5YRywJ/",
+        image: "posts/DGXUk5YRywJ",
+        height: 480,
+        people: [
+          {
+            name: "Tan Yan An",
+            role: "Men’s Vice-Captain",
+            course: "ICT (Software Engineering)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitbasketball/p/DGXUZ0oxfT_/",
+        image: "posts/DGXUZ0oxfT_",
+        height: 480,
+        people: [
+          {
+            name: "Ashton Ong",
+            role: "Men’s Vice-Captain",
+            course: "Physiotherapy"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "bowling",
@@ -3574,7 +5973,53 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitcuesports/reel/DcUnnSfvg3f/",
       image: "posts/DcUnnSfvg3f",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitcuesports/p/DTUfDAsjwLP/",
+        image: "posts/DTUfDAsjwLP",
+        height: 600,
+        label: "Cue Sports Club",
+        people: [
+          {
+            name: "Kean",
+            role: "President"
+          },
+          {
+            name: "Clarice",
+            role: "Vice-President"
+          },
+          {
+            name: "Belinda",
+            role: "Secretary"
+          },
+          {
+            name: "Megan",
+            role: "Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitcuesports/p/DTUfJr3DxwM/",
+        image: "posts/DTUfJr3DxwM",
+        height: 600,
+        label: "Varsity Team",
+        people: [
+          {
+            name: "Dennis",
+            role: "Captain"
+          },
+          {
+            name: "Rowy",
+            role: "Vice-Captain"
+          },
+          {
+            name: "Kim Yang",
+            role: "Vice-Captain"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "dragon-boat",
@@ -3586,11 +6031,54 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitdbw/p/Df03ViOEpSV/",
       image: "posts/Df03ViOEpSV",
       height: 360
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitdb/p/DHnjz-eyye2/",
+        image: "posts/DHnjz-eyye2",
+        height: 480,
+        label: "Men’s Team",
+        people: [
+          {
+            name: "Zhao Yong",
+            role: "Captain"
+          },
+          {
+            name: "Zhi Xin",
+            role: "Vice-Captain"
+          },
+          {
+            name: "Ian",
+            role: "Vice-Captain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdb/p/DHnjeh6SZYg/",
+        image: "posts/DHnjeh6SZYg",
+        height: 480,
+        label: "Women’s Team",
+        people: [
+          {
+            name: "Serica",
+            role: "Captain"
+          },
+          {
+            name: "Weilin",
+            role: "Vice-Captain"
+          },
+          {
+            name: "Boey",
+            role: "Vice-Captain"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "floorball",
     handle: "sitfloorball",
+    introductionHeading: "AY25/26 Team Captains",
     links: [],
     activity: {
       title: "Meet Kacey",
@@ -3598,17 +6086,77 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitfloorball/p/DeqwZOXyu7w/",
       image: "posts/DeqwZOXyu7w",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitfloorball/p/DOtFsXsE1HU/",
+        image: "posts/DOtFsXsE1HU",
+        height: 600,
+        people: [
+          {
+            name: "Sunmay",
+            role: "Women’s Captain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitfloorball/p/DPgNvNwk18O/",
+        image: "posts/DPgNvNwk18O",
+        height: 600,
+        people: [
+          {
+            name: "Che Khei",
+            role: "Women’s Vice-Captain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitfloorball/p/DOtFGZxk3jW/",
+        image: "posts/DOtFGZxk3jW",
+        height: 600,
+        people: [
+          {
+            name: "Akif",
+            role: "Men’s Captain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitfloorball/p/DPgNPOxk0Li/",
+        image: "posts/DPgNPOxk0Li",
+        height: 600,
+        people: [
+          {
+            name: "Yong Jie",
+            role: "Men’s Vice-Captain"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "mens-football",
     handle: "sitfootball",
+    introductionHeading: "AY25/26 Team Captains",
     links: [],
     activity: {
       title: "SIT against SUTD",
       date: "3 October 2026",
       url: "https://www.instagram.com/suki_shotz/p/DeD6gJEE8vE/"
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitfootball/p/DOC_7RBkWPK/",
+        image: "posts/DOC_7RBkWPK",
+        height: 600,
+        people: [
+          {
+            name: "Wesley",
+            role: "Captain, SUniG 2025"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "womens-football",
@@ -3639,12 +6187,146 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitgolfclub/p/Df85YBqEzEn/",
       image: "posts/Df85YBqEzEn",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitgolfclub/p/DTHR5-bE2x-/",
+        image: "posts/DTHR5-bE2x-",
+        height: 600,
+        people: [
+          {
+            name: "Jun Xiang",
+            role: "President",
+            course: "Accountancy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitgolfclub/p/DTHRlsQE8AF/",
+        image: "posts/DTHRlsQE8AF",
+        height: 600,
+        people: [
+          {
+            name: "Jenson",
+            role: "Vice-President",
+            course: "Mechanical Design and Manufacturing Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitgolfclub/p/DTHRe5qE_3K/",
+        image: "posts/DTHRe5qE_3K",
+        height: 600,
+        people: [
+          {
+            name: "Emmanuel",
+            role: "Secretary",
+            course: "Accountancy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitgolfclub/p/DTHRWu1k7tl/",
+        image: "posts/DTHRWu1k7tl",
+        height: 600,
+        people: [
+          {
+            name: "Dave",
+            role: "Treasurer & Publicity",
+            course: "Computer Science in Real-Time Interactive Simulation"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitgolfclub/p/DTHRQ9Dk2b4/",
+        image: "posts/DTHRQ9Dk2b4",
+        height: 600,
+        people: [
+          {
+            name: "Sharon",
+            role: "Captain",
+            course: "Electronics and Data Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitgolfclub/p/DTHQ9y8kyzw/",
+        image: "posts/DTHQ9y8kyzw",
+        height: 600,
+        people: [
+          {
+            name: "Edison",
+            role: "Captain",
+            course: "Aviation Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitgolfclub/p/DTHRFcTEyPi/",
+        image: "posts/DTHRFcTEyPi",
+        height: 600,
+        people: [
+          {
+            name: "Gideon",
+            role: "Vice-Captain",
+            course: "Electronics and Data Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "handball",
     handle: "sithandball",
-    links: []
+    links: [],
+    introductions: [
+      {
+        post: "https://www.instagram.com/sithandball/p/DUPGciTEmKL/",
+        image: "posts/DUPGciTEmKL",
+        height: 600,
+        label: "Men’s Team",
+        people: [
+          {
+            name: "Jun Lum",
+            role: "Captain",
+            course: "Computing Science"
+          },
+          {
+            name: "Jordan",
+            role: "Vice-Captain",
+            course: "Accountancy"
+          },
+          {
+            name: "CY",
+            role: "Vice-Captain",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sithandball/p/DULPIRDiVLZ/",
+        image: "posts/DULPIRDiVLZ",
+        height: 600,
+        label: "Women’s Team",
+        people: [
+          {
+            name: "Alisya",
+            role: "Captain",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Su Pyae",
+            role: "Vice-Captain",
+            course: "Nursing (Post-Registration)"
+          },
+          {
+            name: "Yu Ting",
+            role: "Vice-Captain",
+            course: "Digital Communications and Integrated Media"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "judo",
@@ -3724,6 +6406,30 @@ export const clubRecords: ClubRecord[] = [
             course: "Information Security"
           }
         ]
+      },
+      {
+        post: "https://www.instagram.com/sit_karate/p/DV3PIHfiZui/",
+        image: "posts/DV3PIHfiZui",
+        height: 640,
+        people: [
+          {
+            name: "Ewen",
+            role: "Captain",
+            course: "Information Security"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_karate/p/DV3OwhRiX9w/",
+        image: "posts/DV3OwhRiX9w",
+        height: 640,
+        people: [
+          {
+            name: "Alexandra",
+            role: "Vice-Captain",
+            course: "Computer Science in Interactive Media and Game Development"
+          }
+        ]
       }
     ]
   },
@@ -3755,7 +6461,64 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/localweaknatty/reel/DfwFSySTVzV/",
       image: "posts/DfwFSySTVzV",
       height: 852
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitpowerlifting/p/DTwGtINkx3G/",
+        image: "posts/DTwGtINkx3G",
+        height: 316,
+        people: [
+          {
+            name: "Josh",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitpowerlifting/p/DTwHVPZE3bP/",
+        image: "posts/DTwHVPZE3bP",
+        height: 320,
+        people: [
+          {
+            name: "Qing He",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitpowerlifting/p/DTwHaIsE-bs/",
+        image: "posts/DTwHaIsE-bs",
+        height: 320,
+        people: [
+          {
+            name: "Yuchen",
+            role: "Head of Events"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitpowerlifting/p/DTwHqXokxYL/",
+        image: "posts/DTwHqXokxYL",
+        height: 320,
+        people: [
+          {
+            name: "Darence",
+            role: "Head of Logistics"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitpowerlifting/p/DTwHv2ok--g/",
+        image: "posts/DTwHv2ok--g",
+        height: 320,
+        people: [
+          {
+            name: "Ryan",
+            role: "Head of Programmes"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "rock-climbing",
@@ -3870,7 +6633,45 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitrugby/p/DeJKKQuybyr/",
       image: "posts/DeJKKQuybyr",
       height: 592
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitrugby/p/DUDneLGku-U/",
+        image: "posts/DUDneLGku-U",
+        height: 600,
+        people: [
+          {
+            name: "Haziq Danial",
+            role: "Captain",
+            course: "Computing Science"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitrugby/p/DUDnvQREtCa/",
+        image: "posts/DUDnvQREtCa",
+        height: 600,
+        people: [
+          {
+            name: "Johnathan Lim",
+            role: "Vice-Captain",
+            course: "Electronics and Data Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitrugby/p/DUDmgsikt98/",
+        image: "posts/DUDmgsikt98",
+        height: 600,
+        people: [
+          {
+            name: "Khairun Abdullah",
+            role: "Vice-Captain",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "silat",
@@ -3880,7 +6681,79 @@ export const clubRecords: ClubRecord[] = [
       title: "Tertiary Silat Championships at SIT",
       date: "27 September 2026",
       url: "https://www.instagram.com/drsyedharun/p/Ddya5C4E2PB/"
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitsilat/p/DTh_P6UAaoA/",
+        image: "posts/DTh_P6UAaoA",
+        height: 600,
+        label: "President and Vice-President",
+        people: [
+          {
+            name: "Amirul Syafiq",
+            role: "President"
+          },
+          {
+            name: "Muhd Syafiq",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitsilat/p/DTh-1SpgbJI/",
+        image: "posts/DTh-1SpgbJI",
+        height: 556,
+        label: "Captains",
+        people: [
+          {
+            name: "Hazziq Mashari",
+            role: "Captain"
+          },
+          {
+            name: "Athirah Agus",
+            role: "Vice-Captain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitsilat/p/DTh-eY9AWo9/",
+        image: "posts/DTh-eY9AWo9",
+        height: 600,
+        people: [
+          {
+            name: "Fathin Nadhirah",
+            role: "Head of Logistics & Secretary"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitsilat/p/DTh-F1EAfba/",
+        image: "posts/DTh-F1EAfba",
+        height: 600,
+        people: [
+          {
+            name: "Athirah Agus",
+            role: "Safety IC"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitsilat/p/DTh9_OPAWj-/",
+        image: "posts/DTh9_OPAWj-",
+        height: 600,
+        label: "Publicity",
+        people: [
+          {
+            name: "Umairah Mohd",
+            role: "Head of Publicity"
+          },
+          {
+            name: "Hazziq Mashari",
+            role: "Assistant Head of Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "squash",
@@ -4149,11 +7022,80 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/suss_taekwondo/p/DeqXnXlEzKz/",
       image: "posts/DeqXnXlEzKz",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sittaekwondo/p/DFExdAZSrux/",
+        image: "posts/DFExdAZSrux",
+        height: 598,
+        people: [
+          {
+            name: "Arthur Tan",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sittaekwondo/p/DFEw5N2Sg_7/",
+        image: "posts/DFEw5N2Sg_7",
+        height: 598,
+        people: [
+          {
+            name: "Grace Ho",
+            role: "Vice-President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sittaekwondo/p/DFEvrFzyE3S/",
+        image: "posts/DFEvrFzyE3S",
+        height: 598,
+        people: [
+          {
+            name: "So Hwee Wen",
+            role: "Treasurer"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sittaekwondo/p/DFEwSAGyOOm/",
+        image: "posts/DFEwSAGyOOm",
+        height: 598,
+        people: [
+          {
+            name: "Hunter Lua",
+            role: "Head of Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sittaekwondo/p/DFEvLSRyouM/",
+        image: "posts/DFEvLSRyouM",
+        height: 598,
+        people: [
+          {
+            name: "Loke Teng Oh",
+            role: "Captain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sittaekwondo/p/DFEulJUyV0h/",
+        image: "posts/DFEulJUyV0h",
+        height: 600,
+        people: [
+          {
+            name: "Ronnier Soo",
+            role: "Vice-Captain"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "tchoukball",
     handle: "sit_tchoukball",
+    introductionHeading: "AY25/26 Team Captains",
     quote: "Adapt - Teamwork - Achieve",
     links: [
       {
@@ -4173,7 +7115,47 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit_tchoukball/p/DdlkHMZk9fa/",
       image: "posts/DdlkHMZk9fa",
       height: 360
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit_tchoukball/p/DQ_Gfeak1BY/",
+        image: "posts/DQ_Gfeak1BY",
+        height: 600,
+        label: "Men’s Team, APUTC 2025",
+        people: [
+          {
+            name: "Jake",
+            role: "Captain",
+            course: "Accountancy"
+          },
+          {
+            name: "Kai Wen",
+            role: "Vice-Captain",
+            course: "Applied Artificial Intelligence"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_tchoukball/p/DZHAsH4E4GY/",
+        image: "posts/DZHAsH4E4GY",
+        height: 600,
+        label: "Women’s Team, EdUHK 2026",
+        people: [
+          {
+            name: "Kermine",
+            role: "Captain"
+          },
+          {
+            name: "Sheryl",
+            role: "Vice-Captain"
+          },
+          {
+            name: "Mavis",
+            role: "Vice-Captain"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "tennis",
@@ -4366,7 +7348,45 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitwushu/p/Dgy7y37GB8a/",
       image: "posts/Dgy7y37GB8a",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitwushu/p/DWJNqYBkYlT/",
+        image: "posts/DWJNqYBkYlT",
+        height: 600,
+        people: [
+          {
+            name: "Anya",
+            role: "Captain",
+            course: "Occupational Therapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitwushu/p/DWJNv8dEau5/",
+        image: "posts/DWJNv8dEau5",
+        height: 600,
+        people: [
+          {
+            name: "Janelle",
+            role: "Vice-Captain",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitwushu/p/DWJNicikcGU/",
+        image: "posts/DWJNicikcGU",
+        height: 600,
+        people: [
+          {
+            name: "Jun",
+            role: "Vice-Captain",
+            course: "Computer Science in Interactive Media and Game Design"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "boxing",
@@ -4384,7 +7404,69 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.boxing/reel/DSegNLmkTQn/",
       image: "posts/DSegNLmkTQn",
       height: 852
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.boxing/p/DTJriiJE0d7/",
+        image: "posts/DTJriiJE0d7",
+        height: 600,
+        people: [
+          {
+            name: "Ryan Ang",
+            role: "President",
+            course: "Computer Science in Interactive Media and Game Design"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.boxing/p/DTHU-3FEXrJ/",
+        image: "posts/DTHU-3FEXrJ",
+        height: 600,
+        people: [
+          {
+            name: "Josh",
+            role: "Vice-President",
+            course: "ICT (Information Security)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.boxing/p/DTFOREWEThu/",
+        image: "posts/DTFOREWEThu",
+        height: 600,
+        people: [
+          {
+            name: "Ryan Ng",
+            role: "Captain",
+            course: "ICT (Information Security)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.boxing/p/DS_4URhkdeX/",
+        image: "posts/DS_4URhkdeX",
+        height: 600,
+        people: [
+          {
+            name: "Jarrel",
+            role: "Head of Finance",
+            course: "Computer Science in Interactive Media and Game Design"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.boxing/p/DS9ZU6IkcSx/",
+        image: "posts/DS9ZU6IkcSx",
+        height: 600,
+        people: [
+          {
+            name: "Nisha",
+            role: "Head of Logistics",
+            course: "Nursing"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "calisthenics",
@@ -4397,7 +7479,47 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitcalisthenics/reel/DdbhLwXS4ld/",
       image: "posts/DdbhLwXS4ld",
       height: 852
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitcalisthenics/p/DTjs1WAEm6h/",
+        image: "posts/DTjs1WAEm6h",
+        height: 600,
+        label: "Calisthenics",
+        people: [
+          {
+            name: "Kieran",
+            role: "President",
+            course: "Digital Supply Chain"
+          },
+          {
+            name: "Kai Xuan",
+            role: "Vice-President",
+            course: "Pharmaceutical Engineering"
+          },
+          {
+            name: "Kai Jie",
+            role: "Secretary",
+            course: "Computer Science in Real-Time Interactive Simulation"
+          },
+          {
+            name: "Lynn",
+            role: "Logistics",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Samantha",
+            role: "Publicity",
+            course: "Computer Science in Real-Time Interactive Simulation"
+          },
+          {
+            name: "Wei Kang",
+            role: "Safety IC",
+            course: "Applied Artificial Intelligence"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "futsal",
@@ -4463,7 +7585,8 @@ export const clubRecords: ClubRecord[] = [
         people: [
           {
             name: "Vishvajith",
-            role: "Vice-President"
+            role: "Vice-President",
+            course: "Civil Engineering"
           }
         ]
       },
@@ -4565,7 +7688,33 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitjiujitsu/p/Dc0770OGUcc/",
       image: "posts/Dc0770OGUcc",
       height: 426
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitjiujitsu/p/DcOarl0GV_c/",
+        image: "posts/DcOarl0GV_c",
+        height: 600,
+        label: "2026 Committee",
+        people: [
+          {
+            name: "Annika",
+            role: "President"
+          },
+          {
+            name: "Haziq",
+            role: "Vice-President"
+          },
+          {
+            name: "Ivan",
+            role: "Secretary"
+          },
+          {
+            name: "Ning Xuan",
+            role: "Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "kickboxing",
@@ -4583,7 +7732,57 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.kickboxing/p/DfHQrKxmPak/",
       image: "posts/DfHQrKxmPak",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.kickboxing/p/DTpq6F1ktj_/",
+        image: "posts/DTpq6F1ktj_",
+        height: 600,
+        people: [
+          {
+            name: "Ewen Keck",
+            role: "President",
+            course: "Information Security"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.kickboxing/p/DTpqk_vEkea/",
+        image: "posts/DTpqk_vEkea",
+        height: 600,
+        people: [
+          {
+            name: "Isabelle Danker",
+            role: "Vice-President",
+            course: "Speech Therapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.kickboxing/p/DTppbP9EuuI/",
+        image: "posts/DTppbP9EuuI",
+        height: 600,
+        people: [
+          {
+            name: "Evince Chua",
+            role: "Secretary",
+            course: "Occupational Therapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.kickboxing/p/DTppNQukgP1/",
+        image: "posts/DTppNQukgP1",
+        height: 600,
+        people: [
+          {
+            name: "Caleb Josh Delaure",
+            role: "Publicity",
+            course: "Physiotherapy"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "lion-and-dragon-cultural-arts",
@@ -4601,13 +7800,190 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.liondragondance/p/DgRD23gypLF/",
       image: "posts/DgRD23gypLF",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.liondragondance/p/DUHpZoJkb_k/",
+        image: "posts/DUHpZoJkb_k",
+        height: 600,
+        people: [
+          {
+            name: "Verona",
+            role: "President",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.liondragondance/p/DUHnvHdk6-b/",
+        image: "posts/DUHnvHdk6-b",
+        height: 600,
+        people: [
+          {
+            name: "Bon",
+            role: "Vice-President",
+            course: "Occupational Therapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.liondragondance/p/DUHnMFLE1Ta/",
+        image: "posts/DUHnMFLE1Ta",
+        height: 600,
+        people: [
+          {
+            name: "Kerwin",
+            role: "Secretary",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.liondragondance/p/DUHmT34k7nO/",
+        image: "posts/DUHmT34k7nO",
+        height: 600,
+        people: [
+          {
+            name: "Calwyn",
+            role: "Head of Logistics",
+            course: "Robotics Systems"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.liondragondance/p/DUHk8GsEyoS/",
+        image: "posts/DUHk8GsEyoS",
+        height: 600,
+        people: [
+          {
+            name: "Yang Yang",
+            role: "Head of Publicity",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "mind-sports",
-    handle: "sit_mindsports",
-    noInstagram: true,
-    links: []
+    handle: "sit.mindsports",
+    links: [
+      {
+        icon: "telegram",
+        label: "Telegram",
+        url: "https://t.me/+egPxjJZz5bEzNTI1"
+      }
+    ],
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.mindsports/p/DTzyx7bATBX/",
+        image: "posts/DTzyx7bATBX",
+        height: 600,
+        people: [
+          {
+            name: "Charles",
+            role: "President",
+            course: "Computer Science in Real-Time Interactive Simulation"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mindsports/p/DTzylgoAbIq/",
+        image: "posts/DTzylgoAbIq",
+        height: 600,
+        people: [
+          {
+            name: "Terrence",
+            role: "Vice-President",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mindsports/p/DTzyVffASLL/",
+        image: "posts/DTzyVffASLL",
+        height: 600,
+        people: [
+          {
+            name: "Asher",
+            role: "Secretary",
+            course: "Computer Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mindsports/p/DTzyJuCAa5x/",
+        image: "posts/DTzyJuCAa5x",
+        height: 600,
+        people: [
+          {
+            name: "Austin",
+            role: "Training Lead",
+            course: "Mechanical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mindsports/p/DTzx_BCga_k/",
+        image: "posts/DTzx_BCga_k",
+        height: 600,
+        people: [
+          {
+            name: "Irvine",
+            role: "Publicity",
+            course: "Accountancy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mindsports/p/DTzxyMugUYC/",
+        image: "posts/DTzxyMugUYC",
+        height: 600,
+        people: [
+          {
+            name: "Harine",
+            role: "Quartermaster",
+            course: "Computer Science in Real-Time Interactive Simulation"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mindsports/p/DTzxhVtgW2x/",
+        image: "posts/DTzxhVtgW2x",
+        height: 600,
+        people: [
+          {
+            name: "Thierry",
+            role: "Strategic Advisor",
+            course: "Computer Science in Interactive Media and Game Development"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mindsports/p/DTzxWAqARqS/",
+        image: "posts/DTzxWAqARqS",
+        height: 600,
+        people: [
+          {
+            name: "Nathan",
+            role: "Main Arbiter",
+            course: "Software Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mindsports/p/DTzw6avAZvX/",
+        image: "posts/DTzw6avAZvX",
+        height: 600,
+        people: [
+          {
+            name: "Axl",
+            role: "Honorary EXCO Member",
+            course: "Mechanical Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "pickleball",
@@ -4704,7 +8080,45 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.runningclub/p/DgUpqkhnfeB/",
       image: "posts/DgUpqkhnfeB",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.runningclub/p/DTz-N5DD5cI/",
+        image: "posts/DTz-N5DD5cI",
+        height: 600,
+        label: "Running Club",
+        people: [
+          {
+            name: "Russell Chan",
+            role: "President"
+          },
+          {
+            name: "Anthony Lum",
+            role: "Vice-President (Training)"
+          },
+          {
+            name: "Figo Tay",
+            role: "Vice-President"
+          },
+          {
+            name: "Celena Khaw",
+            role: "Secretary"
+          },
+          {
+            name: "Leticia Jeraled",
+            role: "Logistics"
+          },
+          {
+            name: "Luke Chia",
+            role: "Publicity"
+          },
+          {
+            name: "Tey Yi An",
+            role: "Safety IC"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "sharkies",
@@ -4754,7 +8168,29 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitwrestlingclub/p/DcDiQZKIKQ7/",
       image: "posts/DcDiQZKIKQ7",
       height: 480
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitwrestlingclub/p/DUmffP1k5gA/",
+        image: "posts/DUmffP1k5gA",
+        height: 600,
+        label: "Wrestling",
+        people: [
+          {
+            name: "Silas",
+            role: "President"
+          },
+          {
+            name: "Ashwin",
+            role: "Vice-President"
+          },
+          {
+            name: "Jo-Hann",
+            role: "Publicity"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "accountancy-smc",
@@ -4772,7 +8208,83 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitacc.smc/p/DfT_F1bEaRA/",
       image: "posts/DfT_F1bEaRA",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitacc.smc/p/DTchC9VEbim/",
+        image: "posts/DTchC9VEbim",
+        height: 640,
+        label: "President and Vice-Presidents",
+        people: [
+          {
+            name: "Bryan",
+            role: "President",
+            course: "Accountancy"
+          },
+          {
+            name: "Jin Wen",
+            role: "Vice-President (Academics)",
+            course: "Accountancy"
+          },
+          {
+            name: "Elise",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Accountancy"
+          },
+          {
+            name: "Mei Si",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Accountancy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacc.smc/p/DTcg8XdESeY/",
+        image: "posts/DTcg8XdESeY",
+        height: 640,
+        label: "Engagement",
+        people: [
+          {
+            name: "Isabel",
+            role: "Secretary",
+            course: "Accountancy"
+          },
+          {
+            name: "Megan",
+            role: "Logistics",
+            course: "Accountancy"
+          },
+          {
+            name: "Ting Yi",
+            role: "Publicity",
+            course: "Accountancy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacc.smc/p/DTcg0X7kfEC/",
+        image: "posts/DTcg0X7kfEC",
+        height: 632,
+        label: "Year Representatives",
+        people: [
+          {
+            name: "Matthew",
+            role: "Year 1 Representative",
+            course: "Accountancy"
+          },
+          {
+            name: "Dega",
+            role: "Year 2 Representative",
+            course: "Accountancy"
+          },
+          {
+            name: "Hasif",
+            role: "Year 3 Representative",
+            course: "Accountancy"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "aviation-management-smc",
@@ -4909,7 +8421,45 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.bit_/reel/DguHaDWuwR7/",
       image: "posts/DguHaDWuwR7",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.bit_/p/DUcPsThkz1B/",
+        image: "posts/DUcPsThkz1B",
+        height: 600,
+        people: [
+          {
+            name: "Quinzel",
+            role: "President",
+            course: "Business and Infocomm Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.bit_/p/DUcPfYbk-kl/",
+        image: "posts/DUcPfYbk-kl",
+        height: 600,
+        people: [
+          {
+            name: "Zoey",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Business and Infocomm Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.bit_/p/DUcO_4rE5WA/",
+        image: "posts/DUcO_4rE5WA",
+        height: 600,
+        people: [
+          {
+            name: "Renee",
+            role: "Vice-President (Academics)",
+            course: "Business and Infocomm Technology"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "hospitality-and-tourism-management-smc",
@@ -4921,7 +8471,117 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sithtmsmc/p/DgoqrFhSroH/",
       image: "posts/DgoqrFhSroH",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sithtmsmc/p/DVPxteNCWT4/?img_index=2",
+        image: "posts/DVPxteNCWT4-2",
+        height: 636,
+        people: [
+          {
+            name: "Sarah Voon",
+            role: "President",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sithtmsmc/p/DVPxteNCWT4/?img_index=3",
+        image: "posts/DVPxteNCWT4-3",
+        height: 636,
+        people: [
+          {
+            name: "Bernard Cheah",
+            role: "Vice-President (Engagement)",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sithtmsmc/p/DVPxteNCWT4/?img_index=4",
+        image: "posts/DVPxteNCWT4-4",
+        height: 636,
+        people: [
+          {
+            name: "Michelle Tan",
+            role: "Vice-President (Academic) and Year 1 Representative",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sithtmsmc/p/DVPxteNCWT4/?img_index=5",
+        image: "posts/DVPxteNCWT4-5",
+        height: 636,
+        people: [
+          {
+            name: "Jonathon Lau",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sithtmsmc/p/DVPycrmCb_H/?img_index=2",
+        image: "posts/DVPycrmCb_H-2",
+        height: 636,
+        people: [
+          {
+            name: "Valencia Ho",
+            role: "Secretary",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sithtmsmc/p/DVPycrmCb_H/?img_index=3",
+        image: "posts/DVPycrmCb_H-3",
+        height: 636,
+        people: [
+          {
+            name: "Nataleigh Mok",
+            role: "Publicity & Marketing",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sithtmsmc/p/DVPycrmCb_H/?img_index=4",
+        image: "posts/DVPycrmCb_H-4",
+        height: 636,
+        people: [
+          {
+            name: "Joey Ong",
+            role: "Logistics & Safety",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sithtmsmc/p/DVPyCeeiZW3/?img_index=3",
+        image: "posts/DVPyCeeiZW3-3",
+        height: 636,
+        people: [
+          {
+            name: "Angel",
+            role: "Year 2 Representative",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sithtmsmc/p/DVPyCeeiZW3/?img_index=4",
+        image: "posts/DVPyCeeiZW3-4",
+        height: 636,
+        people: [
+          {
+            name: "Ning Xuan",
+            role: "Year 3 Representative",
+            course: "Hospitality and Tourism Management"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "culinary-institute-of-america-smc",
@@ -5080,7 +8740,47 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit_cve/p/DUxfdUYEp_W/",
       image: "posts/DUxfdUYEp_W",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit_cve/p/DTepe8kEjyQ/",
+        image: "posts/DTepe8kEjyQ",
+        height: 480,
+        label: "Civil Engineering",
+        people: [
+          {
+            name: "Wilson",
+            role: "President",
+            course: "Civil Engineering"
+          },
+          {
+            name: "Xuan Li",
+            role: "Vice-President (Safety)",
+            course: "Civil Engineering"
+          },
+          {
+            name: "Min Htet",
+            role: "Vice-President (Industry)",
+            course: "Civil Engineering"
+          },
+          {
+            name: "Ashlyn",
+            role: "Secretary",
+            course: "Civil Engineering"
+          },
+          {
+            name: "Zane",
+            role: "Publicity",
+            course: "Civil Engineering"
+          },
+          {
+            name: "Zarli",
+            role: "Logistics",
+            course: "Civil Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "digital-supply-chain-smc",
@@ -5103,7 +8803,129 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitdscsmc/p/Df6uGpKE42n/",
       image: "posts/Df6uGpKE42n",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitdscsmc/p/DTIBRfJkwZ1/",
+        image: "posts/DTIBRfJkwZ1",
+        height: 480,
+        people: [
+          {
+            name: "Huanna",
+            role: "President",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdscsmc/p/DTIBelkE_pp/",
+        image: "posts/DTIBelkE_pp",
+        height: 480,
+        people: [
+          {
+            name: "Geng Loong",
+            role: "Vice-President (Academics)",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdscsmc/p/DTIBqhuk7MZ/",
+        image: "posts/DTIBqhuk7MZ",
+        height: 480,
+        people: [
+          {
+            name: "David",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdscsmc/p/DTIB3oPkzeP/",
+        image: "posts/DTIB3oPkzeP",
+        height: 480,
+        people: [
+          {
+            name: "Jenna",
+            role: "Vice-President (Industry & Community)",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdscsmc/p/DTIB-vkk1g0/",
+        image: "posts/DTIB-vkk1g0",
+        height: 480,
+        people: [
+          {
+            name: "Abdillah",
+            role: "Secretary",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdscsmc/p/DTICw6PE-E0/",
+        image: "posts/DTICw6PE-E0",
+        height: 480,
+        people: [
+          {
+            name: "Chanel",
+            role: "Head of Publicity",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdscsmc/p/DTIDJL4k3P2/",
+        image: "posts/DTIDJL4k3P2",
+        height: 480,
+        people: [
+          {
+            name: "Juhaidah",
+            role: "Head of Logistics",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdscsmc/p/DTIDOxOk-2E/",
+        image: "posts/DTIDOxOk-2E",
+        height: 480,
+        people: [
+          {
+            name: "Li Xuan",
+            role: "Year 1 Representative",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdscsmc/p/DTIDTDXE4Lf/",
+        image: "posts/DTIDTDXE4Lf",
+        height: 480,
+        people: [
+          {
+            name: "Eugene",
+            role: "Year 2 Representative",
+            course: "Digital Supply Chain"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitdscsmc/p/DTIDgWnkxoR/",
+        image: "posts/DTIDgWnkxoR",
+        height: 480,
+        people: [
+          {
+            name: "Aliyah",
+            role: "Year 3 Representative",
+            course: "Digital Supply Chain"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "electrical-and-electronics-engineering-smc",
@@ -5270,7 +9092,103 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.tum.ede/p/Dc-KqdPE_uo/",
       image: "posts/Dc-KqdPE_uo",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.tum.ede/p/DUU5GLdkndD/",
+        image: "posts/DUU5GLdkndD",
+        height: 638,
+        people: [
+          {
+            name: "Lee Jing Han",
+            role: "President",
+            course: "Electronics and Data Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.tum.ede/p/DUU42PXklk-/",
+        image: "posts/DUU42PXklk-",
+        height: 638,
+        people: [
+          {
+            name: "Chorng Kuan",
+            role: "Vice-President (Academics)",
+            course: "Electronics and Data Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.tum.ede/p/DUU4lX7Ej3V/",
+        image: "posts/DUU4lX7Ej3V",
+        height: 638,
+        people: [
+          {
+            name: "Victor Chua",
+            role: "Vice-President (Outreach)",
+            course: "Electronics and Data Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.tum.ede/p/DUU4TemEiMc/",
+        image: "posts/DUU4TemEiMc",
+        height: 638,
+        people: [
+          {
+            name: "Yan Jin",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Electronics and Data Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.tum.ede/p/DUU37zlkhf6/",
+        image: "posts/DUU37zlkhf6",
+        height: 638,
+        label: "Secretary & Publicity",
+        people: [
+          {
+            name: "Kayla",
+            role: "Secretary",
+            course: "Electronics and Data Engineering"
+          },
+          {
+            name: "Syamilah",
+            role: "Publicity",
+            course: "Electronics and Data Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.tum.ede/p/DUU34nskro8/",
+        image: "posts/DUU34nskro8",
+        height: 638,
+        label: "Year Representatives",
+        people: [
+          {
+            name: "Noritetsu",
+            role: "Year 1 Representative",
+            course: "Electronics and Data Engineering"
+          },
+          {
+            name: "Kenny Yew",
+            role: "Year 2 Representative",
+            course: "Electronics and Data Engineering"
+          },
+          {
+            name: "Hann Ming",
+            role: "Year 3 Representative",
+            course: "Electronics and Data Engineering"
+          },
+          {
+            name: "Lucas",
+            role: "Year 4 Representative",
+            course: "Electronics and Data Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "engineering-systems-smc",
@@ -5349,10 +9267,58 @@ export const clubRecords: ClubRecord[] = [
   },
   {
     slug: "infrastructure-system-engineering-smc",
-    handle: "sit.ise",
-    initials: "ISE",
-    noInstagram: true,
-    links: []
+    handle: "sit.mec.smc",
+    links: [],
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.mec.smc/p/DUlAqVrkpMw/",
+        image: "posts/DUlAqVrkpMw",
+        height: 480,
+        people: [
+          {
+            name: "Bhuvana",
+            role: "President",
+            course: "Infrastructure and Systems Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mec.smc/p/DUk10xskgmc/",
+        image: "posts/DUk10xskgmc",
+        height: 480,
+        people: [
+          {
+            name: "Fareen",
+            role: "Vice-President (Academics)",
+            course: "Infrastructure and Systems Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mec.smc/p/DUkz2lzEkE7/",
+        image: "posts/DUkz2lzEkE7",
+        height: 480,
+        people: [
+          {
+            name: "Kaye",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Infrastructure and Systems Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.mec.smc/p/DUkzhokkmry/",
+        image: "posts/DUkzhokkmry",
+        height: 480,
+        people: [
+          {
+            name: "Jun Hong",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Infrastructure and Systems Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "mechanical-design-and-manufacturing-engineering-smc",
@@ -5364,12 +9330,56 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.mdme/p/DgHe2puvlWZ/",
       image: "posts/DgHe2puvlWZ",
       height: 594
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.mdme/p/DTr2-A9D9qs/",
+        image: "posts/DTr2-A9D9qs",
+        height: 600,
+        label: "MDME Committee",
+        people: [
+          {
+            name: "Aidil",
+            role: "President",
+            course: "Mechanical Design and Manufacturing Engineering"
+          },
+          {
+            name: "Ailin",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Mechanical Design and Manufacturing Engineering"
+          },
+          {
+            name: "Luqman",
+            role: "Vice-President (Academic)",
+            course: "Mechanical Design and Manufacturing Engineering"
+          },
+          {
+            name: "Jiajun",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Mechanical Design and Manufacturing Engineering"
+          },
+          {
+            name: "Alan",
+            role: "Secretary",
+            course: "Mechanical Design and Manufacturing Engineering"
+          },
+          {
+            name: "Xuanjia",
+            role: "Logistics",
+            course: "Mechanical Design and Manufacturing Engineering"
+          },
+          {
+            name: "Iman",
+            role: "Publicity",
+            course: "Mechanical Design and Manufacturing Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "mechanical-engineering-smc",
-    handle: "SIT.MECSMC",
-    noInstagram: true,
+    handle: "sit.uofg.mec",
     links: [
       {
         icon: "linkedin",
@@ -5384,7 +9394,113 @@ export const clubRecords: ClubRecord[] = [
       image: "posts/me-hyundai",
       alt: "Mechanical Engineering students visiting Hyundai’s innovation centre in Singapore",
       height: 312
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.uofg.mec/p/DTahPhAE4zq/",
+        image: "posts/DTahPhAE4zq",
+        height: 480,
+        label: "President and Vice-Presidents",
+        people: [
+          {
+            name: "Ashvin",
+            role: "President",
+            course: "Mechanical Engineering (Mechatronics)"
+          },
+          {
+            name: "Dillon",
+            role: "Vice-President (Academics)",
+            course: "Mechanical Engineering (Design)"
+          },
+          {
+            name: "Noel",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Mechanical Engineering"
+          },
+          {
+            name: "Daryl",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Mechanical Engineering (Aerospace)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.uofg.mec/p/DTaO2YSDAZd/",
+        image: "posts/DTaO2YSDAZd",
+        height: 480,
+        label: "Secretariat, Publicity and Logistics",
+        people: [
+          {
+            name: "Jauza",
+            role: "Secretary",
+            course: "Mechanical Engineering"
+          },
+          {
+            name: "Nicholas",
+            role: "Treasurer",
+            course: "Mechanical Engineering (Design)"
+          },
+          {
+            name: "DiDi",
+            role: "Publicity",
+            course: "Mechanical Engineering (Design)"
+          },
+          {
+            name: "Jax",
+            role: "Publicity",
+            course: "Mechanical Engineering"
+          },
+          {
+            name: "Hui Ting",
+            role: "Logistics",
+            course: "Mechanical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.uofg.mec/p/DTaOmdVkx_U/",
+        image: "posts/DTaOmdVkx_U",
+        height: 480,
+        label: "Year Representatives",
+        people: [
+          {
+            name: "Jing Ling",
+            role: "Year 1 Representative",
+            course: "Mechanical Engineering"
+          },
+          {
+            name: "Po",
+            role: "Year 1 Representative",
+            course: "Mechanical Engineering"
+          },
+          {
+            name: "Derius",
+            role: "Year 2 Representative",
+            course: "Mechanical Engineering (Design)"
+          },
+          {
+            name: "Mith",
+            role: "Year 2 Representative",
+            course: "Mechanical Engineering (Aerospace)"
+          },
+          {
+            name: "Jaenne",
+            role: "Year 2 Representative",
+            course: "Mechanical Engineering (Mechatronics)"
+          },
+          {
+            name: "Kristine",
+            role: "Year 3 Representative",
+            course: "Mechanical Engineering (Mechatronics)"
+          },
+          {
+            name: "Ryan",
+            role: "Year 3 Representative",
+            course: "Mechanical Engineering (Mechatronics)"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "mechatronics-systems-smc",
@@ -5521,7 +9637,117 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/suss.scig/reel/DfUCSm2ySAm/",
       image: "posts/DfUCSm2ySAm",
       height: 852
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.name/p/DUILQdMEl04/",
+        image: "posts/DUILQdMEl04",
+        height: 600,
+        people: [
+          {
+            name: "Avline",
+            role: "President",
+            course: "Naval Architecture and Marine Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.name/p/DUILCQ_ElKz/",
+        image: "posts/DUILCQ_ElKz",
+        height: 600,
+        people: [
+          {
+            name: "Andrew",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Naval Architecture and Marine Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.name/p/DUIKsVwEimq/",
+        image: "posts/DUIKsVwEimq",
+        height: 600,
+        people: [
+          {
+            name: "Wei Han",
+            role: "Vice-President (Academic)",
+            course: "Naval Architecture and Marine Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.name/p/DUIKnJBkopF/",
+        image: "posts/DUIKnJBkopF",
+        height: 600,
+        people: [
+          {
+            name: "Trinity",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Naval Architecture and Marine Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.name/p/DUIIQOWkq-y/",
+        image: "posts/DUIIQOWkq-y",
+        height: 600,
+        people: [
+          {
+            name: "LiShih",
+            role: "Marketing",
+            course: "Naval Architecture and Marine Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.name/p/DUIHiGdEtGw/",
+        image: "posts/DUIHiGdEtGw",
+        height: 600,
+        people: [
+          {
+            name: "Xin Yan",
+            role: "Publicity",
+            course: "Naval Architecture and Marine Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.name/p/DUIHfoMElTG/",
+        image: "posts/DUIHfoMElTG",
+        height: 600,
+        people: [
+          {
+            name: "Xing Qian",
+            role: "Logistics & Treasurer",
+            course: "Naval Architecture and Marine Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.name/p/DUIGl38kuVA/",
+        image: "posts/DUIGl38kuVA",
+        height: 600,
+        people: [
+          {
+            name: "Ethan",
+            role: "Year Representative",
+            course: "Naval Architecture and Marine Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.name/p/DUIGSf3Eq3A/",
+        image: "posts/DUIGSf3Eq3A",
+        height: 600,
+        people: [
+          {
+            name: "Suhail",
+            role: "Year Representative",
+            course: "Naval Architecture and Marine Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "robotics-systems-smc",
@@ -5533,7 +9759,117 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit_rs_smc/reel/DdqAYhuN7Lb/",
       image: "posts/DdqAYhuN7Lb",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/SIT_RS_SMC/p/DVsOdc9kii4/",
+        image: "posts/DVsOdc9kii4",
+        height: 480,
+        people: [
+          {
+            name: "Alicia",
+            role: "President",
+            course: "Robotics Systems"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT_RS_SMC/p/DVsOVDukgB_/",
+        image: "posts/DVsOVDukgB_",
+        height: 480,
+        people: [
+          {
+            name: "Ryan Tay",
+            role: "Vice-President (Safety & Engagement)",
+            course: "Robotics Systems"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT_RS_SMC/p/DVsOOMXEmsD/",
+        image: "posts/DVsOOMXEmsD",
+        height: 480,
+        people: [
+          {
+            name: "Calwin",
+            role: "Vice-President (Academics)",
+            course: "Robotics Systems"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT_RS_SMC/p/DVsOHqPEg0d/",
+        image: "posts/DVsOHqPEg0d",
+        height: 480,
+        people: [
+          {
+            name: "Yi Hang",
+            role: "Vice-President (Industry)",
+            course: "Robotics Systems"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT_RS_SMC/p/DVsNV7Xks-z/",
+        image: "posts/DVsNV7Xks-z",
+        height: 480,
+        people: [
+          {
+            name: "Che Yuh",
+            role: "Logistics",
+            course: "Robotics Systems"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT_RS_SMC/p/DVsNNo9Ev4N/",
+        image: "posts/DVsNNo9Ev4N",
+        height: 480,
+        people: [
+          {
+            name: "Li You",
+            role: "Publicity & Marketing",
+            course: "Robotics Systems"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT_RS_SMC/p/DVsNFqfkiuX/",
+        image: "posts/DVsNFqfkiuX",
+        height: 480,
+        people: [
+          {
+            name: "Fabian",
+            role: "Secretary",
+            course: "Robotics Systems"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT_RS_SMC/p/DVsM7KXEuLg/",
+        image: "posts/DVsM7KXEuLg",
+        height: 480,
+        people: [
+          {
+            name: "Yu Xuan",
+            role: "Year 1 Representative",
+            course: "Robotics Systems"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT_RS_SMC/p/DVsMzGtkmQQ/",
+        image: "posts/DVsMzGtkmQQ",
+        height: 480,
+        people: [
+          {
+            name: "Daryl",
+            role: "Year 2 Representative",
+            course: "Robotics Systems"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "sustainable-built-environment-smc",
@@ -5561,7 +9897,129 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.sbe/p/DghHN1nkn4r/",
       image: "posts/DghHN1nkn4r",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/SIT.SBE/p/DUuyqdlgXhe/",
+        image: "posts/DUuyqdlgXhe",
+        height: 640,
+        people: [
+          {
+            name: "Jeff",
+            role: "President",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT.SBE/p/DUuyn7sgSZi/",
+        image: "posts/DUuyn7sgSZi",
+        height: 640,
+        people: [
+          {
+            name: "Bing Xun",
+            role: "Vice-President (Academics)",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT.SBE/p/DUuylAJATEM/",
+        image: "posts/DUuylAJATEM",
+        height: 640,
+        people: [
+          {
+            name: "Roy",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT.SBE/p/DUuyhyXgVM5/",
+        image: "posts/DUuyhyXgVM5",
+        height: 640,
+        people: [
+          {
+            name: "Ignatius",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT.SBE/p/DUuyuTOATd6/",
+        image: "posts/DUuyuTOATd6",
+        height: 640,
+        people: [
+          {
+            name: "Ella",
+            role: "Secretary",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT.SBE/p/DUuyr7RAS4z/",
+        image: "posts/DUuyr7RAS4z",
+        height: 640,
+        people: [
+          {
+            name: "Yukiko",
+            role: "Publicity",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT.SBE/p/DUuyvLNgV5y/",
+        image: "posts/DUuyvLNgV5y",
+        height: 640,
+        people: [
+          {
+            name: "Yizhen",
+            role: "Logistics",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT.SBE/p/DUuyeZYgfzX/",
+        image: "posts/DUuyeZYgfzX",
+        height: 640,
+        people: [
+          {
+            name: "Nicolene",
+            role: "Year 1 Representative",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT.SBE/p/DUuyb9iAWZF/",
+        image: "posts/DUuyb9iAWZF",
+        height: 640,
+        people: [
+          {
+            name: "Ian",
+            role: "Year 2 Representative",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/SIT.SBE/p/DUuyZpngSd5/",
+        image: "posts/DUuyZpngSd5",
+        height: 640,
+        people: [
+          {
+            name: "Yi Zhe",
+            role: "Year 3 Representative",
+            course: "Sustainable Built Environment"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "chemical-engineering-smc",
@@ -5584,7 +10042,85 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.ce.smc/p/De6Qv39k0eq/",
       image: "posts/De6Qv39k0eq",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.ce.smc/p/DUPX_m2kQeR/",
+        image: "posts/DUPX_m2kQeR",
+        height: 600,
+        label: "Committee",
+        people: [
+          {
+            name: "Muhammad",
+            role: "President",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Victor",
+            role: "Vice-President (Academics)",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Yan Yee",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Qi Jia",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Yee Xian",
+            role: "Secretary",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Aridhah",
+            role: "Publicity & Marketing",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Megan",
+            role: "Logistics",
+            course: "Chemical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.ce.smc/p/DUPYhpik3V9/",
+        image: "posts/DUPYhpik3V9",
+        height: 600,
+        label: "Year Representatives",
+        people: [
+          {
+            name: "Hendrick",
+            role: "Year 1 Representative",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Marc",
+            role: "Year 2 Representative",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Sunan",
+            role: "Year 3 Representative (Additive Manufacturing)",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Hazim",
+            role: "Year 3 Representative (Data Engineering)",
+            course: "Chemical Engineering"
+          },
+          {
+            name: "Shenaz",
+            role: "Year 4 Representative",
+            course: "Chemical Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "food-technology-smc",
@@ -5596,7 +10132,93 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.foodtech/reel/DgWQsQ7zOQn/",
       image: "posts/DgWQsQ7zOQn",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.foodtech/p/DTKcSV6ky3-/",
+        image: "posts/DTKcSV6ky3-",
+        height: 600,
+        label: "President and Vice-Presidents",
+        people: [
+          {
+            name: "Xuan Xuan",
+            role: "President",
+            course: "Food Technology"
+          },
+          {
+            name: "Don",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Food Technology"
+          },
+          {
+            name: "Sinyee",
+            role: "Vice-President (Academic)",
+            course: "Food Technology"
+          },
+          {
+            name: "Ying Wan",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Food Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.foodtech/p/DTKcMkJE2b0/",
+        image: "posts/DTKcMkJE2b0",
+        height: 600,
+        label: "Engagement",
+        people: [
+          {
+            name: "Geomine",
+            role: "Secretary",
+            course: "Food Technology"
+          },
+          {
+            name: "Kendra",
+            role: "Logistics",
+            course: "Food Technology"
+          },
+          {
+            name: "Isabel",
+            role: "Publicity & Marketing",
+            course: "Food Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.foodtech/p/DTKbpkdk5eJ/",
+        image: "posts/DTKbpkdk5eJ",
+        height: 600,
+        label: "Year Representatives",
+        people: [
+          {
+            name: "Tan Ching",
+            role: "Year 1 Representative",
+            course: "Food Technology"
+          },
+          {
+            name: "Justyn",
+            role: "Year 2 Representative",
+            course: "Food Technology"
+          },
+          {
+            name: "Bernice",
+            role: "Year 3 Representative (SIT)",
+            course: "Food Technology"
+          },
+          {
+            name: "Chuan Qing",
+            role: "Year 3 Representative (NZ)",
+            course: "Food Technology"
+          },
+          {
+            name: "Joserine",
+            role: "Year 4 Representative",
+            course: "Food Technology"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "pharmaceutical-engineering-smc",
@@ -5614,7 +10236,129 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.pharmeng/reel/DgughbPvy1B/",
       image: "posts/DgughbPvy1B",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.pharmeng/p/DTUIxh1khqt/",
+        image: "posts/DTUIxh1khqt",
+        height: 600,
+        people: [
+          {
+            name: "Akash",
+            role: "President",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pharmeng/p/DTUIw7yEjLm/",
+        image: "posts/DTUIw7yEjLm",
+        height: 600,
+        people: [
+          {
+            name: "Jia Min",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pharmeng/p/DTUIvHiEsDJ/",
+        image: "posts/DTUIvHiEsDJ",
+        height: 600,
+        people: [
+          {
+            name: "Ethan",
+            role: "Vice-President (Academic)",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pharmeng/p/DTUIu1REjiP/",
+        image: "posts/DTUIu1REjiP",
+        height: 600,
+        people: [
+          {
+            name: "Sarah",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pharmeng/p/DTUIUfwkjSH/",
+        image: "posts/DTUIUfwkjSH",
+        height: 600,
+        people: [
+          {
+            name: "Xavier",
+            role: "Secretary",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pharmeng/p/DTUIUQVEkFz/",
+        image: "posts/DTUIUQVEkFz",
+        height: 600,
+        people: [
+          {
+            name: "Rachel",
+            role: "Publicity & Marketing",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pharmeng/p/DTUIROCEksW/",
+        image: "posts/DTUIROCEksW",
+        height: 600,
+        people: [
+          {
+            name: "Zhe Rui",
+            role: "Logistics",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pharmeng/p/DTUIP-dEvXA/",
+        image: "posts/DTUIP-dEvXA",
+        height: 600,
+        people: [
+          {
+            name: "Priya",
+            role: "Year 1 Representative",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pharmeng/p/DTUIM7vkqLV/",
+        image: "posts/DTUIM7vkqLV",
+        height: 600,
+        people: [
+          {
+            name: "Amsyar",
+            role: "Year 2 Representative",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.pharmeng/p/DTUIKwskrEI/",
+        image: "posts/DTUIKwskrEI",
+        height: 600,
+        people: [
+          {
+            name: "Marsh",
+            role: "Year 3 Representative",
+            course: "Pharmaceutical Engineering"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "diagnostic-radiography-radiation-therapy-smc",
@@ -5725,7 +10469,62 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.dtn/p/De_rK49lANW/",
       image: "posts/De_rK49lANW",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.dtn/p/DTG7UzOE5uh/",
+        image: "posts/DTG7UzOE5uh",
+        height: 480,
+        label: "Dietetics and Nutrition",
+        people: [
+          {
+            name: "Weslie",
+            role: "President",
+            course: "Dietetics and Nutrition"
+          },
+          {
+            name: "Vernelle",
+            role: "Vice-President (Academics, Industry & Outreach)",
+            course: "Dietetics and Nutrition"
+          },
+          {
+            name: "Yankee",
+            role: "Vice-President (Safety)",
+            course: "Dietetics and Nutrition"
+          },
+          {
+            name: "Shannon",
+            role: "Secretary",
+            course: "Dietetics and Nutrition"
+          },
+          {
+            name: "Tricia",
+            role: "Head of Publicity",
+            course: "Dietetics and Nutrition"
+          },
+          {
+            name: "Jeanne",
+            role: "Year 1 Representative",
+            course: "Dietetics and Nutrition"
+          },
+          {
+            name: "Ee Jen",
+            role: "Year 2 Representative",
+            course: "Dietetics and Nutrition"
+          },
+          {
+            name: "Anna",
+            role: "Year 3 Representative",
+            course: "Dietetics and Nutrition"
+          },
+          {
+            name: "Brenna",
+            role: "Year 4 Representative",
+            course: "Dietetics and Nutrition"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "nursing-smc",
@@ -5737,7 +10536,153 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit_nursing/p/Dforcern91o/",
       image: "posts/Dforcern91o",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1wnRkEUIO/",
+        image: "posts/DT1wnRkEUIO",
+        height: 640,
+        people: [
+          {
+            name: "Darius",
+            role: "President",
+            course: "Nursing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1wqEmkWN-/",
+        image: "posts/DT1wqEmkWN-",
+        height: 640,
+        people: [
+          {
+            name: "Britney",
+            role: "Vice-President (Pre-Registration Academics)",
+            course: "Nursing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1wjEUEY8e/",
+        image: "posts/DT1wjEUEY8e",
+        height: 640,
+        people: [
+          {
+            name: "Nayli",
+            role: "Vice-President (Post-Registration Academics)",
+            course: "Nursing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1wddhETqK/",
+        image: "posts/DT1wddhETqK",
+        height: 640,
+        people: [
+          {
+            name: "Asra",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Nursing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1wVFDkRhP/",
+        image: "posts/DT1wVFDkRhP",
+        height: 640,
+        people: [
+          {
+            name: "Anjelica",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Nursing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1wYW_ka73/",
+        image: "posts/DT1wYW_ka73",
+        height: 640,
+        people: [
+          {
+            name: "Yvonne",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Nursing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1wGn-EYkN/",
+        image: "posts/DT1wGn-EYkN",
+        height: 640,
+        people: [
+          {
+            name: "Xiao Ci",
+            role: "Secretary",
+            course: "Nursing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1wB4qke-3/",
+        image: "posts/DT1wB4qke-3",
+        height: 640,
+        people: [
+          {
+            name: "Janice",
+            role: "Head of Logistics",
+            course: "Nursing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1wMOskQlw/",
+        image: "posts/DT1wMOskQlw",
+        height: 640,
+        people: [
+          {
+            name: "Jess",
+            role: "Head of Publicity",
+            course: "Nursing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1vz8Akdnr/",
+        image: "posts/DT1vz8Akdnr",
+        height: 640,
+        people: [
+          {
+            name: "KT",
+            role: "Year 1 Representative",
+            course: "Nursing (Pre-Registration)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1v31pEXA3/",
+        image: "posts/DT1v31pEXA3",
+        height: 640,
+        people: [
+          {
+            name: "Queenie",
+            role: "Year 2 Representative",
+            course: "Nursing (Pre-Registration)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit_nursing/p/DT1v8AJkdK7/",
+        image: "posts/DT1v8AJkdK7",
+        height: 640,
+        people: [
+          {
+            name: "Renee",
+            role: "Year 4 Representative",
+            course: "Nursing"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "occupational-therapy-smc",
@@ -5755,7 +10700,95 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/saotsc/reel/DfeKqGOzt8a/",
       image: "posts/DfeKqGOzt8a",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitoccupationaltherapy/p/DTmJFCxEh0-/",
+        image: "posts/DTmJFCxEh0-",
+        height: 600,
+        label: "Engagement",
+        people: [
+          {
+            name: "Xin Yi",
+            role: "President",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Matthias",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Eunice",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Lareen",
+            role: "Logistics",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Faith",
+            role: "Secretary",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Trina",
+            role: "Publicity",
+            course: "Occupational Therapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitoccupationaltherapy/p/DTmKJ6vEj1E/",
+        image: "posts/DTmKJ6vEj1E",
+        height: 600,
+        label: "Academics",
+        people: [
+          {
+            name: "Yu Min",
+            role: "Vice-President (Academics)",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Tze Jo",
+            role: "Year 2 Representative",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Xin Ying",
+            role: "Year 2 Representative",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Zayne",
+            role: "Year 2 Representative",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Kelly",
+            role: "Year 3 Representative",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Brosnan",
+            role: "Year 3 Representative",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Richmond",
+            role: "Year 4 Representative",
+            course: "Occupational Therapy"
+          },
+          {
+            name: "Caren",
+            role: "Year 4 Representative",
+            course: "Occupational Therapy"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "physiotherapy-smc",
@@ -5767,7 +10800,121 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitphysiotherapy/p/DfLuuH7I6G0/",
       image: "posts/DfLuuH7I6G0",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitphysiotherapy/p/DTpt7VgExJX/",
+        image: "posts/DTpt7VgExJX",
+        height: 600,
+        people: [
+          {
+            name: "Ting Le",
+            role: "President",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitphysiotherapy/p/DTpt_dKk3BM/",
+        image: "posts/DTpt_dKk3BM",
+        height: 600,
+        people: [
+          {
+            name: "Kevin",
+            role: "Vice-President (Industry Outreach)",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitphysiotherapy/p/DTpuDInk9R5/",
+        image: "posts/DTpuDInk9R5",
+        height: 600,
+        people: [
+          {
+            name: "Yasmynn",
+            role: "Vice-President (Academics)",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitphysiotherapy/p/DTpuG0Kk9sO/",
+        image: "posts/DTpuG0Kk9sO",
+        height: 600,
+        people: [
+          {
+            name: "Erin",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitphysiotherapy/p/DTpuKMvE6hh/",
+        image: "posts/DTpuKMvE6hh",
+        height: 600,
+        people: [
+          {
+            name: "Eun Hee",
+            role: "Secretary & Treasurer",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitphysiotherapy/p/DTpuMzRk7dy/",
+        image: "posts/DTpuMzRk7dy",
+        height: 600,
+        people: [
+          {
+            name: "Le Huai",
+            role: "Head of Logistics",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitphysiotherapy/p/DTpuPvAExmi/",
+        image: "posts/DTpuPvAExmi",
+        height: 600,
+        people: [
+          {
+            name: "Abygale",
+            role: "Head of Publicity",
+            course: "Physiotherapy"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitphysiotherapy/p/DTpt24Dk-x2/",
+        image: "posts/DTpt24Dk-x2",
+        height: 600,
+        label: "Year Representatives",
+        people: [
+          {
+            name: "Jarvis",
+            role: "Year 1 Representative",
+            course: "Physiotherapy"
+          },
+          {
+            name: "Samuel",
+            role: "Year 2 Representative",
+            course: "Physiotherapy"
+          },
+          {
+            name: "Ryan",
+            role: "Year 3 Representative",
+            course: "Physiotherapy"
+          },
+          {
+            name: "Sean",
+            role: "Year 4 Representative",
+            course: "Physiotherapy"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "speech-and-language-therapy-smc",
@@ -5785,7 +10932,67 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sit.slt/p/DgPz12dk2Rq/",
       image: "posts/DgPz12dk2Rq",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sit.slt/p/DS9mSlyEzFM/",
+        image: "posts/DS9mSlyEzFM",
+        height: 600,
+        label: "Speech and Language Therapy",
+        people: [
+          {
+            name: "Jovielle",
+            role: "President",
+            course: "Speech and Language Therapy"
+          },
+          {
+            name: "Angel",
+            role: "Vice-President (Academics)",
+            course: "Speech and Language Therapy"
+          },
+          {
+            name: "Carisse",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Speech and Language Therapy"
+          },
+          {
+            name: "Chloe",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Speech and Language Therapy"
+          },
+          {
+            name: "Arshiya",
+            role: "Secretary",
+            course: "Speech and Language Therapy"
+          },
+          {
+            name: "Clarice",
+            role: "Publicity & Marketing",
+            course: "Speech and Language Therapy"
+          },
+          {
+            name: "Gabrielle",
+            role: "Year 1 Representative",
+            course: "Speech and Language Therapy"
+          },
+          {
+            name: "Isabelle",
+            role: "Year 2 Representative",
+            course: "Speech and Language Therapy"
+          },
+          {
+            name: "Hui Ping",
+            role: "Year 3 Representative",
+            course: "Speech and Language Therapy"
+          },
+          {
+            name: "En Qi",
+            role: "Year 4 Representative",
+            course: "Speech and Language Therapy"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "applied-artificial-intelligence-smc",
@@ -5916,7 +11123,129 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/sitacsmc/p/DV2PHyJCZkT/",
       image: "posts/DV2PHyJCZkT",
       height: 600
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitacsmc/p/DTXkSTJkcdq/",
+        image: "posts/DTXkSTJkcdq",
+        height: 600,
+        people: [
+          {
+            name: "Minal",
+            role: "President",
+            course: "Applied Computing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacsmc/p/DTXkOySkVh2/",
+        image: "posts/DTXkOySkVh2",
+        height: 600,
+        people: [
+          {
+            name: "Melissa",
+            role: "Vice-President (Academics)",
+            course: "Applied Computing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacsmc/p/DTXkKapETHf/",
+        image: "posts/DTXkKapETHf",
+        height: 600,
+        people: [
+          {
+            name: "Tanvi",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Applied Computing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacsmc/p/DTXkErYkVbF/",
+        image: "posts/DTXkErYkVbF",
+        height: 600,
+        people: [
+          {
+            name: "Kristen",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Applied Computing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacsmc/p/DTXkAMHkfbu/",
+        image: "posts/DTXkAMHkfbu",
+        height: 600,
+        people: [
+          {
+            name: "Wen Jie",
+            role: "Head of Logistics",
+            course: "Applied Computing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacsmc/p/DTXj3ankeiQ/",
+        image: "posts/DTXj3ankeiQ",
+        height: 600,
+        people: [
+          {
+            name: "Adora",
+            role: "Secretary",
+            course: "Applied Computing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacsmc/p/DTXjzktETbg/",
+        image: "posts/DTXjzktETbg",
+        height: 600,
+        people: [
+          {
+            name: "Chloe",
+            role: "Publicity",
+            course: "Applied Computing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacsmc/p/DTXjrmEkShy/",
+        image: "posts/DTXjrmEkShy",
+        height: 600,
+        people: [
+          {
+            name: "Nasya",
+            role: "Year 1 Representative",
+            course: "Applied Computing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacsmc/p/DTXjjINkQEn/",
+        image: "posts/DTXjjINkQEn",
+        height: 600,
+        people: [
+          {
+            name: "Keith",
+            role: "Year 2 Representative",
+            course: "Applied Computing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitacsmc/p/DTXjfIAkUDe/",
+        image: "posts/DTXjfIAkUDe",
+        height: 600,
+        people: [
+          {
+            name: "Edmund",
+            role: "Year 3 Representative",
+            course: "Applied Computing"
+          }
+        ]
+      }
+    ]
   },
   {
     slug: "applied-computing-csm-smc",
@@ -6005,6 +11334,54 @@ export const clubRecords: ClubRecord[] = [
           {
             name: "Mushthaq",
             role: "Publicity and Marketing"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.computerengineeringsmc/p/DUUlsuzExdp/",
+        image: "posts/DUUlsuzExdp",
+        height: 600,
+        people: [
+          {
+            name: "Jun Liang",
+            role: "Logistics",
+            course: "Computer Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.computerengineeringsmc/p/DUUlFQvE_qY/",
+        image: "posts/DUUlFQvE_qY",
+        height: 600,
+        people: [
+          {
+            name: "Syafiq",
+            role: "Year 1 Representative",
+            course: "Computer Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.computerengineeringsmc/p/DUUk9v8E6Qf/",
+        image: "posts/DUUk9v8E6Qf",
+        height: 600,
+        people: [
+          {
+            name: "Kugan",
+            role: "Year 2 Representative",
+            course: "Computer Engineering"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sit.computerengineeringsmc/p/DUUkt-2E-QU/",
+        image: "posts/DUUkt-2E-QU",
+        height: 600,
+        people: [
+          {
+            name: "Alfred",
+            role: "Year 3 Representative",
+            course: "Computer Engineering"
           }
         ]
       }
@@ -6107,7 +11484,74 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/dp.smc/p/Dg7xHRLkm87/",
       image: "posts/Dg7xHRLkm87",
       height: 640
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/dp.smc/p/DVFVxcvgd-e/",
+        image: "posts/DVFVxcvgd-e",
+        height: 600,
+        people: [
+          {
+            name: "Auvik",
+            role: "President"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/dp.smc/p/DVFV7r6gRaM/",
+        image: "posts/DVFV7r6gRaM",
+        height: 600,
+        label: "Vice-Presidents",
+        people: [
+          {
+            name: "Renfred",
+            role: "Vice-President (Academic)"
+          },
+          {
+            name: "Zachary",
+            role: "Vice-President (Industry)"
+          },
+          {
+            name: "WeiFann",
+            role: "Vice-President (Arts)"
+          },
+          {
+            name: "Irfan",
+            role: "Vice-President (Engagement & Safety)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/dp.smc/p/DVFWIVHgedn/",
+        image: "posts/DVFWIVHgedn",
+        height: 640,
+        label: "Publicity",
+        people: [
+          {
+            name: "Jethro",
+            role: "Head of Publicity"
+          },
+          {
+            name: "Zoey",
+            role: "Head of Publicity"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/dp.smc/p/DVFWC8_gd83/",
+        image: "posts/DVFWC8_gd83",
+        height: 640,
+        label: "Secretary & Logistics",
+        people: []
+      },
+      {
+        post: "https://www.instagram.com/dp.smc/p/DVFWLYYgUdH/",
+        image: "posts/DVFWLYYgUdH",
+        height: 640,
+        label: "Year Representatives",
+        people: []
+      }
+    ]
   },
   {
     slug: "information-and-communications-technology-smc",
@@ -6130,6 +11574,133 @@ export const clubRecords: ClubRecord[] = [
       url: "https://www.instagram.com/aisp.sg/reel/DgbmKxfPeFy/",
       image: "posts/DgbmKxfPeFy",
       height: 854
-    }
+    },
+    introductions: [
+      {
+        post: "https://www.instagram.com/sitictsmc/p/DS9CuxQkqRY/",
+        image: "posts/DS9CuxQkqRY",
+        height: 600,
+        label: "President and Academic Vice-Presidents",
+        people: [
+          {
+            name: "Michelle",
+            role: "President",
+            course: "Information and Communications Technology"
+          },
+          {
+            name: "Justin",
+            role: "Vice-President (Academics)",
+            course: "ICT (Information Security)"
+          },
+          {
+            name: "Tze Han",
+            role: "Vice-President (Academics)",
+            course: "ICT (Software Engineering)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitictsmc/p/DS9CqF8Es-t/",
+        image: "posts/DS9CqF8Es-t",
+        height: 600,
+        label: "Industry and Engagement",
+        people: [
+          {
+            name: "Jing Hui",
+            role: "Vice-President (Industry & Outreach)",
+            course: "Information and Communications Technology"
+          },
+          {
+            name: "Nicholas",
+            role: "Vice-President (Engagement & Safety)",
+            course: "Information and Communications Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitictsmc/p/DS9CkzakvSJ/",
+        image: "posts/DS9CkzakvSJ",
+        height: 600,
+        people: [
+          {
+            name: "Carric",
+            role: "Secretary",
+            course: "Information and Communications Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitictsmc/p/DS9Cnnmkh05/",
+        image: "posts/DS9Cnnmkh05",
+        height: 600,
+        people: [
+          {
+            name: "He Kai",
+            role: "Logistics",
+            course: "Information and Communications Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitictsmc/p/DS9ChtEEndb/",
+        image: "posts/DS9ChtEEndb",
+        height: 600,
+        people: [
+          {
+            name: "Alexander",
+            role: "Publicity",
+            course: "Information and Communications Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitictsmc/p/DS9CYwCEsLL/",
+        image: "posts/DS9CYwCEsLL",
+        height: 600,
+        people: [
+          {
+            name: "Zi Zheng",
+            role: "Year 1 Representative",
+            course: "Information and Communications Technology"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitictsmc/p/DS9CakREgSb/",
+        image: "posts/DS9CakREgSb",
+        height: 600,
+        label: "Year 2 Representatives",
+        people: [
+          {
+            name: "Kevin",
+            role: "Year 2 Representative",
+            course: "ICT (Information Security)"
+          },
+          {
+            name: "Raynard",
+            role: "Year 2 Representative",
+            course: "ICT (Software Engineering)"
+          }
+        ]
+      },
+      {
+        post: "https://www.instagram.com/sitictsmc/p/DS9CfDvkqwM/",
+        image: "posts/DS9CfDvkqwM",
+        height: 600,
+        label: "Year 3 Representatives",
+        people: [
+          {
+            name: "Auston",
+            role: "Year 3 Representative",
+            course: "ICT (Information Security)"
+          },
+          {
+            name: "Zhuo En",
+            role: "Year 3 Representative",
+            course: "ICT (Software Engineering)"
+          }
+        ]
+      }
+    ]
   }
 ];

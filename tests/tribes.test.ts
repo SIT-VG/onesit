@@ -85,12 +85,47 @@ it("keeps group introductions together and preserves each project's nine cover p
   }
 });
 
-it("keeps the AY25/26 project teams and joint roles in the directory", () => {
-  function roster(handle: string) {
-    const club = profileByHandle.get(handle);
-    if (!club || !("introductions" in club)) throw new Error(handle);
-    return club.introductions?.flatMap(({ people }) => people) ?? [];
+function roster(handle: string) {
+  const club = profileByHandle.get(handle);
+  if (!club || !("introductions" in club)) throw new Error(handle);
+  return club.introductions?.flatMap(({ people }) => people) ?? [];
+}
+
+it("includes the AY25/26 club officers, varsity captains and year representatives", () => {
+  expect(roster("sitgolfclub")).toHaveLength(7);
+  expect(roster("sitgolfclub").filter(({ role }) => role === "Captain").map(({ name }) => name))
+    .toEqual(["Sharon", "Edison"]);
+  expect(roster("sit.kickboxing").map(({ name, course }) => [name, course])).toEqual([
+    ["Ewen Keck", "Information Security"],
+    ["Isabelle Danker", "Speech Therapy"],
+    ["Evince Chua", "Occupational Therapy"],
+    ["Caleb Josh Delaure", "Physiotherapy"],
+  ]);
+  expect(roster("sittaekwondo").find(({ role }) => role === "President")?.name).toBe("Arthur Tan");
+  expect(roster("sit_karate").map(({ name }) => name)).toEqual(expect.arrayContaining(["Ewen", "Alexandra"]));
+  expect(roster("sit.computerengineeringsmc")).toHaveLength(10);
+  expect(roster("sitictsmc")).toHaveLength(13);
+});
+
+it("shows one February portrait per HTM member and keeps both of Michelle’s roles together", () => {
+  const club = profileByHandle.get("sithtmsmc");
+  if (!club || !("introductions" in club)) throw new Error("Missing HTM committee");
+  const cards = club.introductions ?? [];
+  expect(cards).toHaveLength(9);
+  expect(new Set(cards.map(({ image }) => image)).size).toBe(9);
+  expect(new Set(roster("sithtmsmc").map(({ name }) => name)).size).toBe(9);
+  for (const { image, post, people } of cards) {
+    const slide = new URL(post).searchParams.get("img_index");
+    expect(Number(slide)).toBeGreaterThan(1);
+    expect(image).toBe(`posts/${new URL(post).pathname.split("/")[3]}-${slide}`);
+    expect(people).toHaveLength(1);
+    expect(people[0].role).not.toBe("EXCO Member");
   }
+  expect(roster("sithtmsmc").filter(({ name }) => name === "Michelle Tan").map(({ role }) => role))
+    .toEqual(["Vice-President (Academic) and Year 1 Representative"]);
+});
+
+it("keeps the AY25/26 project teams and joint roles in the directory", () => {
   const presidents = roster("sit.fye").filter(({ role }) => role === "President");
   expect(presidents).toHaveLength(3);
   const festival = roster("artsfest.sit");
