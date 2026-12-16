@@ -3636,6 +3636,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "dancesport",
     handle: "sit.dancesport",
+    achievements: [
+      {
+        competition: "15th TDA Championships 2026",
+        result: "SIT won the Samba Tertiary Beginners title, took second in the Rumba and Jive Open events and placed third in two Cha Cha Cha events.",
+      },
+    ],
     links: [
       {
         icon: "telegram",
@@ -3733,6 +3739,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "dikir-barat",
     handle: "sitdikirbarat",
+    achievements: [
+      {
+        competition: "Piala Suara Serumpun 2026",
+        result: "Both teams won Best Potential Song Lyrics. The women’s team also won Best Potential Awok Awok.",
+      },
+    ],
     links: [
       {
         icon: "telegram",
@@ -5803,6 +5815,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "bowling",
     handle: "sitbowlingclub",
+    achievements: [
+      {
+        competition: "SUniG 2026",
+        result: "The men finished second overall and the women third. SIT won gold in men’s doubles and women’s singles.",
+      },
+    ],
     links: [],
     activity: {
       title: "Singapore University Games results",
@@ -5901,6 +5919,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "canoeing",
     handle: "sitcanoeing",
+    achievements: [
+      {
+        competition: "Inter-Tertiary & Alumni Canoe Sprint Championships 2026",
+        result: "SIT won two silvers and six bronzes across canoe and kayak events.",
+      },
+    ],
     links: [
       {
         icon: "linktree",
@@ -5954,6 +5978,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "cuesports",
     handle: "sitcuesports",
+    achievements: [
+      {
+        competition: "ARC College Challenge Cup 2026",
+        result: "SIT entered five teams. Team 1 won the cup.",
+      },
+    ],
     quote: "Home of the Pool players in SIT",
     links: [
       {
@@ -6078,6 +6108,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "floorball",
     handle: "sitfloorball",
+    achievements: [
+      {
+        competition: "SUniG 2026",
+        result: "The women’s team won bronze.",
+      },
+    ],
     introductionHeading: "AY25/26 Team Captains",
     links: [],
     activity: {
@@ -6278,6 +6314,16 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "handball",
     handle: "sithandball",
+    achievements: [
+      {
+        competition: "SUniG 2026",
+        result: "The men’s and women’s teams both won bronze.",
+      },
+      {
+        competition: "Tertiary Invitational Handball Championship 2026",
+        result: "Both teams finished third in their divisions.",
+      },
+    ],
     links: [],
     introductions: [
       {
@@ -6436,6 +6482,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "netball",
     handle: "sitnetball",
+    achievements: [
+      {
+        competition: "SUniG 2026",
+        result: "SIT won bronze, its first podium finish in SUniG netball.",
+      },
+    ],
     links: [],
     activity: {
       title: "The netball season in review",
@@ -6448,6 +6500,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "powerlifting",
     handle: "sitpowerlifting",
+    achievements: [
+      {
+        competition: "Powerlifting Tertiary Nationals 2026",
+        result: "SIT won its fourth consecutive title with six golds, five silvers and five bronzes.",
+      },
+    ],
     links: [
       {
         icon: "linktree",
@@ -6523,6 +6581,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "rock-climbing",
     handle: "sitrockclimbingclub",
+    achievements: [
+      {
+        competition: "NUS BoulderActive 2026",
+        result: "SIT won the men’s intermediate category and placed in the top ten in the women’s intermediate and men’s novice categories.",
+      },
+    ],
     links: [],
     activity: {
       title: "Introduction to bouldering",
@@ -6625,6 +6689,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "rugby",
     handle: "sitrugby",
+    achievements: [
+      {
+        competition: "Singapore Rugby Union Tertiary Sevens 2026",
+        result: "SIT won the Men’s Plate.",
+      },
+    ],
     quote: "Home of the bears. One Team. One Pack.",
     links: [],
     activity: {
@@ -6676,6 +6746,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "silat",
     handle: "sitsilat",
+    achievements: [
+      {
+        competition: "SIT Tertiary Silat Championship 2026",
+        result: "SIT finished second overall with five golds, two silvers and four bronzes.",
+      },
+    ],
     links: [],
     activity: {
       title: "Tertiary Silat Championships at SIT",
@@ -6866,6 +6942,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "varsity-swimming",
     handle: "sit.swimming",
+    achievements: [
+      {
+        competition: "SUniG 2026",
+        result: "SIT won silver in the 100 m freestyle.",
+      },
+    ],
     links: [],
     activity: {
       title: "A year with the varsity swimmers",
@@ -7095,6 +7177,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "tchoukball",
     handle: "sit_tchoukball",
+    achievements: [
+      {
+        competition: "SUniG 2026",
+        result: "The women’s team won silver and the men’s team won bronze.",
+      },
+    ],
     introductionHeading: "AY25/26 Team Captains",
     quote: "Adapt - Teamwork - Achieve",
     links: [
@@ -7222,6 +7310,16 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "touch-rugby",
     handle: "sit.touch",
+    achievements: [
+      {
+        competition: "SUniG 2026",
+        result: "The women’s team won bronze.",
+      },
+      {
+        competition: "TSG Inter-Tertiary Touch Invitationals 2026",
+        result: "The men’s team won silver, its best finish at the tournament.",
+      },
+    ],
     links: [],
     activity: {
       title: "The Blackbucks at the university games",
@@ -7234,6 +7332,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "track-and-field",
     handle: "sit.tracknfield",
+    achievements: [
+      {
+        competition: "SUniG 2026",
+        result: "The women’s team won bronze in the road race.",
+      },
+    ],
     links: [],
     activity: {
       title: "University road race",
@@ -7272,6 +7376,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "ultimate-frisbee",
     handle: "sit.ultimate",
+    achievements: [
+      {
+        competition: "SUniG 2026",
+        result: "SIT took silver in the Ultimate Frisbee tournament.",
+      },
+    ],
     quote: "One Team, One Family, One SIT!",
     links: [
       {
@@ -7341,6 +7451,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "wushu",
     handle: "sitwushu",
+    achievements: [
+      {
+        competition: "NTU Invitational Wushu Championship 2026",
+        result: "SIT finished third overall, winning silver in its first team event and eight golds in individual events.",
+      },
+    ],
     links: [],
     activity: {
       title: "NTU Invitational Wushu Championships",
@@ -7787,6 +7903,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "lion-and-dragon-cultural-arts",
     handle: "sit.liondragondance",
+    achievements: [
+      {
+        competition: "NTU Institutional Lion Dance Competition 2026",
+        result: "SIT won the tertiary division and finished third in the women’s division.",
+      },
+    ],
     links: [
       {
         icon: "youtube",
@@ -7988,6 +8110,12 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "pickleball",
     handle: "sitpickleball",
+    achievements: [
+      {
+        competition: "SIT Invitational Tertiary Pickleball Competition 2026",
+        result: "SIT won the overall championship with four titles across five categories and 12 podium finishes.",
+      },
+    ],
     links: [],
     activity: {
       title: "Social pickleball",

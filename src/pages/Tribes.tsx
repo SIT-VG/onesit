@@ -350,6 +350,19 @@ function ClubProfile({ club }: { club: Profile }) {
               </a>
             ))}
           </div>
+          {"achievements" in club && !!club.achievements?.length && (
+            <section class="tribe-achievements" aria-labelledby="achievements">
+              <h2 id="achievements"><Icon name="trophy" /> Recent achievements</h2>
+              <dl>
+                {club.achievements.map(({ competition, result }) => (
+                  <div key={competition}>
+                    <dt>{competition}</dt>
+                    <dd>{result}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
         </section>
         {"programme" in club ? (
           <figure class="tribe-room">

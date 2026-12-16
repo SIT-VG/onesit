@@ -294,6 +294,30 @@
   background: var(--accent);
   border-color: var(--accent);
 }
+.tribe-achievements {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.tribe-achievements h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.tribe-achievements dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.tribe-achievements dt {
+  font-weight: 600;
+}
+.tribe-achievements dd {
+  margin: 2px 0 0;
+}
 .tribe-activity {
   padding: 16px;
   gap: 20px;

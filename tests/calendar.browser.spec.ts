@@ -86,7 +86,10 @@ test("phones can switch terms, jump to milestones and read month-only traditions
     "March",
     "August",
   ]);
-  await expect(page.locator(".ac-traditions button > span > span")).toHaveCount(14);
+  await expect(page.locator(".ac-traditions button > span > span")).toHaveCount(17);
+  await expect(page.getByRole("button", { name: /September.*SUniG/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /October.*SUniG/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await page.getByRole("link", { name: "Back to weeks" }).click();
   await expect(page.locator("h1")).toBeInViewport();
   await expect(page.locator(".ac-ruler button").last()).toHaveAttribute("aria-pressed", "true");
@@ -98,4 +101,7 @@ test("phones can switch terms, jump to milestones and read month-only traditions
   await page.locator(".ac-clear").press("Enter");
   await expect(page.locator(".ac-weeks [data-marked]")).toHaveCount(0);
   await expect(page.locator(".ac-ruler button").first()).toBeFocused();
+  await page.getByRole("button", { name: /January.*IVP Games/ }).click();
+  await expect(page.locator(".ac-ruler [aria-pressed=true]")).toContainText("Trimester 2");
+  await expect(page.locator(".ac-weeks [data-marked]")).toHaveCount(4);
 });

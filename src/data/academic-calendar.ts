@@ -16,9 +16,9 @@ export const holidays: Record<string, Record<number, "^" | "*" | "^*">> = {
 
 // Recurring campus traditions, in academic year order. No confirmed dates.
 export const traditions = [
-  ["September", "Safety Fair", "Arts Fest"],
-  ["October", "Wellness Week", "SITizen Day", "Convocation"],
-  ["January", "Career Nexus"],
+  ["September", "Safety Fair", "Arts Fest", "SUniG"],
+  ["October", "Wellness Week", "SITizen Day", "Convocation", "SUniG"],
+  ["January", "Career Nexus", "IVP Games"],
   ["February", "Open House", "SITizen Appreciation Night"],
   ["March", "Inter-Cluster Games", "Wellness Day"],
   ["August", "Helix", "Club Fair", "Day Zero", "Welcome Tea"],

@@ -73,6 +73,25 @@ test("Services places inactive cards last and opens the directory on demand", as
   );
 });
 
+test("club achievements show the correct teams and competitions on a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  const results = page.getByRole("region", { name: "Recent achievements" });
+  await page.goto(directory + "/touch-rugby");
+  await expect(results.locator("dt")).toHaveText([
+    "SUniG 2026", "TSG Inter-Tertiary Touch Invitationals 2026",
+  ]);
+  await expect(results.locator("dd")).toHaveText([/women’s team won bronze/, /men’s team won silver/]);
+  await expect(results).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.goto(directory + "/rugby");
+  await expect(results.locator("dd")).toHaveText("SIT won the Men’s Plate.");
+  await page.goto(directory + "/dikir-barat");
+  await expect(results).toContainText("Best Potential Awok Awok");
+  await page.goto(directory + "/running");
+  await expect(page.locator("h1")).toContainText("Running");
+  await expect(results).toHaveCount(0);
+});
+
 test("Vanguard replaces the post with the room and four event photos in order", async ({
   page,
 }) => {

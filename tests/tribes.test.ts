@@ -41,6 +41,24 @@ it("matches each profile to its directory entry, page title and local pictures",
   expect(used).toEqual(readdirSync("public/tribes/posts").map((name) => "posts/" + name).sort());
 });
 
+it("keeps SUniG results with the competing squads and groups each competition once", () => {
+  const sunig: string[] = [];
+  for (const profile of profiles) {
+    if (!("achievements" in profile) || !profile.achievements) continue;
+    const events = profile.achievements.map(({ competition }) => competition);
+    expect(new Set(events).size, profile.slug).toBe(events.length);
+    for (const { competition, result } of profile.achievements) {
+      expect(competition).toMatch(/\b20\d{2}$/);
+      expect(result.trim()).not.toBe("");
+      if (competition === "SUniG 2026") sunig.push(profile.slug);
+    }
+  }
+  expect(sunig.sort()).toEqual([
+    "bowling", "floorball", "handball", "netball", "tchoukball",
+    "touch-rugby", "track-and-field", "ultimate-frisbee", "varsity-swimming",
+  ]);
+});
+
 it("keeps unique Instagram handles within each type and secure source links", () => {
   for (const { entries } of directory) {
     expect(new Set(entries.map((entry) => entry.handle.toLowerCase())).size).toBe(

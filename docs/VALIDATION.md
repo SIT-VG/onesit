@@ -1,6 +1,12 @@
 # OneSIT validation
 
-Validation records through 15 December 2026, using production builds.
+Validation records through 16 December 2026, using production builds.
+
+## Academic Calendar and club achievements, 16 December 2026
+
+- TypeScript, ESLint, all 51 logic tests and the production build passed. All 53 applicable browser tests passed. The optional private newsletter test was skipped.
+- Checked the 16 recurring traditions. SUniG appears in September and October. Selecting IVP Games in January opens Trimester 2.
+- Verified 22 results across 20 club profiles, including nine with SUniG results. All 150 profiles passed layout checks at 320 and 390 pixels.
 
 ## Native feedback, 15 December 2026
 

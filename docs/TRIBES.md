@@ -33,6 +33,12 @@ Check all slides and neighbouring posts in the series. Keep each person's name, 
 
 [Arts Festival](https://www.instagram.com/artsfest.sit/), [First Year Experience](https://www.instagram.com/sit.fye/) and [Inter-Cluster Games](https://www.instagram.com/sit_icg/) each published nine covers that form a single picture. Keep the teams in reading order and number their `tile` positions from 1 to 9 across the original grid. A cover without names can still link to the group post in the picture.
 
+## Recent achievements
+
+The SITizen Spotlight issues of 28 April, 28 September and 2 November 2026 and their results tables cover 22 competition results across 20 clubs. The September table includes varsity swimming. Track & Field competes in the SUniG road race.
+
+Add a competition name, year and short team result to the club’s `achievements` in `src/data/club-profiles.ts`. Put SUniG first and group results from the same competition. Leave out individual names, the original messages and their attachments. Only credit a club when the source identifies its team or discipline.
+
 ## Updating profiles
 
 1. Check the account bio, recent posts and links. Keep the dates and membership years visible. Remove closed forms and outdated links. Do not infer committee roles from event contacts.

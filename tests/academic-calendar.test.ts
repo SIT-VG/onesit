@@ -33,7 +33,12 @@ it("keeps SIT's holiday markers separate from the undated traditions", () => {
     "March",
     "August",
   ]);
-  expect(traditions.flatMap(([, ...events]) => events)).toHaveLength(14);
+  const events = traditions.flatMap(([month, ...names]) => names.map((name) => ({ month, name })));
+  const monthsFor = (event: string) =>
+    events.filter(({ name }) => name === event).map(({ month }) => month);
+  expect(new Set(events.map(({ name }) => name)).size).toBe(16);
+  expect(monthsFor("SUniG")).toEqual(["September", "October"]);
+  expect(monthsFor("IVP Games")).toEqual(["January"]);
   for (const year of years) {
     const terms = calendars.filter((t) => t.year === year);
     for (const [month] of traditions) {
