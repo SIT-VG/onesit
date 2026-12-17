@@ -26,7 +26,7 @@ Not affiliated with SIT.
 - Track your academic week, upcoming assessments and days left in each break.
 - Compare trimester dates, holidays and SIT traditions in the [Academic Calendar](https://onesit.app/academic-calendar).
 - Browse [events and announcements](https://onesit.app/events) and open registration forms.
-- Browse 150 club, team and committee profiles in [Find Your Tribe](https://onesit.app/find-your-tribe).
+- Explore 150 profiles in [Find Your Tribe](https://onesit.app/find-your-tribe). Two clubs join SIT Vanguard in the [weekly selection](docs/TRIBES.md#featured-this-week) every Monday.
 - Check [Punggol Coast bus arrivals and MRT timings](https://onesit.app/transport).
 - Download [Brightspace Pulse and MediHub](https://onesit.app/useful-links) or learn to export your timetable.
 - Find [counselling, accessibility and financial aid contacts](https://onesit.app/support).

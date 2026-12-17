@@ -4,7 +4,7 @@ Reviewed on 16 December 2026. Of 150 profiles, 135 show committee introductions 
 
 ## Cyberh4ts
 
-The [9 January 2026 introduction](https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/) calls this the 2026 committee. The cover specifies Term 26/27. The profile uses that term and the names and positions from slides 2 to 6. The club did not publish courses in this post.
+The [9 January 2026 introduction](https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/) calls this the 2026 committee. The cover specifies Term 26/27. OneSIT groups these five officers under AY25/26 EXCO for consistency with the directory. Names and positions come from slides 2 to 6. The club did not publish courses in this post.
 
 ## Profiles without EXCO information
 

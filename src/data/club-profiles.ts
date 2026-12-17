@@ -617,7 +617,6 @@ export const clubRecords: ClubRecord[] = [
       image: "posts/De84_x1kcJC",
       height: 480
     },
-    introductionHeading: "Term 26/27 EXCO",
     introductions: [
       {
         post: "https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/",
@@ -3149,13 +3148,16 @@ export const clubRecords: ClubRecord[] = [
     activity: {
       title: "Managing exam stress",
       date: "9 November 2026",
-      url: "https://www.instagram.com/sit.peersupporters/p/DfhG1aYArXV/"
+      url: "https://www.instagram.com/sit.peersupporters/p/DfhG1aYArXV/",
+      image: "posts/DfhG1aYArXV",
+      height: 592,
+      alt: "Peer Supporters’ fifth wellness tip suggests planning an enjoyable activity during exam season."
     },
     introductions: [
       {
         post: "https://www.instagram.com/sit.peersupporters/p/DTSSriXjybw/",
         image: "posts/DTSSriXjybw",
-        height: 480,
+        height: 600,
         label: "President and Vice-President",
         people: [
           {
@@ -3171,7 +3173,7 @@ export const clubRecords: ClubRecord[] = [
       {
         post: "https://www.instagram.com/sit.peersupporters/p/DTSSypHDzM1/",
         image: "posts/DTSSypHDzM1",
-        height: 480,
+        height: 600,
         label: "Welfare & Publicity",
         people: [
           {
@@ -3187,15 +3189,15 @@ export const clubRecords: ClubRecord[] = [
       {
         post: "https://www.instagram.com/sit.peersupporters/p/DTSS20ej0D4/",
         image: "posts/DTSS20ej0D4",
-        height: 480,
+        height: 600,
         label: "Programmes",
         people: [
           {
-            name: "Timothy",
+            name: "Daya",
             role: "Head of Programme"
           },
           {
-            name: "Daya",
+            name: "Timothy",
             role: "Head of Programme"
           }
         ]

@@ -2,6 +2,47 @@ import { test, expect } from "@playwright/test";
 
 const directory = "/find-your-tribe";
 
+test("weekly cards switch together at Singapore midnight and survive a reload", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.clock.install({ time: new Date("2027-01-03T23:58:00+08:00") });
+  await page.clock.pauseAt(new Date("2027-01-03T23:59:59+08:00"));
+  await page.goto(directory);
+  const section = page.getByRole("region", { name: "Featured This Week" });
+  const links = section.locator(".tribe-open");
+  const cards = () => section.locator(".tribe-card").evaluateAll((items) =>
+    items.map((card) => ({
+      title: card.querySelector("h3")?.textContent,
+      path: card.querySelector(".tribe-open")?.getAttribute("href"),
+      image: card.querySelector("img")?.getAttribute("src"),
+      account: card.querySelector(".tribe-logo")?.getAttribute("href"),
+    })),
+  );
+  await expect(page.locator("#profiles")).toHaveAttribute("data-week", "2026-12-28");
+  await expect(links).toHaveCount(3);
+  const before = await cards();
+  await page.clock.fastForward(1000);
+  await expect(page.locator("#profiles")).toHaveAttribute("data-week", "2027-01-04");
+  const after = await cards();
+  expect(after[0]).toEqual(before[0]);
+  expect(after[0].path).toBe(directory + "/vanguard");
+  for (const i of [1, 2]) {
+    expect(after[i].path).not.toBe(before[i].path);
+    expect(after[i].account).not.toBe(before[i].account);
+    expect(after[i].image).toBe("/tribes/" + after[i].path?.split("/").pop() + ".jpg");
+  }
+  await page.reload();
+  await expect(page.locator("#profiles")).toHaveAttribute("data-week", "2027-01-04");
+  expect(await cards()).toEqual(after);
+  await page.clock.resume();
+  await links.nth(1).click();
+  await expect(page.locator("h1")).toHaveText(after[1].title!);
+  await expect(page.locator(".tribe-logo")).toHaveAttribute("href", after[1].account!);
+  await page.goBack();
+  await expect(links.nth(1)).toBeFocused();
+  expect(await cards()).toEqual(after);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
 test("returning from a shared club restores the selected result, search and open groups", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(directory);
@@ -193,7 +234,8 @@ test("IEEE profile shows its own links and individual slides from the committee 
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(directory);
-  await page.getByRole("link", { name: /Student Industry Chapters IEEE/ }).click();
+  await page.getByRole("searchbox").fill("@ieee.sit");
+  await page.getByRole("link", { name: "IEEE SIT Student Branch" }).click();
   await expect(page.locator("h1")).toHaveText("IEEE SIT Student Branch");
   await expect(page.locator(".tribe-logo")).toHaveAttribute(
     "href",
@@ -262,9 +304,44 @@ test("the two engineering committees keep their own officers, logos and sources"
   await expect(page.locator(".tribe-exco h3")).toHaveText(["Bhuvana", "Fareen", "Kaye", "Jun Hong"]);
 });
 
-test("Cyberh4ts uses the club’s term and five named officers, while unverified rosters stay hidden", async ({ page }) => {
+test("Peer Supporters shows full portrait covers with each pair in photo order", async ({ page }) => {
+  await page.goto(directory + "/peer-supporters");
+  const pairs = page.locator(".tribe-exco li");
+  await expect(pairs).toHaveCount(3);
+  const covers = [
+    ["DTSSriXjybw", ["Caroline", "Bryan"]],
+    ["DTSSypHDzM1", ["Klaryce", "Claudia"]],
+    ["DTSS20ej0D4", ["Daya", "Timothy"]],
+  ] as const;
+  for (const [index, [code, names]] of covers.entries()) {
+    const pair = pairs.nth(index);
+    await expect(pair.locator("h4")).toHaveText([...names]);
+    await expect(pair.locator("a")).toHaveAttribute("href", `https://www.instagram.com/sit.peersupporters/p/${code}/`);
+    await expect(pair.locator("img")).toHaveAttribute("src", `/tribes/posts/${code}.webp`);
+    await expect(pair.locator("img")).toHaveAttribute("height", "600");
+  }
+  const activity = page.locator(".tribe-activity img");
+  await expect(activity).toHaveAttribute("src", "/tribes/posts/DfhG1aYArXV.webp");
+  await expect(activity).toHaveAttribute("height", "592");
+  for (const width of [320, 390, 720, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const img of await page.locator(".tribe-exco img, .tribe-activity img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      const size = await img.evaluate(async (node: HTMLImageElement) => {
+        await node.decode();
+        const box = node.getBoundingClientRect();
+        return [node.naturalWidth, node.naturalHeight, Math.round(box.height / box.width * 480)];
+      });
+      const height = Number(await img.getAttribute("height"));
+      expect(size).toEqual([480, height, height]);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test("Cyberh4ts uses the standard AY25/26 heading and keeps all five officers", async ({ page }) => {
   await page.goto(directory + "/cyberh4ts");
-  await expect(page.locator("#exco")).toHaveText("Term 26/27 EXCO");
+  await expect(page.locator("#exco")).toHaveText("AY25/26 EXCO");
   const team = page.locator(".tribe-exco");
   await expect(team.locator("a")).toHaveAttribute("href", "https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/");
   await expect(team.locator("img")).toHaveAttribute("src", "/tribes/posts/DTRVKz7ErXH.webp");

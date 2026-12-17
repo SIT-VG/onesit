@@ -6,9 +6,23 @@ Reviewed on 16 December 2026. OneSIT has 150 profiles across 163 listings. The d
 
 [Find Your Tribe at SIT](https://www.singaporetech.edu.sg/life-at-sit/find-your-tribe) supplies the groups, programme clusters and Instagram destinations in `src/data/club-directory.ts`. The 163 listings include Vanguard under Leadership. Some sports have both a varsity team and a recreational club with the same account. Keep both listings.
 
+## Featured This Week
+
+SIT Vanguard always appears first. The second card rotates through varsity teams, sports clubs and performing arts groups. The third rotates through all remaining profiles. Shared sports accounts get one turn. Each group completes its own rotation before repeating.
+
+The cards change every Monday at midnight in Singapore. The browser calculates the same order for everyone from the profile slugs and the week beginning 14 December 2026. The regular rotation needs no weekly deployment.
+
+For recruitment, a performance or a competition result, add a Monday to [featured-weeks.ts](../src/data/featured-weeks.ts). For example, this entry would feature Netball and IEEE for the week of 4 January 2027.
+
+```ts
+"2027-01-04": { sportsOrArts: "netball", other: "ieee" },
+```
+
+Use the last part of each club's profile URL. Omit either slot to keep its usual rotation. A manual pick moves to the back of its group, so the displaced club gets the next available week. Keep past entries to preserve the order. Run `npm run check` and deploy the edit before the chosen Monday. The tests check each date and club category.
+
 ## Profile and image sources
 
-The profile pictures, photographs and committee artwork in `public/tribes/` belong to their respective creators. OneSIT's MIT licence applies to the code. The three featured profiles are in `src/data/tribes.ts`. The other 147 are in `src/data/club-profiles.ts`. Each profile records the club handle, current links and source posts where available. Short quotations come from club bios or the cited posts. The descriptions in `src/data/tribe-pages.json` summarise the activities and serve as page descriptions.
+The profile pictures, photographs and committee artwork in `public/tribes/` belong to their respective creators. OneSIT's MIT licence applies to the code. The three original pilot profiles are in `src/data/tribes.ts`. The other 147 are in `src/data/club-profiles.ts`. Each profile records the club handle, current links and source posts where available. Short quotations come from club bios or the cited posts. The descriptions in `src/data/tribe-pages.json` summarise the activities and serve as page descriptions.
 
 - [SIT Vanguard](https://www.instagram.com/sit.vanguard/) keeps its [Linktree](https://linktr.ee/sit.vanguard). The supplied AY26/27 programme slides describe its work. The room photo, caption and four event photos were supplied separately. Show Odyssey ’26 first, followed by New Leaders’ Briefing (NLB), SAms Orientation and PDD Opening Festival. Vanguard has no EXCO.
 - [IEEE SIT Student Branch](https://www.instagram.com/ieee.sit/) supplies the bio and [2026 introductions](https://www.instagram.com/ieee.sit/p/DTolRyxE4tO/). Link directly to Telegram because the branch's Linktree still lists the AY25/26 membership form. The industry visit was a [joint post with EPE SMC](https://www.instagram.com/sitepesmc/p/DaRe-kgE8Df/).
@@ -25,7 +39,7 @@ All 150 profiles link to Instagram. [IES](https://www.instagram.com/ies.sit/), [
 
 134 profiles include AY25/26 EXCO introductions. Some clubs publish only part of their committee. Futsal uses the [second slide](https://www.instagram.com/sitfutsalclub/p/DUR6JLwk4kB/?img_index=2), which shows the group without names. For clubs that use calendar years, use the 2026 team serving during AY25/26. Explicit term labels take precedence. For example, Track and Field names [Kaylene](https://www.instagram.com/sit.tracknfield/p/DNZph90JFZB/) and [Daryl](https://www.instagram.com/sit.tracknfield/p/DNZpkfrpF-8/) as its AY25/26 captains.
 
-The [Cyberh4ts introduction](https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/) uses the term printed on its cover, bringing the total to 135 profiles with EXCO introductions. Three more profiles show captains confirmed by match reports or tournament line-ups. Use `introductionHeading` for these exceptions. The [EXCO review](EXCO-REVIEW.md) records which profiles have no committee information.
+The [Cyberh4ts introduction](https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/) uses the standard AY25/26 EXCO heading in OneSIT, bringing the total to 135 profiles with EXCO introductions. Three more profiles show captains confirmed by match reports or tournament line-ups. Use `introductionHeading` for these exceptions. The [EXCO review](EXCO-REVIEW.md) records which profiles have no committee information.
 
 The HTM SMC portraits come from the individual slides in the 27 February 2026 posts for [the president and vice-presidents](https://www.instagram.com/sithtmsmc/p/DVPxteNCWT4/?img_index=2), [committee officers](https://www.instagram.com/sithtmsmc/p/DVPycrmCb_H/?img_index=2) and [year representatives](https://www.instagram.com/sithtmsmc/p/DVPyCeeiZW3/?img_index=2). List [Michelle Tan’s two roles](https://www.instagram.com/sithtmsmc/p/Dbpe-rEpVSa/) together under her [Academic Vice-President portrait](https://www.instagram.com/sithtmsmc/p/DVPxteNCWT4/?img_index=4).
 

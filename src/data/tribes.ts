@@ -86,7 +86,7 @@ function cdmMember(name: string, role: string, post: string): Member {
   };
 }
 
-export const featured: Profile[] = [
+const pilotProfiles: Profile[] = [
   {
     slug: "vanguard",
     name: "SIT Vanguard",
@@ -232,7 +232,7 @@ export const featured: Profile[] = [
 
 // A varsity team and its recreational club can share an account and a profile.
 export const profiles: Profile[] = [
-  ...featured,
+  ...pilotProfiles,
   ...clubRecords.map((record) => {
     const { title, description } = pageMeta["/find-your-tribe/" + record.slug];
     const types = directory

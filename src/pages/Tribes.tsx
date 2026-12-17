@@ -1,10 +1,12 @@
-import { useDirectory } from "../lib/directory-state";
+import { useLayoutEffect, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
+import { addDays } from "../lib/dates";
+import { useDirectory } from "../lib/directory-state";
+import { featuredClubs, featuredMonday } from "../lib/featured-clubs";
 import { Icon } from "../components/Icon";
 import { SocialIcon } from "../components/SocialIcon";
 import { directory, directorySource } from "../data/club-directory";
 import {
-  featured,
   instagram,
   profileByHandle,
   profiles,
@@ -42,11 +44,37 @@ function Logo({ club }: { club: Profile }) {
 }
 
 function Featured() {
+  // Hydrate the build's cards first so a later week's names, logos and links
+  // are replaced together before paint, even on direct visits to the directory.
+  const [monday, setMonday] = useState(() =>
+    (typeof document !== "undefined" && document.getElementById("profiles")?.dataset.week)
+    || featuredMonday(new Date()),
+  );
+  useLayoutEffect(() => {
+    let timer: number;
+    function refresh() {
+      window.clearTimeout(timer);
+      const now = new Date();
+      const week = featuredMonday(now);
+      setMonday(week);
+      const next = Date.parse(addDays(week, 7) + "T00:00:00+08:00");
+      timer = window.setTimeout(refresh, next - now.getTime());
+    }
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, []);
+
   return (
     <section aria-labelledby="profiles">
-      <h2 id="profiles">Featured clubs</h2>
+      <h2 id="profiles" data-week={monday}>Featured This Week</h2>
       <div class="tribe-cards">
-        {featured.map((club) => (
+        {featuredClubs(monday).map((club) => (
           <div key={club.slug} class={`tribe-card tribe-${club.slug}`}>
             <Logo club={club} />
             <a href={base + "/" + club.slug} class="tribe-open" data-result={`featured-${club.slug}`}>
@@ -71,7 +99,7 @@ function ClubList({ group }: { group: (typeof directory)[number] }) {
             {cluster && cluster !== group.entries[i - 1]?.cluster && <h4>{cluster}</h4>}
             <a href={base + "/" + club.slug} data-result={`${group.type}-${club.slug}`}>
               <Badge club={club} />
-              <span>{featured.includes(club) ? club.name : name}</span>
+              <span>{club.type === group.type ? club.name : name}</span>
               <Icon name="arrow" />
             </a>
           </div>
