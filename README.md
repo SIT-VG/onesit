@@ -21,7 +21,8 @@ Not affiliated with SIT.
 
 ## Features
 
-- Pin IN4SIT, xSiTe, RBS and other [favourite services](https://onesit.app/services) to Home.
+- Pin IN4SIT, xSiTe and other [favourite services](https://onesit.app/services) to Home.
+- Check room availability and book a space in [RBS](https://rbs.singaporetech.edu.sg/).
 - Track your academic week, upcoming assessments and days left in each break.
 - Compare trimester dates, holidays and SIT traditions in the [Academic Calendar](https://onesit.app/academic-calendar).
 - Browse [events and announcements](https://onesit.app/events) and open registration forms.
@@ -48,16 +49,17 @@ OneSIT saves your preferences in your browser. No OneSIT account is required.
 
 ## Proposed additions
 
-**Campus Facilities** is the next planned service. The other ideas are open for discussion. No release dates are set.
+**Campus Facilities** is the next planned service. You can help build the guide one location at a time.
 
-| Addition | How you can help |
+| Planned feature | How you can help |
 | --- | --- |
-| **Campus Facilities** | Share the building, floor and room number of a studio, sports facility or printing point. Include a public map or booking link where available. |
-| **Room code lookup** | Match a timetable code to the room name, building and floor on the campus map. |
-| **Board game directory** | List games available on campus, where to find them and any borrowing rules. |
-| **[Android app](docs/SETUP.md#android-later) (longer term)** | Suggest tests for the Android back button, screen cut-outs and saved favourites. |
+| Lectorial rooms | Match a lectorial number to its block, floor and room number. |
+| Showers and other facilities | Mark showers, studios, sports facilities and printing points by block and floor. |
+| Campus offices | Confirm locations and opening hours for the IT Helpdesk, Office of SITizen Experience (OSE) and Alumni Base Station. |
+| Study spaces by block | List places for quiet study or group work and note whether they need a booking. |
+| Room availability | Identify bookable rooms and share official links for checking available times. |
 
-[Check open issues](https://github.com/SIT-VG/onesit/issues) before starting. Comment on a matching issue or [suggest an addition](https://github.com/SIT-VG/onesit/issues/new?template=feature.yml). Include a public source if you have one. Share room codes without uploading your timetable.
+[Check open issues](https://github.com/SIT-VG/onesit/issues) before starting. Comment on a matching issue or [share a location or suggestion](https://github.com/SIT-VG/onesit/issues/new?template=feature.yml). Include a public map or source if available. Leave out personal timetables and booking details.
 
 You can also [update club profiles and results](docs/TRIBES.md) or [add campus events](docs/NEWSLETTERS.md). See the [contribution guide](CONTRIBUTING.md) for pull requests.
 

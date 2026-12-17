@@ -21,7 +21,7 @@ import { useServiceSection } from "./lib/use-service-section";
 import { DirectoryContext, restoreDirectory, useDirectory, type DirectoryHistory } from "./lib/directory-state";
 import { ServiceCard } from "./components/ServiceCard";
 import { NewsletterCatalogue } from "./components/NewsletterCatalogue";
-import { categories, searchServices } from "./data/services";
+import { categories, facilityPlans, rbsUrl, searchServices } from "./data/services";
 import { calendarVerified } from "./data/calendar";
 import { pageMeta, site, tribeRoutes } from "./data/site";
 import {
@@ -533,6 +533,22 @@ function About() {
         Campus services, academic dates and student events. Together, in one
         place.
       </p>
+      <section class="about-section" aria-labelledby="facilities-plan">
+        <span class="about-symbol">
+          <Icon name="pin" />
+        </span>
+        <div>
+          <h2 id="facilities-plan">Planned for Campus Facilities</h2>
+          <ul>
+            {facilityPlans.map((plan) => (
+              <li key={plan}>{plan}</li>
+            ))}
+          </ul>
+          <a class="text-link" href={rbsUrl} target="_blank" rel="noopener noreferrer">
+            Book a room in RBS <Icon name="external" />
+          </a>
+        </div>
+      </section>
       <section class="about-section">
         <span class="about-symbol">
           <Icon name="feedback" />
@@ -540,8 +556,8 @@ function About() {
         <div>
           <h2>Have an idea for OneSIT?</h2>
           <p>
-            Tell us what would help you on campus. You can also share a useful
-            resource, such as a map of printing points.
+            Suggest a feature or share a campus location. Include the block,
+            floor and a public map link if you have one.
           </p>
           <a
             class="text-link"

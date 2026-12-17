@@ -123,6 +123,34 @@ test("mobile services retain icons, disabled state and favourites", async ({
   expect(requests.some((url) => url.includes("newsletter.worker"))).toBe(false);
   expect(requests.some((url) => url.startsWith("https://"))).toBe(false);
 });
+test("Services separates planned facilities from the working RBS link", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/services");
+  const search = page.getByRole("searchbox");
+  const preview = page.locator(".service-soon");
+  for (const query of [
+    "lectorial number",
+    "showers",
+    "shower facilities",
+    "IT Helpdesk",
+    "OSE office",
+    "Alumni Base Station",
+    "study spaces",
+    "study locations",
+  ]) {
+    await search.fill(query);
+    await expect(preview).toContainText(query);
+    await expect(preview).toContainText("Coming soon");
+    await expect(preview.locator("a, button")).toHaveCount(0);
+  }
+  await search.fill("room availability");
+  await expect(page.locator(".service-grid h3")).toHaveText(["RBS", "Campus Facilities"]);
+  await expect(page.getByRole("link", { name: /^RBS/ })).toHaveAttribute(
+    "href", "https://rbs.singaporetech.edu.sg/",
+  );
+  await expect(preview).toContainText("room availability");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
 test("About OneSIT links to the feature form without a Coming Soon page", async ({ page }) => {
   for (const route of ["/", "/more"]) {
     await page.goto(route);
@@ -130,6 +158,17 @@ test("About OneSIT links to the feature form without a Coming Soon page", async 
   }
   await page.getByRole("main").getByRole("link", { name: "About OneSIT" }).click();
   await expect(page).toHaveURL(/\/about$/);
+  const plan = page.getByRole("region", { name: "Planned for Campus Facilities" });
+  await expect(plan.getByRole("listitem")).toHaveText([
+    /lectorial numbers.*block.*room/,
+    /shower facilities/,
+    /IT Helpdesk.*OSE office.*Alumni Base Station/,
+    /study spaces by block/,
+    /room availability/,
+  ]);
+  await expect(plan.getByRole("link", { name: "Book a room in RBS" })).toHaveAttribute(
+    "href", "https://rbs.singaporetech.edu.sg/",
+  );
   const suggestion = page.getByRole("link", { name: "Suggest a feature on GitHub" });
   await expect(suggestion).toHaveAttribute(
     "href",

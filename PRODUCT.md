@@ -10,7 +10,7 @@ SIT students opening a phone browser between classes, on public transport or on 
 
 ## Product purpose
 
-Bring SIT services, academic dates and reviewed student events into one compact, open-source app. Start as a static website on Vercel, then package for Android. Optimise loading and interaction latency before adding features.
+Bring SIT services, academic dates and reviewed student events into one compact, open-source web app on Vercel. Optimise loading and interaction latency before adding features.
 
 ## Brand personality
 

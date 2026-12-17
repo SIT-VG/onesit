@@ -3,12 +3,23 @@ export type Service = {
   name: string;
   description: string;
   sections?: Record<string, string>;
+  planned?: string[];
   category: "Study" | "Campus" | "Life" | "Career";
   status: "available" | "soon";
   url?: string;
   icon: string;
   iconLabel?: string;
 };
+
+export const facilityPlans = [
+  "Match lectorial numbers to the right block, floor and room.",
+  "Find shower facilities, studios, sports venues and printing points.",
+  "Locate the IT Helpdesk, the OSE office and the Alumni Base Station.",
+  "Browse study spaces by block for quiet study or group work.",
+  "View room availability by date and time.",
+];
+
+export const rbsUrl = "https://rbs.singaporetech.edu.sg/";
 
 export const services: Service[] = [
   {
@@ -32,10 +43,10 @@ export const services: Service[] = [
   {
     id: "rbs",
     name: "RBS",
-    description: "Book a campus space",
+    description: "Check room availability & book a space",
     category: "Campus",
     status: "available",
-    url: "https://rbs.singaporetech.edu.sg/",
+    url: rbsUrl,
     icon: "rooms",
   },
   {
@@ -126,7 +137,8 @@ export const services: Service[] = [
   {
     id: "facilities",
     name: "Campus Facilities",
-    description: "Rooms, studios, sports & printing",
+    description: "Lectorial rooms, showers, offices & study locations",
+    planned: facilityPlans,
     category: "Campus",
     status: "soon",
     icon: "facilities",
@@ -165,8 +177,10 @@ export function searchServices(category: string, query: string): Service[] {
         url: `${service.url}#${match[0]}`,
       }];
     }
-    return `${service.name} ${service.description} ${service.category}`.toLowerCase().includes(term)
-      ? [service]
-      : [];
+    if (`${service.name} ${service.description} ${service.category}`.toLowerCase().includes(term)) {
+      return [service];
+    }
+    const plan = service.planned?.find((item) => item.toLowerCase().includes(term));
+    return plan ? [{ ...service, description: plan }] : [];
   });
 }

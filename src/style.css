@@ -906,11 +906,23 @@ main:focus {
   padding-top: 30px;
   margin-top: 36px;
 }
-.about-section p {
+.about-section p,
+.about-section ul {
   font-size: 14px;
   line-height: 1.8;
   color: var(--muted);
   margin-top: 12px;
+}
+.about-section ul {
+  margin-bottom: 0;
+  padding-left: 18px;
+  line-height: 1.55;
+}
+.about-section li + li {
+  margin-top: 8px;
+}
+.about-section li::marker {
+  color: var(--red);
 }
 .about-section .text-link {
   color: var(--red);

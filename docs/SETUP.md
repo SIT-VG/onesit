@@ -33,7 +33,3 @@ npx playwright test
 The private newsletter integration test is skipped by default. To run it locally, set `ONESIT_PRIVATE_MSG_DIR` to the directory containing your downloaded .msg file. The file is read directly and is not copied into the project.
 
 Set `PLAYWRIGHT_BASE_URL` when testing a preview on a different port. Transport browser tests intercept the bus API with synthetic responses; CI does not depend on live transport data.
-
-## Android later
-
-Use Capacitor with `webDir: 'dist'` after the web release is stable. Package the static files, keep external school logins in the system browser, and test the Android back button, safe-area padding and local preferences. No Android project, signing keys or APK is included in the first web release.
