@@ -7360,7 +7360,7 @@ export const clubRecords: ClubRecord[] = [
       {
         icon: "telegram",
         label: "Telegram",
-        url: "https://t.me/+u-AyJhPWs-w5NGVl"
+        url: "https://t.me/+bXvJ8hGeHRllNWM9"
       }
     ],
     activity: {
