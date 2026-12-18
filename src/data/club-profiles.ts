@@ -792,13 +792,7 @@ export const clubRecords: ClubRecord[] = [
     slug: "imeche",
     handle: "situofg.imeche.sc",
     quote: "Improving the world through Engineering",
-    links: [
-      {
-        icon: "telegram",
-        label: "Telegram",
-        url: "https://t.me/+MwgbxHEVB2s1MmE1"
-      }
-    ],
+    links: [],
     activity: {
       title: "Student project showcase",
       date: "27 November 2026",
@@ -2355,11 +2349,6 @@ export const clubRecords: ClubRecord[] = [
     quote: "Grow your Confidence with Us!",
     links: [
       {
-        icon: "telegram",
-        label: "Telegram",
-        url: "https://t.me/+tpW2YLb6ftc2NTc1"
-      },
-      {
         icon: "linktree",
         label: "Linktree",
         url: "https://linktr.ee/SIT.PublicSpeaking"
@@ -2563,11 +2552,6 @@ export const clubRecords: ClubRecord[] = [
     handle: "sit.signlanguage",
     quote: "Sign it out LOUD 📢!!",
     links: [
-      {
-        icon: "telegram",
-        label: "Telegram",
-        url: "https://t.me/+4E6ITIV1Bjo3ODA1"
-      },
       {
         icon: "linktree",
         label: "Linktree",
@@ -3054,13 +3038,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "whiskurs",
     handle: "sitwhiskurs",
-    links: [
-      {
-        icon: "telegram",
-        label: "Telegram",
-        url: "https://t.me/+Z7BDVuOHjYY2MmM1"
-      }
-    ],
+    links: [],
     activity: {
       title: "Meeting the animals",
       date: "13 December 2026",
@@ -5067,11 +5045,6 @@ export const clubRecords: ClubRecord[] = [
     handle: "sit.fye",
     links: [
       {
-        icon: "telegram",
-        label: "Telegram",
-        url: "https://t.me/+Ae6vNIbqLf0zZWI9"
-      },
-      {
         icon: "linktree",
         label: "Linktree",
         url: "https://linktr.ee/sit.fye"
@@ -6647,7 +6620,7 @@ export const clubRecords: ClubRecord[] = [
       {
         icon: "telegram",
         label: "Telegram",
-        url: "https://t.me/+7ecrpELbo_o0NTY1"
+        url: "https://t.me/+j6Rh4aSi725lZDll"
       }
     ],
     activity: {
@@ -7650,13 +7623,7 @@ export const clubRecords: ClubRecord[] = [
       },
     ],
     quote: "One Team, One Family, One SIT!",
-    links: [
-      {
-        icon: "telegram",
-        label: "Telegram",
-        url: "https://t.me/+uJDMywQMYnk2MmY1"
-      }
-    ],
+    links: [],
     activity: {
       title: "Clash of Titans",
       date: "11 November 2026",
@@ -10502,11 +10469,6 @@ export const clubRecords: ClubRecord[] = [
     slug: "chemical-engineering-smc",
     handle: "sit.ce.smc",
     links: [
-      {
-        icon: "telegram",
-        label: "Telegram",
-        url: "https://t.me/+fyQoJtbpmmQ1Nzll"
-      },
       {
         icon: "linktree",
         label: "Linktree",

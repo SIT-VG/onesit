@@ -171,7 +171,7 @@ const pilotProfiles: Profile[] = [
     quote: "Promoting IEEE’s mission through events & seminars at SIT.",
     description:
       "The student branch of the Institute of Electrical and Electronics Engineers brings students together for workshops, industry visits and talks with engineers.",
-    links: [{ icon: "telegram", label: "Telegram", url: "https://t.me/+oBAa17YpcXMzNjU1" }],
+    links: [],
     activity: {
       date: "1 July 2026",
       title: "Inside YTL PowerSeraya",

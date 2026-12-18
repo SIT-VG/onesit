@@ -235,7 +235,7 @@ test("directory search respects sports groups, handles and programme clusters", 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("IEEE profile shows its own links and individual slides from the committee post", async ({
+test("IEEE profile keeps Instagram and individual committee slides without an expired invite", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -247,11 +247,7 @@ test("IEEE profile shows its own links and individual slides from the committee 
     "href",
     "https://www.instagram.com/ieee.sit/",
   );
-  await expect(page.getByRole("link", { name: "Telegram" })).toHaveAttribute(
-    "href",
-    "https://t.me/+oBAa17YpcXMzNjU1",
-  );
-  await expect(page.locator(".tribe-links a")).toHaveText(["@ieee.sit", "Telegram"]);
+  await expect(page.locator(".tribe-links a")).toHaveText(["@ieee.sit"]);
   await page.reload();
   await expect(page.locator("#exco")).toHaveText("AY25/26 EXCO");
   await expect(page.locator("#exco + ul")).toHaveCount(1);

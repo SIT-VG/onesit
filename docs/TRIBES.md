@@ -27,7 +27,7 @@ Keep past entries to preserve the order. Run `npm run check` and deploy the edit
 The profile pictures, photographs and committee artwork in `public/tribes/` belong to their respective creators. OneSIT's MIT licence applies to the code. The three original pilot profiles are in `src/data/tribes.ts`. The other 147 are in `src/data/club-profiles.ts`. Each profile records the club handle, current links and source posts where available. Short quotations come from club bios or the cited posts. The descriptions in `src/data/tribe-pages.json` summarise the activities and serve as page descriptions.
 
 - [SIT Vanguard](https://www.instagram.com/sit.vanguard/) keeps its [Linktree](https://linktr.ee/sit.vanguard). The supplied AY26/27 programme slides describe its work. The room photo, caption and four event photos were supplied separately. Show Odyssey ’26 first, followed by New Leaders’ Briefing (NLB), SAms Orientation and PDD Opening Festival. Vanguard has no EXCO.
-- [IEEE SIT Student Branch](https://www.instagram.com/ieee.sit/) supplies the bio and [2026 introductions](https://www.instagram.com/ieee.sit/p/DTolRyxE4tO/). Link directly to Telegram because the branch's Linktree still lists the AY25/26 membership form. The industry visit was a [joint post with EPE SMC](https://www.instagram.com/sitepesmc/p/DaRe-kgE8Df/).
+- [IEEE SIT Student Branch](https://www.instagram.com/ieee.sit/) supplies the bio and [2026 introductions](https://www.instagram.com/ieee.sit/p/DTolRyxE4tO/). The industry visit was a [joint post with EPE SMC](https://www.instagram.com/sitepesmc/p/DaRe-kgE8Df/).
 - [Communication and Digital Media SMC](https://www.instagram.com/sit_cdm/) supplies the [mission statement](https://www.instagram.com/sit_cdm/p/DTugxM0k_HI/), [Day One reel](https://www.instagram.com/sit_cdm/reel/DdlaoDNTpv3/) and ten individual introductions. The profile omits the leadership form that closed in September 2026.
 
 Both committees introduced their 2026 teams in January. OneSIT groups these introductions under AY25/26 EXCO. CDM's course label identifies the programme represented by the SMC. IEEE's slides state individual courses. Each person links to their introduction. Use the first image that introduces the person. IEEE published a single carousel covering different people, so each person uses their own slide.
@@ -60,6 +60,8 @@ The SITizen Spotlight issues of 28 April, 28 September and 2 November 2026 and t
 Add a competition name, year and short team result to the club’s `achievements` in `src/data/club-profiles.ts`. Put SUniG first and group results from the same competition. Leave out individual names, the original messages and their attachments. Only credit a club when the source identifies its team or discipline.
 
 ## Updating profiles
+
+For Telegram invites, check that the preview names the intended group or channel. Treat generic invitations with no group name as expired. Retry failed requests before drawing a conclusion.
 
 1. Check the account bio, recent posts and links. Keep the dates and membership years visible. Remove closed forms and outdated links. Do not infer committee roles from event contacts.
 2. Update the directory handle and profile together. The profile handle connects the two. Use `src/data/tribe-pages.json` for the route, title and description. Match its final path segment to the profile slug. This list also supplies the router, static build, sitemap and phone checks.
