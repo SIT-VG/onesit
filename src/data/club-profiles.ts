@@ -1571,7 +1571,8 @@ export const clubRecords: ClubRecord[] = [
         people: [
           {
             name: "Darren",
-            role: "President and Founder"
+            role: "President",
+            course: "Hospitality Business"
           }
         ]
       },
@@ -1582,7 +1583,8 @@ export const clubRecords: ClubRecord[] = [
         people: [
           {
             name: "Shawn",
-            role: "Vice-President and Co-founder"
+            role: "Vice-President",
+            course: "Hospitality Business"
           }
         ]
       },
@@ -1593,7 +1595,8 @@ export const clubRecords: ClubRecord[] = [
         people: [
           {
             name: "Tyron",
-            role: "Secretary"
+            role: "Secretary",
+            course: "Electronics and Data Engineering"
           }
         ]
       },
@@ -1628,7 +1631,8 @@ export const clubRecords: ClubRecord[] = [
         people: [
           {
             name: "Aiken",
-            role: "Recruitment and Training"
+            role: "Recruitment and Training",
+            course: "Applied Artificial Intelligence"
           }
         ]
       }
