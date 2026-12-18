@@ -64,54 +64,51 @@ test("Home opens public-only feedback and suggestions appear immediately", async
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("the private link is removed from the address and only authorises this view", async ({
+test("moderation opens only public suggestions and clears the private link", async ({
   page,
 }) => {
   const token = "a".repeat(64);
   let removed = false;
   let status = "New";
+  let votes = example.votes;
   await page.route("**/api/feedback", async (route) => {
     const request = route.request();
     const input = request.postDataJSON();
     const admin = request.headers().authorization === "Bearer " + token;
-    if (input.op !== "list" || input.audience === "private") expect(admin).toBe(true);
+    if (input.op === "list") expect(input.audience).toBe("public");
+    else expect(admin).toBe(true);
     if (input.op === "delete") removed = true;
     if (input.op === "status") status = input.status;
     return route.fulfill({
       json:
         input.op === "list"
           ? {
-              entries: removed
-                ? []
-                : [
-                    {
-                      ...example,
-                      status,
-                      message:
-                        input.audience === "private" ? "Only for moderators" : example.message,
-                    },
-                  ],
+              entries: removed ? [] : [{ ...example, status, votes }],
               more: false,
             }
           : { ok: true },
     });
   });
   await page.goto("/feedback#moderate=" + token);
-  await expect(page.getByRole("button", { name: "Public suggestions" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { name: "Feedback moderation" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Public suggestions" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Public suggestions" })).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/private archive/i);
   await expect(page.locator("article")).toContainText(example.message);
-  await page.getByRole("button", { name: "Private archive" }).click();
-  await expect(page.locator("article")).toContainText("Only for moderators");
   expect(page.url()).not.toContain(token);
   expect(
     await page.evaluate(() => JSON.stringify([localStorage, sessionStorage])),
   ).not.toContain(token);
-  await page.getByRole("button", { name: "Public suggestions" }).click();
-  await expect(page.locator("article")).toContainText(example.message);
+  await expect(page.locator("article")).toContainText("2 upvotes");
+  votes = 3;
+  await page.getByRole("button", { name: "Refresh messages" }).click();
+  await expect(page.locator("article")).toContainText("3 upvotes");
   await page.getByRole("combobox").selectOption("In Progress");
   await expect(page.locator("[data-status]")).toHaveText("In Progress");
   await page.getByRole("button", { name: "Remove", exact: true }).click();
   await page.getByRole("button", { name: "Confirm removal" }).click();
   await expect(page.locator("article")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "No public suggestions yet" })).toBeVisible();
   await page.getByRole("button", { name: "Exit moderation" }).click();
   await expect(page.getByRole("button", { name: "Post publicly" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Private archive" })).toHaveCount(0);
@@ -125,7 +122,7 @@ test("an invalid link cannot open the management view", async ({ page }) => {
   await page.goto("/feedback#moderate=" + "e".repeat(64));
   await expect(page.getByRole("alert")).toContainText("Access denied");
   await expect(page.locator("main")).not.toContainText(/private|moderat/i);
-  await expect(page.locator(".fb-controls, .fb-tabs")).toHaveCount(0);
+  await expect(page.locator(".fb-controls, .fb-moderation")).toHaveCount(0);
   expect(page.url()).not.toContain("#moderate");
 });
 

@@ -8,6 +8,7 @@ import { SocialIcon } from "../components/SocialIcon";
 import { directory, directorySource } from "../data/club-directory";
 import {
   instagram,
+  introductionCards,
   profileByHandle,
   profiles,
   type ClubPost,
@@ -272,34 +273,50 @@ function Cover({ card }: { card: Introduction }) {
   );
 }
 
+function IntroductionCard({ card, inTeam }: { card: Introduction; inTeam?: boolean }) {
+  const { post, people } = card;
+  const label = inTeam ? undefined : card.label;
+  const Name = label || inTeam ? "h4" : "h3";
+  return (
+    <li class={people.length > 1 ? "tribe-team" : undefined}>
+      <a {...external} href={post}>
+        {!card.tile && <Cover card={card} />}
+        <div class="tribe-people">
+          {label && <h3>{label} <Icon name="external" /></h3>}
+          {people.map(({ name, role, course }, index) => (
+            <div key={name + role}>
+              <Name>{name} {!label && index === 0 && <Icon name="external" />}</Name>
+              <strong>{role}</strong>
+              {course && <span>{course}</span>}
+            </div>
+          ))}
+        </div>
+        <span class="sr-only">Open introduction on Instagram in a new tab</span>
+      </a>
+    </li>
+  );
+}
+
 function Committee({ posts, heading = "AY25/26 EXCO" }: { posts: Introduction[]; heading?: string }) {
   const mosaic = posts.some((post) => post.tile);
-  const grouped = posts.some(({ label, people }) => label && people.length);
+  const portraits = posts.some((post) => post.people.some((person) => person.slide));
+  const grouped = !portraits && posts.some(({ label, people }) => label && people.length);
   const roster = (
     <ul class={grouped ? "tribe-departments" : undefined}>
-      {posts.map((card) => {
-        const { image, post, people, label } = card;
-        if (mosaic && !people.length) return null;
-        return (
-          <li key={image} class={people.length > 1 ? "tribe-team" : undefined}>
-            <a {...external} href={post}>
-              {!mosaic && <Cover card={card} />}
-              <div class="tribe-people">
-                {label && <h3>{label} <Icon name="external" /></h3>}
-                {people.map(({ name, role, course }, index) => (
-                  <div key={name + role}>
-                    {label ? <h4>{name}</h4> : (
-                      <h3>{name} {index === 0 && <Icon name="external" />}</h3>
-                    )}
-                    <strong>{role}</strong>
-                    {course && <span>{course}</span>}
-                  </div>
-                ))}
-              </div>
-              <span class="sr-only">Open introduction on Instagram in a new tab</span>
-            </a>
-          </li>
-        );
+      {posts.map((source) => {
+        if (source.tile && !source.people.length) return null;
+        const cards = introductionCards(source);
+        if (portraits && source.label && source.people.length) {
+          return (
+            <li key={source.image} class="tribe-portrait-group">
+              <h3>{source.label}</h3>
+              <ul>
+                {cards.map((card) => <IntroductionCard key={card.image} card={card} inTeam />)}
+              </ul>
+            </li>
+          );
+        }
+        return cards.map((card) => <IntroductionCard key={card.image} card={card} />);
       })}
     </ul>
   );

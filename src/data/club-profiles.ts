@@ -1,6 +1,6 @@
 import type { ClubRecord } from "./tribes";
 
-// Public club pages and introduction posts, reviewed 16 December 2026.
+// Public club pages reviewed 16 December 2026. Committee photos reviewed 18 December 2026.
 export const clubRecords: ClubRecord[] = [
   {
     slug: "community-service-club",
@@ -33,16 +33,19 @@ export const clubRecords: ClubRecord[] = [
         label: "Leadership & Volunteer Management",
         people: [
           {
+            slide: 2,
             name: "Wendy",
             role: "President",
             course: "Hospitality Business"
           },
           {
+            slide: 3,
             name: "Chay Han",
             role: "Vice-President",
             course: "Information Security"
           },
           {
+            slide: 4,
             name: "Ye Zi",
             role: "Volunteer Management",
             course: "Software Engineering"
@@ -56,16 +59,19 @@ export const clubRecords: ClubRecord[] = [
         label: "Logistics, Programmes & Publicity",
         people: [
           {
+            slide: 2,
             name: "Janice",
             role: "Head of Logistics",
             course: "Pharmaceutical Engineering"
           },
           {
+            slide: 3,
             name: "Rui Qi",
             role: "Head of Programmes",
             course: "Chemical Engineering"
           },
           {
+            slide: 4,
             name: "Clioee",
             role: "Head of Publicity",
             course: "Accountancy"
@@ -186,38 +192,47 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "John",
             role: "President"
           },
           {
+            slide: 3,
             name: "Jun Hang",
             role: "Vice-President"
           },
           {
+            slide: 6,
             name: "Yee Ru",
             role: "Secretary"
           },
           {
+            slide: 4,
             name: "Ilora",
             role: "Programmes"
           },
           {
+            slide: 4,
             name: "Avril",
             role: "Programmes"
           },
           {
+            slide: 5,
             name: "Delwin",
             role: "Logistics"
           },
           {
+            slide: 5,
             name: "Xin Qi",
             role: "Logistics"
           },
           {
+            slide: 7,
             name: "Wen Xuan",
             role: "Publicity"
           },
           {
+            slide: 7,
             name: "Chloe",
             role: "Publicity"
           }
@@ -476,11 +491,13 @@ export const clubRecords: ClubRecord[] = [
         label: "Programmes",
         people: [
           {
+            slide: 2,
             name: "Anupriya Panneerselvan",
             role: "Head of Programmes",
             course: "Nursing"
           },
           {
+            slide: 3,
             name: "Wei Bin",
             role: "Head of Programmes",
             course: "Electronics and Data Engineering"
@@ -494,11 +511,13 @@ export const clubRecords: ClubRecord[] = [
         label: "Logistics",
         people: [
           {
+            slide: 3,
             name: "Sharizwan",
             role: "Head of Logistics",
             course: "Mechanical Design and Manufacturing Engineering"
           },
           {
+            slide: 2,
             name: "Yu Xuan",
             role: "Head of Logistics",
             course: "Computer Engineering"
@@ -512,11 +531,13 @@ export const clubRecords: ClubRecord[] = [
         label: "Publicity",
         people: [
           {
+            slide: 2,
             name: "Htet",
             role: "Head of Publicity",
             course: "Computer Science in Real-Time Interactive Simulation"
           },
           {
+            slide: 3,
             name: "Grace",
             role: "Head of Publicity"
           }
@@ -624,22 +645,27 @@ export const clubRecords: ClubRecord[] = [
         height: 480,
         people: [
           {
+            slide: 2,
             name: "Rithvik",
             role: "President"
           },
           {
+            slide: 3,
             name: "Ezra",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Winson",
             role: "Secretary"
           },
           {
+            slide: 5,
             name: "Isaac",
             role: "Tech Lead"
           },
           {
+            slide: 6,
             name: "Ivy",
             role: "Publicity Head"
           }
@@ -715,8 +741,8 @@ export const clubRecords: ClubRecord[] = [
         ]
       },
       {
-        post: "https://www.instagram.com/isaca.sit/p/DTaKC3xk1jV/",
-        image: "posts/DTaKC3xk1jV",
+        post: "https://www.instagram.com/isaca.sit/p/DTaI56fkzDP/",
+        image: "posts/DTaI56fkzDP",
         height: 600,
         people: [
           {
@@ -739,18 +765,22 @@ export const clubRecords: ClubRecord[] = [
         label: "Outgoing 2026 Committee",
         people: [
           {
+            slide: 2,
             name: "Ganesh",
             role: "President"
           },
           {
+            slide: 3,
             name: "Naresh",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Naveen",
             role: "Secretary"
           },
           {
+            slide: 5,
             name: "Aung",
             role: "Programmes"
           }
@@ -783,22 +813,27 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "Tanya",
             role: "President"
           },
           {
+            slide: 2,
             name: "Adam",
             role: "Vice-President"
           },
           {
+            slide: 3,
             name: "Jintao",
             role: "Secretary"
           },
           {
+            slide: 3,
             name: "Jeevan",
             role: "Events"
           },
           {
+            slide: 3,
             name: "Clarie",
             role: "Publicity"
           }
@@ -1008,26 +1043,32 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "Mildred",
             role: "President"
           },
           {
+            slide: 3,
             name: "Qijia",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Yori",
             role: "Secretary"
           },
           {
+            slide: 5,
             name: "Tzexuan",
             role: "Safety IC"
           },
           {
+            slide: 6,
             name: "Naeema",
             role: "Programmes"
           },
           {
+            slide: 7,
             name: "Zoey",
             role: "Publicity"
           }
@@ -2419,18 +2460,22 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "Jeevan",
             role: "President"
           },
           {
+            slide: 3,
             name: "Naeema",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Jernin",
             role: "Secretary"
           },
           {
+            slide: 5,
             name: "Zi Siang",
             role: "Logistics"
           }
@@ -2859,31 +2904,38 @@ export const clubRecords: ClubRecord[] = [
         label: "Executive Committee",
         people: [
           {
+            slide: 2,
             name: "Humaira",
             role: "President",
             course: "Occupational Therapy"
           },
           {
+            slide: 3,
+            slideHeight: 596,
             name: "Nur Fadhilah",
             role: "Vice-President",
             course: "Electronics and Data Engineering"
           },
           {
+            slide: 5,
             name: "Nurin Nadia",
             role: "Executive Secretary",
             course: "Occupational Therapy"
           },
           {
+            slide: 6,
             name: "Nurul Huda",
             role: "Logistics Director",
             course: "Occupational Therapy"
           },
           {
+            slide: 7,
             name: "Nurul Aida",
             role: "Programme Director",
             course: "Information Security"
           },
           {
+            slide: 4,
             name: "Mahira Nursyaza",
             role: "Creative Director",
             course: "Civil Engineering"
@@ -2897,16 +2949,19 @@ export const clubRecords: ClubRecord[] = [
         label: "Administration",
         people: [
           {
+            slide: 2,
             name: "Nashrul",
             role: "Administration",
             course: "Hospitality and Tourism Management"
           },
           {
+            slide: 3,
             name: "Shahirah",
             role: "Administration",
             course: "Digital Supply Chain"
           },
           {
+            slide: 4,
             name: "Syalinah",
             role: "Administration",
             course: "Applied Computing (Fintech)"
@@ -2920,16 +2975,19 @@ export const clubRecords: ClubRecord[] = [
         label: "Publicity",
         people: [
           {
+            slide: 2,
             name: "Ayu Nabilah",
             role: "Publicity",
             course: "Civil Engineering"
           },
           {
+            slide: 3,
             name: "Syaqira",
             role: "Publicity",
             course: "Communication and Digital Media"
           },
           {
+            slide: 4,
             name: "Queena",
             role: "Publicity",
             course: "User Experience and Game Design"
@@ -2939,20 +2997,25 @@ export const clubRecords: ClubRecord[] = [
       {
         post: "https://www.instagram.com/sit.waumcs/p/DUaaWNVDx5a/",
         image: "posts/DUaaWNVDx5a",
-        height: 598,
+        height: 596,
         label: "Programmes",
         people: [
           {
+            slide: 2,
             name: "Husni",
             role: "Programmes",
             course: "Applied Computing (Fintech)"
           },
           {
+            slide: 3,
+            slideHeight: 598,
             name: "Hannah",
             role: "Programmes",
             course: "Digital Supply Chain"
           },
           {
+            slide: 4,
+            slideHeight: 598,
             name: "Mubien",
             role: "Programmes",
             course: "Communication and Digital Media"
@@ -2966,16 +3029,20 @@ export const clubRecords: ClubRecord[] = [
         label: "Logistics",
         people: [
           {
+            slide: 2,
             name: "Insyirah",
             role: "Logistics",
             course: "Diagnostic Radiography"
           },
           {
+            slide: 3,
+            slideHeight: 596,
             name: "Rasyiqah",
             role: "Logistics",
             course: "Chemical Engineering"
           },
           {
+            slide: 4,
             name: "Adam",
             role: "Logistics",
             course: "Mechanical Engineering"
@@ -3008,6 +3075,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Hani",
             role: "President"
           }
@@ -3016,9 +3084,10 @@ export const clubRecords: ClubRecord[] = [
       {
         post: "https://www.instagram.com/sitwhiskurs/p/DTsN3d7EWmj/",
         image: "posts/DTsN3d7EWmj",
-        height: 640,
+        height: 642,
         people: [
           {
+            slide: 2,
             name: "Mathias",
             role: "Vice-President"
           }
@@ -3030,6 +3099,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Ming Xuan",
             role: "Safety IC"
           }
@@ -3041,6 +3111,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Evelyn",
             role: "Head of Publicity"
           }
@@ -3052,6 +3123,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Adeleane",
             role: "Head of Programmes"
           }
@@ -3361,26 +3433,32 @@ export const clubRecords: ClubRecord[] = [
         label: "BRIO",
         people: [
           {
+            slide: 2,
             name: "Cheryl-Ann",
             role: "President"
           },
           {
+            slide: 3,
             name: "Iaian",
             role: "Vice-President"
           },
           {
+            slide: 5,
             name: "Daniel",
             role: "Secretary"
           },
           {
+            slide: 4,
             name: "Yan Qi",
             role: "Head of Events"
           },
           {
+            slide: 6,
             name: "Hasanah",
             role: "Publicity"
           },
           {
+            slide: 7,
             name: "Dawn",
             role: "Logistics"
           }
@@ -4325,18 +4403,22 @@ export const clubRecords: ClubRecord[] = [
         label: "Pianissimo",
         people: [
           {
+            slide: 2,
             name: "Ethan",
             role: "President"
           },
           {
+            slide: 3,
             name: "Jonathan",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Austin",
             role: "Secretary"
           },
           {
+            slide: 5,
             name: "Li Kai",
             role: "Publicity"
           }
@@ -4763,26 +4845,31 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 3,
             name: "EJ",
             role: "President",
             course: "Digital Communications and Integrated Design"
           },
           {
+            slide: 4,
             name: "Ashley",
             role: "Vice-President",
             course: "Accountancy"
           },
           {
+            slide: 5,
             name: "Inez",
             role: "Secretary",
             course: "Occupational Therapy"
           },
           {
+            slide: 6,
             name: "Elden",
             role: "Head of Logistics",
             course: "Hospitality and Tourism Management"
           },
           {
+            slide: 7,
             name: "Sarah",
             role: "Head of Publicity",
             course: "Nursing (Post-Registration)"
@@ -4821,10 +4908,12 @@ export const clubRecords: ClubRecord[] = [
         label: "Producers",
         people: [
           {
+            slide: 2,
             name: "Myka",
             role: "Head Producer"
           },
           {
+            slide: 3,
             name: "Lucas",
             role: "Head Producer"
           }
@@ -4838,10 +4927,12 @@ export const clubRecords: ClubRecord[] = [
         label: "Finance",
         people: [
           {
+            slide: 2,
             name: "Lucas",
             role: "Head of Finance"
           },
           {
+            slide: 3,
             name: "Nicole Teo",
             role: "Finance Assistant"
           }
@@ -4855,10 +4946,12 @@ export const clubRecords: ClubRecord[] = [
         label: "Human Resources",
         people: [
           {
+            slide: 2,
             name: "Carisse",
             role: "Head of Human Resources"
           },
           {
+            slide: 3,
             name: "Cheralyn",
             role: "Human Resources Assistant"
           }
@@ -4872,6 +4965,7 @@ export const clubRecords: ClubRecord[] = [
         label: "Logistics",
         people: [
           {
+            slide: 2,
             name: "Mizan",
             role: "Head of Logistics"
           }
@@ -4885,22 +4979,27 @@ export const clubRecords: ClubRecord[] = [
         label: "Publicity & Marketing",
         people: [
           {
+            slide: 2,
             name: "Carey",
             role: "Head of Publicity & Marketing"
           },
           {
+            slide: 3,
             name: "Nicole Lee",
             role: "Publicity & Marketing Assistant"
           },
           {
+            slide: 4,
             name: "Queena",
             role: "Publicity & Marketing Assistant"
           },
           {
+            slide: 5,
             name: "Xing Yi",
             role: "Publicity & Marketing Assistant"
           },
           {
+            slide: 6,
             name: "Amelia",
             role: "Publicity & Marketing Assistant"
           }
@@ -4914,10 +5013,12 @@ export const clubRecords: ClubRecord[] = [
         label: "Sponsorship",
         people: [
           {
+            slide: 2,
             name: "Rian",
             role: "Head of Sponsorship"
           },
           {
+            slide: 3,
             name: "Kimiko",
             role: "Sponsorship Assistant"
           }
@@ -4931,10 +5032,12 @@ export const clubRecords: ClubRecord[] = [
         label: "Technical",
         people: [
           {
+            slide: 2,
             name: "Meng Yi",
             role: "Head of Technical"
           },
           {
+            slide: 3,
             name: "Ju",
             role: "Technical Assistant"
           }
@@ -4989,26 +5092,32 @@ export const clubRecords: ClubRecord[] = [
         label: "Helix Leadership & Programme",
         people: [
           {
+            slide: 2,
             name: "Kai",
             role: "President"
           },
           {
+            slide: 3,
             name: "Ethan",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Kan Tun",
             role: "Head of Programme"
           },
           {
+            slide: 5,
             name: "Kayla",
             role: "Programme"
           },
           {
+            slide: 6,
             name: "Lea",
             role: "Programme"
           },
           {
+            slide: 7,
             name: "Shina",
             role: "Programme"
           }
@@ -5022,22 +5131,27 @@ export const clubRecords: ClubRecord[] = [
         label: "Helix Administration & Logistics",
         people: [
           {
+            slide: 2,
             name: "Christine",
             role: "Head of Administration"
           },
           {
+            slide: 3,
             name: "Ashley",
             role: "Head of Logistics"
           },
           {
+            slide: 4,
             name: "Kar Hui",
             role: "Logistics"
           },
           {
+            slide: 5,
             name: "Kay Guan",
             role: "Logistics"
           },
           {
+            slide: 6,
             name: "Si Ying",
             role: "Logistics"
           }
@@ -5051,30 +5165,37 @@ export const clubRecords: ClubRecord[] = [
         label: "Club Fair Leadership & Programme",
         people: [
           {
+            slide: 2,
             name: "Irfan",
             role: "President"
           },
           {
+            slide: 3,
             name: "Valencia",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Dave",
             role: "Head of Programme"
           },
           {
+            slide: 5,
             name: "Bhuvana",
             role: "Assistant Head of Programme"
           },
           {
+            slide: 6,
             name: "Jing Xuan",
             role: "Programme"
           },
           {
+            slide: 7,
             name: "Jonathan",
             role: "Programme"
           },
           {
+            slide: 8,
             name: "Christina",
             role: "Programme"
           }
@@ -5088,22 +5209,27 @@ export const clubRecords: ClubRecord[] = [
         label: "Club Fair Administration & Logistics",
         people: [
           {
+            slide: 2,
             name: "Xin Tong",
             role: "Head of Administration"
           },
           {
+            slide: 3,
             name: "Jia Jing",
             role: "Head of Logistics"
           },
           {
+            slide: 4,
             name: "Gabrielle",
             role: "Logistics"
           },
           {
+            slide: 5,
             name: "Chervelle",
             role: "Logistics"
           },
           {
+            slide: 6,
             name: "Zhong Sian",
             role: "Logistics"
           }
@@ -5117,22 +5243,27 @@ export const clubRecords: ClubRecord[] = [
         label: "Day Zero Leadership & Logistics",
         people: [
           {
+            slide: 2,
             name: "Sharon",
             role: "President"
           },
           {
+            slide: 3,
             name: "Mika",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Jasmine",
             role: "Deputy Head of Logistics"
           },
           {
+            slide: 5,
             name: "Mabel",
             role: "Logistics"
           },
           {
+            slide: 6,
             name: "Leticia",
             role: "Logistics"
           }
@@ -5146,22 +5277,27 @@ export const clubRecords: ClubRecord[] = [
         label: "Day Zero Programme & Administration",
         people: [
           {
+            slide: 2,
             name: "Xin Yu",
             role: "Head of Administration"
           },
           {
+            slide: 3,
             name: "Tong Wei",
             role: "Head of Programme"
           },
           {
+            slide: 4,
             name: "Janice",
             role: "Assistant Head of Programme"
           },
           {
+            slide: 5,
             name: "Yu Chen",
             role: "Programme"
           },
           {
+            slide: 6,
             name: "Yi Xin",
             role: "Programme"
           }
@@ -5175,26 +5311,32 @@ export const clubRecords: ClubRecord[] = [
         label: "Human Resources",
         people: [
           {
+            slide: 2,
             name: "Thasneem",
             role: "Head of Human Resources"
           },
           {
+            slide: 3,
             name: "Nicholas",
             role: "Assistant Head of Human Resources"
           },
           {
+            slide: 4,
             name: "Evangeline",
             role: "Helix HR"
           },
           {
+            slide: 5,
             name: "Yu Yao",
             role: "Club Fair HR"
           },
           {
+            slide: 6,
             name: "Judith",
             role: "Day Zero HR"
           },
           {
+            slide: 7,
             name: "Jia Jia",
             role: "Day Zero HR"
           }
@@ -5208,22 +5350,27 @@ export const clubRecords: ClubRecord[] = [
         label: "Publicity & Sponsorship",
         people: [
           {
+            slide: 2,
             name: "Yee Pung",
             role: "Head of Publicity & Sponsorship"
           },
           {
+            slide: 3,
             name: "Aaron",
             role: "Assistant Head of Publicity & Sponsorship"
           },
           {
+            slide: 4,
             name: "Delya",
             role: "Subcommittee"
           },
           {
+            slide: 5,
             name: "Brian",
             role: "Subcommittee"
           },
           {
+            slide: 6,
             name: "Evelyn",
             role: "Subcommittee"
           }
@@ -5237,38 +5384,47 @@ export const clubRecords: ClubRecord[] = [
         label: "Design & Media",
         people: [
           {
+            slide: 2,
             name: "Breenise",
             role: "Head of Design & Media"
           },
           {
+            slide: 3,
             name: "Germine",
             role: "Assistant Head of Design & Media"
           },
           {
+            slide: 4,
             name: "Jia Le",
             role: "Subcommittee"
           },
           {
+            slide: 5,
             name: "Shafiqa",
             role: "Subcommittee"
           },
           {
+            slide: 6,
             name: "Alex",
             role: "Subcommittee"
           },
           {
+            slide: 7,
             name: "Sharmaine",
             role: "Subcommittee"
           },
           {
+            slide: 8,
             name: "Shayna",
             role: "Subcommittee"
           },
           {
+            slide: 9,
             name: "Elly",
             role: "Subcommittee"
           },
           {
+            slide: 10,
             name: "Charis",
             role: "Subcommittee"
           }
@@ -5308,14 +5464,20 @@ export const clubRecords: ClubRecord[] = [
         label: "Chairpersons",
         people: [
           {
+            slide: 2,
+            slideHeight: 638,
             name: "Aaron",
             role: "Chairperson"
           },
           {
+            slide: 3,
+            slideHeight: 638,
             name: "Priya",
             role: "Vice-Chairperson"
           },
           {
+            slide: 4,
+            slideHeight: 638,
             name: "Farhana",
             role: "Vice-Chairperson"
           }
@@ -5337,14 +5499,20 @@ export const clubRecords: ClubRecord[] = [
         label: "Administration",
         people: [
           {
+            slide: 2,
+            slideHeight: 638,
             name: "Farah",
             role: "Head of Administration"
           },
           {
+            slide: 3,
+            slideHeight: 638,
             name: "Melvyn",
             role: "Assistant Head of Administration"
           },
           {
+            slide: 4,
+            slideHeight: 638,
             name: "Jamie",
             role: "Assistant Head of Administration"
           }
@@ -5358,14 +5526,20 @@ export const clubRecords: ClubRecord[] = [
         label: "Logistics",
         people: [
           {
+            slide: 2,
+            slideHeight: 638,
             name: "Victor",
             role: "Head of Logistics"
           },
           {
+            slide: 3,
+            slideHeight: 638,
             name: "Eeyun",
             role: "Logistics Assistant"
           },
           {
+            slide: 4,
+            slideHeight: 638,
             name: "Kristen",
             role: "Logistics Assistant"
           }
@@ -5379,14 +5553,20 @@ export const clubRecords: ClubRecord[] = [
         label: "Programmes",
         people: [
           {
+            slide: 2,
+            slideHeight: 638,
             name: "Rachel",
             role: "Head of Programmes"
           },
           {
+            slide: 3,
+            slideHeight: 638,
             name: "Sapphire",
             role: "Assistant Head of Programmes"
           },
           {
+            slide: 4,
+            slideHeight: 638,
             name: "Hui Ting",
             role: "Assistant Head of Programmes"
           }
@@ -5400,14 +5580,20 @@ export const clubRecords: ClubRecord[] = [
         label: "Publicity",
         people: [
           {
+            slide: 2,
+            slideHeight: 638,
             name: "Lovvi",
             role: "Head of Publicity"
           },
           {
+            slide: 3,
+            slideHeight: 638,
             name: "Evangeline",
             role: "Assistant Head of Publicity"
           },
           {
+            slide: 4,
+            slideHeight: 638,
             name: "Cheryl",
             role: "Assistant Head of Publicity"
           }
@@ -5421,10 +5607,14 @@ export const clubRecords: ClubRecord[] = [
         label: "Human Resources",
         people: [
           {
+            slide: 2,
+            slideHeight: 638,
             name: "Wendy",
             role: "Head of Human Resources"
           },
           {
+            slide: 3,
+            slideHeight: 638,
             name: "Germaine",
             role: "Assistant Head of Human Resources"
           }
@@ -5438,10 +5628,14 @@ export const clubRecords: ClubRecord[] = [
         label: "Cluster Sports Managers",
         people: [
           {
+            slide: 2,
+            slideHeight: 638,
             name: "Delya",
             role: "Health and Social Sciences"
           },
           {
+            slide: 3,
+            slideHeight: 638,
             name: "Nabil",
             role: "Infocomm Technology"
           }
@@ -5455,14 +5649,20 @@ export const clubRecords: ClubRecord[] = [
         label: "Cluster Sports Managers",
         people: [
           {
+            slide: 2,
+            slideHeight: 638,
             name: "Cheryl",
             role: "Business, Communication and Design"
           },
           {
+            slide: 3,
+            slideHeight: 638,
             name: "Kai Xuan",
             role: "Food, Chemical and Biotechnology"
           },
           {
+            slide: 4,
+            slideHeight: 638,
             name: "Irham",
             role: "Engineering"
           }
@@ -5485,15 +5685,17 @@ export const clubRecords: ClubRecord[] = [
       {
         post: "https://www.instagram.com/sit.yearbook/p/DUFLCXACUzN/",
         image: "posts/DUFLCXACUzN",
-        height: 480,
+        height: 600,
         label: "President and Vice-President",
         people: [
           {
+            slide: 2,
             name: "Wei Chen",
             role: "President",
             course: "Diagnostic Radiography"
           },
           {
+            slide: 3,
             name: "Tricia",
             role: "Vice-President",
             course: "Digital Communications and Integrated Media"
@@ -5503,30 +5705,35 @@ export const clubRecords: ClubRecord[] = [
       {
         post: "https://www.instagram.com/sit.yearbook/p/DUFKea8idnt/",
         image: "posts/DUFKea8idnt",
-        height: 480,
+        height: 600,
         label: "Cluster Leads",
         people: [
           {
+            slide: 2,
             name: "Yi Xin",
             role: "BCD Cluster Lead",
             course: "Accountancy"
           },
           {
+            slide: 3,
             name: "Jet",
             role: "Engineering Cluster Lead",
             course: "Naval Architecture and Marine Engineering"
           },
           {
+            slide: 4,
             name: "Xin Ru",
             role: "FCB Cluster Lead",
             course: "Pharmaceutical Engineering"
           },
           {
+            slide: 5,
             name: "Clarice",
             role: "HSS Cluster Lead",
             course: "Speech and Language Therapy"
           },
           {
+            slide: 6,
             name: "Shivani",
             role: "ICT Cluster Lead",
             course: "Applied Computing (Fintech)"
@@ -5536,40 +5743,47 @@ export const clubRecords: ClubRecord[] = [
       {
         post: "https://www.instagram.com/sit.yearbook/p/DUFJ5WgiTgV/",
         image: "posts/DUFJ5WgiTgV",
-        height: 480,
+        height: 600,
         label: "Media & Publicity",
         people: [
           {
+            slide: 2,
             name: "Wei Qiang",
             role: "Head of Media & Publicity",
             course: "Engineering Systems"
           },
           {
+            slide: 3,
             name: "Jerlyn",
             role: "Deputy Head of Media & Publicity",
             course: "Computer Science"
           },
           {
+            slide: 4,
             name: "Andrew",
             role: "Media & Publicity",
             course: "Information Security"
           },
           {
+            slide: 5,
             name: "Esther",
             role: "Media & Publicity",
             course: "Accountancy"
           },
           {
+            slide: 6,
             name: "Cuin Sie",
             role: "Media & Publicity",
             course: "Mechanical Design and Manufacturing Engineering"
           },
           {
+            slide: 7,
             name: "Siti",
             role: "Media & Publicity",
             course: "Software Engineering"
           },
           {
+            slide: 8,
             name: "Jun Hang",
             role: "Media & Publicity",
             course: "Mechanical Engineering"
@@ -5579,30 +5793,35 @@ export const clubRecords: ClubRecord[] = [
       {
         post: "https://www.instagram.com/sit.yearbook/p/DUFJUOmCed9/",
         image: "posts/DUFJUOmCed9",
-        height: 480,
+        height: 600,
         label: "Design & Editorial",
         people: [
           {
+            slide: 2,
             name: "Xana",
             role: "Head of Design & Editorial",
             course: "Accountancy"
           },
           {
+            slide: 3,
             name: "Rachel",
             role: "Deputy Head of Design & Editorial",
             course: "Pharmaceutical Engineering"
           },
           {
+            slide: 4,
             name: "Avani",
             role: "Design & Editorial",
             course: "Information Security"
           },
           {
+            slide: 5,
             name: "Jia Xuan",
             role: "Design & Editorial",
             course: "Accountancy"
           },
           {
+            slide: 6,
             name: "Sabrina",
             role: "Design & Editorial",
             course: "Digital Communications and Integrated Media"
@@ -5630,16 +5849,19 @@ export const clubRecords: ClubRecord[] = [
         label: "Archery",
         people: [
           {
+            slide: 2,
             name: "Yinghui",
             role: "Captain",
             course: "Accountancy"
           },
           {
+            slide: 3,
             name: "Srinivas",
             role: "Vice-Captain",
             course: "Naval Architecture and Marine Engineering"
           },
           {
+            slide: 4,
             name: "Vivyan",
             role: "Vice-Captain",
             course: "Mechanical Engineering"
@@ -5667,31 +5889,37 @@ export const clubRecords: ClubRecord[] = [
         label: "Badminton Club",
         people: [
           {
+            slide: 2,
             name: "Justin",
             role: "President",
             course: "Computer Science in Real-Time Interactive Simulation"
           },
           {
+            slide: 3,
             name: "Celeste",
             role: "Vice-President",
             course: "Nursing (Post-Registration)"
           },
           {
+            slide: 4,
             name: "Kai Min",
             role: "Secretary",
             course: "Applied Computing (Fintech)"
           },
           {
+            slide: 5,
             name: "Marc",
             role: "Logistics IC",
             course: "Chemical Engineering"
           },
           {
+            slide: 6,
             name: "Lynn",
             role: "Publicity",
             course: "Occupational Therapy"
           },
           {
+            slide: 7,
             name: "Nabil",
             role: "Safety IC",
             course: "Computing Science"
@@ -5705,21 +5933,25 @@ export const clubRecords: ClubRecord[] = [
         label: "Varsity Team",
         people: [
           {
+            slide: 2,
             name: "Yu Yang",
             role: "Captain",
             course: "Physiotherapy"
           },
           {
+            slide: 3,
             name: "Sean Brian",
             role: "Vice-Captain",
             course: "Electronics and Data Engineering"
           },
           {
+            slide: 4,
             name: "Mindy",
             role: "Captain",
             course: "Engineering Systems"
           },
           {
+            slide: 5,
             name: "Wynn",
             role: "Vice-Captain",
             course: "Occupational Therapy"
@@ -6014,18 +6246,22 @@ export const clubRecords: ClubRecord[] = [
         label: "Cue Sports Club",
         people: [
           {
+            slide: 2,
             name: "Kean",
             role: "President"
           },
           {
+            slide: 3,
             name: "Clarice",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Belinda",
             role: "Secretary"
           },
           {
+            slide: 5,
             name: "Megan",
             role: "Publicity"
           }
@@ -6038,14 +6274,17 @@ export const clubRecords: ClubRecord[] = [
         label: "Varsity Team",
         people: [
           {
+            slide: 2,
             name: "Dennis",
             role: "Captain"
           },
           {
+            slide: 3,
             name: "Rowy",
             role: "Vice-Captain"
           },
           {
+            slide: 4,
             name: "Kim Yang",
             role: "Vice-Captain"
           }
@@ -6072,14 +6311,17 @@ export const clubRecords: ClubRecord[] = [
         label: "Men’s Team",
         people: [
           {
+            slide: 2,
             name: "Zhao Yong",
             role: "Captain"
           },
           {
+            slide: 3,
             name: "Zhi Xin",
             role: "Vice-Captain"
           },
           {
+            slide: 4,
             name: "Ian",
             role: "Vice-Captain"
           }
@@ -6092,14 +6334,17 @@ export const clubRecords: ClubRecord[] = [
         label: "Women’s Team",
         people: [
           {
+            slide: 2,
             name: "Serica",
             role: "Captain"
           },
           {
+            slide: 3,
             name: "Weilin",
             role: "Vice-Captain"
           },
           {
+            slide: 4,
             name: "Boey",
             role: "Vice-Captain"
           }
@@ -6335,16 +6580,19 @@ export const clubRecords: ClubRecord[] = [
         label: "Men’s Team",
         people: [
           {
+            slide: 2,
             name: "Jun Lum",
             role: "Captain",
             course: "Computing Science"
           },
           {
+            slide: 3,
             name: "Jordan",
             role: "Vice-Captain",
             course: "Accountancy"
           },
           {
+            slide: 4,
             name: "CY",
             role: "Vice-Captain",
             course: "Sustainable Built Environment"
@@ -6358,16 +6606,19 @@ export const clubRecords: ClubRecord[] = [
         label: "Women’s Team",
         people: [
           {
+            slide: 2,
             name: "Alisya",
             role: "Captain",
             course: "Occupational Therapy"
           },
           {
+            slide: 4,
             name: "Su Pyae",
             role: "Vice-Captain",
             course: "Nursing (Post-Registration)"
           },
           {
+            slide: 3,
             name: "Yu Ting",
             role: "Vice-Captain",
             course: "Digital Communications and Integrated Media"
@@ -6713,6 +6964,7 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "Haziq Danial",
             role: "Captain",
             course: "Computing Science"
@@ -6725,6 +6977,7 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "Johnathan Lim",
             role: "Vice-Captain",
             course: "Electronics and Data Engineering"
@@ -6737,6 +6990,7 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "Khairun Abdullah",
             role: "Vice-Captain",
             course: "Sustainable Built Environment"
@@ -6768,10 +7022,12 @@ export const clubRecords: ClubRecord[] = [
         label: "President and Vice-President",
         people: [
           {
+            slide: 2,
             name: "Amirul Syafiq",
             role: "President"
           },
           {
+            slide: 3,
             name: "Muhd Syafiq",
             role: "Vice-President"
           }
@@ -6784,10 +7040,12 @@ export const clubRecords: ClubRecord[] = [
         label: "Captains",
         people: [
           {
+            slide: 2,
             name: "Hazziq Mashari",
             role: "Captain"
           },
           {
+            slide: 3,
             name: "Athirah Agus",
             role: "Vice-Captain"
           }
@@ -6822,10 +7080,12 @@ export const clubRecords: ClubRecord[] = [
         label: "Publicity",
         people: [
           {
+            slide: 2,
             name: "Umairah Mohd",
             role: "Head of Publicity"
           },
           {
+            slide: 3,
             name: "Hazziq Mashari",
             role: "Assistant Head of Publicity"
           }
@@ -6965,14 +7225,17 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "Yanze",
             role: "Captain"
           },
           {
+            slide: 3,
             name: "Clarice",
             role: "Vice-Captain"
           },
           {
+            slide: 4,
             name: "Kai Hin",
             role: "Vice-Captain"
           }
@@ -7214,11 +7477,13 @@ export const clubRecords: ClubRecord[] = [
         label: "Men’s Team, APUTC 2025",
         people: [
           {
+            slide: 2,
             name: "Jake",
             role: "Captain",
             course: "Accountancy"
           },
           {
+            slide: 9,
             name: "Kai Wen",
             role: "Vice-Captain",
             course: "Applied Artificial Intelligence"
@@ -7606,31 +7871,37 @@ export const clubRecords: ClubRecord[] = [
         label: "Calisthenics",
         people: [
           {
+            slide: 2,
             name: "Kieran",
             role: "President",
             course: "Digital Supply Chain"
           },
           {
+            slide: 3,
             name: "Kai Xuan",
             role: "Vice-President",
             course: "Pharmaceutical Engineering"
           },
           {
+            slide: 4,
             name: "Kai Jie",
             role: "Secretary",
             course: "Computer Science in Real-Time Interactive Simulation"
           },
           {
+            slide: 5,
             name: "Lynn",
             role: "Logistics",
             course: "Occupational Therapy"
           },
           {
+            slide: 6,
             name: "Samantha",
             role: "Publicity",
             course: "Computer Science in Real-Time Interactive Simulation"
           },
           {
+            slide: 7,
             name: "Wei Kang",
             role: "Safety IC",
             course: "Applied Artificial Intelligence"
@@ -7815,18 +8086,22 @@ export const clubRecords: ClubRecord[] = [
         label: "2026 Committee",
         people: [
           {
+            slide: 2,
             name: "Annika",
             role: "President"
           },
           {
+            slide: 3,
             name: "Haziq",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Ivan",
             role: "Secretary"
           },
           {
+            slide: 5,
             name: "Ning Xuan",
             role: "Publicity"
           }
@@ -8219,30 +8494,37 @@ export const clubRecords: ClubRecord[] = [
         label: "Running Club",
         people: [
           {
+            slide: 2,
             name: "Russell Chan",
             role: "President"
           },
           {
+            slide: 2,
             name: "Anthony Lum",
             role: "Vice-President (Training)"
           },
           {
+            slide: 2,
             name: "Figo Tay",
             role: "Vice-President"
           },
           {
+            slide: 3,
             name: "Celena Khaw",
             role: "Secretary"
           },
           {
+            slide: 3,
             name: "Leticia Jeraled",
             role: "Logistics"
           },
           {
+            slide: 4,
             name: "Luke Chia",
             role: "Publicity"
           },
           {
+            slide: 4,
             name: "Tey Yi An",
             role: "Safety IC"
           }
@@ -8269,18 +8551,22 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "Tricia",
             role: "President"
           },
           {
+            slide: 3,
             name: "Yan Hui",
             role: "Vice-President"
           },
           {
+            slide: 4,
             name: "Hong Xiang",
             role: "Secretary"
           },
           {
+            slide: 5,
             name: "Jacqueline",
             role: "Safety and Education"
           }
@@ -8311,10 +8597,12 @@ export const clubRecords: ClubRecord[] = [
             role: "President"
           },
           {
+            slide: 2,
             name: "Ashwin",
             role: "Vice-President"
           },
           {
+            slide: 3,
             name: "Jo-Hann",
             role: "Publicity"
           }
@@ -8347,21 +8635,25 @@ export const clubRecords: ClubRecord[] = [
         label: "President and Vice-Presidents",
         people: [
           {
+            slide: 2,
             name: "Bryan",
             role: "President",
             course: "Accountancy"
           },
           {
+            slide: 3,
             name: "Jin Wen",
             role: "Vice-President (Academics)",
             course: "Accountancy"
           },
           {
+            slide: 4,
             name: "Elise",
             role: "Vice-President (Engagement & Safety)",
             course: "Accountancy"
           },
           {
+            slide: 5,
             name: "Mei Si",
             role: "Vice-President (Industry & Outreach)",
             course: "Accountancy"
@@ -8375,16 +8667,19 @@ export const clubRecords: ClubRecord[] = [
         label: "Engagement",
         people: [
           {
+            slide: 2,
             name: "Isabel",
             role: "Secretary",
             course: "Accountancy"
           },
           {
+            slide: 3,
             name: "Megan",
             role: "Logistics",
             course: "Accountancy"
           },
           {
+            slide: 4,
             name: "Ting Yi",
             role: "Publicity",
             course: "Accountancy"
@@ -8394,20 +8689,23 @@ export const clubRecords: ClubRecord[] = [
       {
         post: "https://www.instagram.com/sitacc.smc/p/DTcg0X7kfEC/",
         image: "posts/DTcg0X7kfEC",
-        height: 632,
+        height: 640,
         label: "Year Representatives",
         people: [
           {
+            slide: 4,
             name: "Matthew",
             role: "Year 1 Representative",
             course: "Accountancy"
           },
           {
+            slide: 3,
             name: "Dega",
             role: "Year 2 Representative",
             course: "Accountancy"
           },
           {
+            slide: 2,
             name: "Hasif",
             role: "Year 3 Representative",
             course: "Accountancy"
@@ -8879,31 +9177,37 @@ export const clubRecords: ClubRecord[] = [
         label: "Civil Engineering",
         people: [
           {
+            slide: 2,
             name: "Wilson",
             role: "President",
             course: "Civil Engineering"
           },
           {
+            slide: 2,
             name: "Xuan Li",
             role: "Vice-President (Safety)",
             course: "Civil Engineering"
           },
           {
+            slide: 2,
             name: "Min Htet",
             role: "Vice-President (Industry)",
             course: "Civil Engineering"
           },
           {
+            slide: 3,
             name: "Ashlyn",
             role: "Secretary",
             course: "Civil Engineering"
           },
           {
+            slide: 3,
             name: "Zane",
             role: "Publicity",
             course: "Civil Engineering"
           },
           {
+            slide: 3,
             name: "Zarli",
             role: "Logistics",
             course: "Civil Engineering"
@@ -9230,6 +9534,7 @@ export const clubRecords: ClubRecord[] = [
         height: 638,
         people: [
           {
+            slide: 2,
             name: "Lee Jing Han",
             role: "President",
             course: "Electronics and Data Engineering"
@@ -9242,6 +9547,7 @@ export const clubRecords: ClubRecord[] = [
         height: 638,
         people: [
           {
+            slide: 2,
             name: "Chorng Kuan",
             role: "Vice-President (Academics)",
             course: "Electronics and Data Engineering"
@@ -9254,6 +9560,7 @@ export const clubRecords: ClubRecord[] = [
         height: 638,
         people: [
           {
+            slide: 2,
             name: "Victor Chua",
             role: "Vice-President (Outreach)",
             course: "Electronics and Data Engineering"
@@ -9266,6 +9573,7 @@ export const clubRecords: ClubRecord[] = [
         height: 638,
         people: [
           {
+            slide: 2,
             name: "Yan Jin",
             role: "Vice-President (Engagement & Safety)",
             course: "Electronics and Data Engineering"
@@ -9279,11 +9587,13 @@ export const clubRecords: ClubRecord[] = [
         label: "Secretary & Publicity",
         people: [
           {
+            slide: 2,
             name: "Kayla",
             role: "Secretary",
             course: "Electronics and Data Engineering"
           },
           {
+            slide: 3,
             name: "Syamilah",
             role: "Publicity",
             course: "Electronics and Data Engineering"
@@ -9297,21 +9607,25 @@ export const clubRecords: ClubRecord[] = [
         label: "Year Representatives",
         people: [
           {
+            slide: 2,
             name: "Noritetsu",
             role: "Year 1 Representative",
             course: "Electronics and Data Engineering"
           },
           {
+            slide: 3,
             name: "Kenny Yew",
             role: "Year 2 Representative",
             course: "Electronics and Data Engineering"
           },
           {
+            slide: 4,
             name: "Hann Ming",
             role: "Year 3 Representative",
             course: "Electronics and Data Engineering"
           },
           {
+            slide: 5,
             name: "Lucas",
             role: "Year 4 Representative",
             course: "Electronics and Data Engineering"
@@ -9338,18 +9652,22 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "Noah",
             role: "President"
           },
           {
+            slide: 3,
             name: "Daniel",
             role: "Vice-President, Engagement and Safety"
           },
           {
+            slide: 4,
             name: "Darren",
             role: "Vice-President, Industry and Outreach"
           },
           {
+            slide: 5,
             name: "Christine",
             role: "Vice-President, Academics"
           }
@@ -9361,14 +9679,17 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 4,
             name: "Fahmy",
             role: "Secretary"
           },
           {
+            slide: 2,
             name: "Karina",
             role: "Publicity"
           },
           {
+            slide: 3,
             name: "Farah",
             role: "Logistics"
           }
@@ -9380,14 +9701,17 @@ export const clubRecords: ClubRecord[] = [
         height: 600,
         people: [
           {
+            slide: 2,
             name: "Arjun",
             role: "Year 1 Representative"
           },
           {
+            slide: 3,
             name: "Nick",
             role: "Year 2 Representative"
           },
           {
+            slide: 4,
             name: "Yuying",
             role: "Year 3 Representative"
           }
@@ -9469,36 +9793,43 @@ export const clubRecords: ClubRecord[] = [
         label: "MDME Committee",
         people: [
           {
+            slide: 2,
             name: "Aidil",
             role: "President",
             course: "Mechanical Design and Manufacturing Engineering"
           },
           {
+            slide: 3,
             name: "Ailin",
             role: "Vice-President (Engagement & Safety)",
             course: "Mechanical Design and Manufacturing Engineering"
           },
           {
+            slide: 4,
             name: "Luqman",
             role: "Vice-President (Academic)",
             course: "Mechanical Design and Manufacturing Engineering"
           },
           {
+            slide: 5,
             name: "Jiajun",
             role: "Vice-President (Industry & Outreach)",
             course: "Mechanical Design and Manufacturing Engineering"
           },
           {
+            slide: 6,
             name: "Alan",
             role: "Secretary",
             course: "Mechanical Design and Manufacturing Engineering"
           },
           {
+            slide: 7,
             name: "Xuanjia",
             role: "Logistics",
             course: "Mechanical Design and Manufacturing Engineering"
           },
           {
+            slide: 8,
             name: "Iman",
             role: "Publicity",
             course: "Mechanical Design and Manufacturing Engineering"
@@ -9533,21 +9864,25 @@ export const clubRecords: ClubRecord[] = [
         label: "President and Vice-Presidents",
         people: [
           {
+            slide: 2,
             name: "Ashvin",
             role: "President",
             course: "Mechanical Engineering (Mechatronics)"
           },
           {
+            slide: 3,
             name: "Dillon",
             role: "Vice-President (Academics)",
             course: "Mechanical Engineering (Design)"
           },
           {
+            slide: 4,
             name: "Noel",
             role: "Vice-President (Engagement & Safety)",
             course: "Mechanical Engineering"
           },
           {
+            slide: 5,
             name: "Daryl",
             role: "Vice-President (Industry & Outreach)",
             course: "Mechanical Engineering (Aerospace)"
@@ -9561,26 +9896,31 @@ export const clubRecords: ClubRecord[] = [
         label: "Secretariat, Publicity and Logistics",
         people: [
           {
+            slide: 2,
             name: "Jauza",
             role: "Secretary",
             course: "Mechanical Engineering"
           },
           {
+            slide: 3,
             name: "Nicholas",
             role: "Treasurer",
             course: "Mechanical Engineering (Design)"
           },
           {
+            slide: 4,
             name: "DiDi",
             role: "Publicity",
             course: "Mechanical Engineering (Design)"
           },
           {
+            slide: 5,
             name: "Jax",
             role: "Publicity",
             course: "Mechanical Engineering"
           },
           {
+            slide: 6,
             name: "Hui Ting",
             role: "Logistics",
             course: "Mechanical Engineering"
@@ -9594,36 +9934,43 @@ export const clubRecords: ClubRecord[] = [
         label: "Year Representatives",
         people: [
           {
+            slide: 2,
             name: "Jing Ling",
             role: "Year 1 Representative",
             course: "Mechanical Engineering"
           },
           {
+            slide: 3,
             name: "Po",
             role: "Year 1 Representative",
             course: "Mechanical Engineering"
           },
           {
+            slide: 4,
             name: "Derius",
             role: "Year 2 Representative",
             course: "Mechanical Engineering (Design)"
           },
           {
+            slide: 5,
             name: "Mith",
             role: "Year 2 Representative",
             course: "Mechanical Engineering (Aerospace)"
           },
           {
+            slide: 6,
             name: "Jaenne",
             role: "Year 2 Representative",
             course: "Mechanical Engineering (Mechatronics)"
           },
           {
+            slide: 7,
             name: "Kristine",
             role: "Year 3 Representative",
             course: "Mechanical Engineering (Mechatronics)"
           },
           {
+            slide: 8,
             name: "Ryan",
             role: "Year 3 Representative",
             course: "Mechanical Engineering (Mechatronics)"
@@ -10181,36 +10528,43 @@ export const clubRecords: ClubRecord[] = [
         label: "Committee",
         people: [
           {
+            slide: 2,
             name: "Muhammad",
             role: "President",
             course: "Chemical Engineering"
           },
           {
+            slide: 3,
             name: "Victor",
             role: "Vice-President (Academics)",
             course: "Chemical Engineering"
           },
           {
+            slide: 4,
             name: "Yan Yee",
             role: "Vice-President (Engagement & Safety)",
             course: "Chemical Engineering"
           },
           {
+            slide: 5,
             name: "Qi Jia",
             role: "Vice-President (Industry & Outreach)",
             course: "Chemical Engineering"
           },
           {
+            slide: 6,
             name: "Yee Xian",
             role: "Secretary",
             course: "Chemical Engineering"
           },
           {
+            slide: 7,
             name: "Aridhah",
             role: "Publicity & Marketing",
             course: "Chemical Engineering"
           },
           {
+            slide: 8,
             name: "Megan",
             role: "Logistics",
             course: "Chemical Engineering"
@@ -10224,26 +10578,31 @@ export const clubRecords: ClubRecord[] = [
         label: "Year Representatives",
         people: [
           {
+            slide: 3,
             name: "Hendrick",
             role: "Year 1 Representative",
             course: "Chemical Engineering"
           },
           {
+            slide: 4,
             name: "Marc",
             role: "Year 2 Representative",
             course: "Chemical Engineering"
           },
           {
+            slide: 5,
             name: "Sunan",
             role: "Year 3 Representative (Additive Manufacturing)",
             course: "Chemical Engineering"
           },
           {
+            slide: 6,
             name: "Hazim",
             role: "Year 3 Representative (Data Engineering)",
             course: "Chemical Engineering"
           },
           {
+            slide: 7,
             name: "Shenaz",
             role: "Year 4 Representative",
             course: "Chemical Engineering"
@@ -10276,16 +10635,19 @@ export const clubRecords: ClubRecord[] = [
             course: "Food Technology"
           },
           {
+            slide: 2,
             name: "Don",
             role: "Vice-President (Industry & Outreach)",
             course: "Food Technology"
           },
           {
+            slide: 3,
             name: "Sinyee",
             role: "Vice-President (Academic)",
             course: "Food Technology"
           },
           {
+            slide: 4,
             name: "Ying Wan",
             role: "Vice-President (Engagement & Safety)",
             course: "Food Technology"
@@ -10304,11 +10666,13 @@ export const clubRecords: ClubRecord[] = [
             course: "Food Technology"
           },
           {
+            slide: 2,
             name: "Kendra",
             role: "Logistics",
             course: "Food Technology"
           },
           {
+            slide: 3,
             name: "Isabel",
             role: "Publicity & Marketing",
             course: "Food Technology"
@@ -10327,21 +10691,25 @@ export const clubRecords: ClubRecord[] = [
             course: "Food Technology"
           },
           {
+            slide: 2,
             name: "Justyn",
             role: "Year 2 Representative",
             course: "Food Technology"
           },
           {
+            slide: 3,
             name: "Bernice",
             role: "Year 3 Representative (SIT)",
             course: "Food Technology"
           },
           {
+            slide: 4,
             name: "Chuan Qing",
             role: "Year 3 Representative (NZ)",
             course: "Food Technology"
           },
           {
+            slide: 5,
             name: "Joserine",
             role: "Year 4 Representative",
             course: "Food Technology"
@@ -10514,44 +10882,38 @@ export const clubRecords: ClubRecord[] = [
     },
     introductions: [
       {
-        post: "https://www.instagram.com/sitdrrt/p/DTe9RlQCfuk/",
-        image: "posts/DTe9RlQCfuk",
+        post: "https://www.instagram.com/sitdrrt/p/DTe9E0gCfyG/",
+        image: "posts/DTe9E0gCfyG",
         height: 600,
-        label: "Committee",
+        label: "Leadership and Engagements",
         people: [
           {
+            slide: 2,
             name: "Chong Lin",
             role: "President"
           },
           {
+            slide: 3,
             name: "Keira",
             role: "Vice-President, Engagements and Safety"
           },
           {
-            name: "Benita",
-            role: "Vice-President, Academics"
-          },
-          {
+            slide: 4,
             name: "Radiyah",
             role: "Vice-President, Industry and Community"
-          }
-        ]
-      },
-      {
-        post: "https://www.instagram.com/sitdrrt/p/DTe9E0gCfyG/",
-        image: "posts/DTe9E0gCfyG",
-        height: 600,
-        label: "Engagements",
-        people: [
+          },
           {
+            slide: 5,
             name: "Christel",
             role: "Secretary"
           },
           {
+            slide: 6,
             name: "Phoebe",
             role: "Head of Logistics"
           },
           {
+            slide: 7,
             name: "Zi Lin",
             role: "Head of Publicity and Radiation Therapy Representative"
           }
@@ -10564,18 +10926,27 @@ export const clubRecords: ClubRecord[] = [
         label: "Academics",
         people: [
           {
+            slide: 2,
+            name: "Benita",
+            role: "Vice-President, Academics"
+          },
+          {
+            slide: 3,
             name: "Lydia",
             role: "Year 1 Representative"
           },
           {
+            slide: 4,
             name: "Vanessa",
             role: "Year 2 Representative"
           },
           {
+            slide: 5,
             name: "Keith",
             role: "Year 3 Representative"
           },
           {
+            slide: 6,
             name: "Shaikh",
             role: "Year 4 Representative"
           }
@@ -10608,46 +10979,55 @@ export const clubRecords: ClubRecord[] = [
         label: "Dietetics and Nutrition",
         people: [
           {
+            slide: 2,
             name: "Weslie",
             role: "President",
             course: "Dietetics and Nutrition"
           },
           {
+            slide: 3,
             name: "Vernelle",
             role: "Vice-President (Academics, Industry & Outreach)",
             course: "Dietetics and Nutrition"
           },
           {
+            slide: 4,
             name: "Yankee",
             role: "Vice-President (Safety)",
             course: "Dietetics and Nutrition"
           },
           {
+            slide: 5,
             name: "Shannon",
             role: "Secretary",
             course: "Dietetics and Nutrition"
           },
           {
+            slide: 6,
             name: "Tricia",
             role: "Head of Publicity",
             course: "Dietetics and Nutrition"
           },
           {
+            slide: 7,
             name: "Jeanne",
             role: "Year 1 Representative",
             course: "Dietetics and Nutrition"
           },
           {
+            slide: 8,
             name: "Ee Jen",
             role: "Year 2 Representative",
             course: "Dietetics and Nutrition"
           },
           {
+            slide: 9,
             name: "Anna",
             role: "Year 3 Representative",
             course: "Dietetics and Nutrition"
           },
           {
+            slide: 10,
             name: "Brenna",
             role: "Year 4 Representative",
             course: "Dietetics and Nutrition"
@@ -10674,6 +11054,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Darius",
             role: "President",
             course: "Nursing"
@@ -10686,6 +11067,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Britney",
             role: "Vice-President (Pre-Registration Academics)",
             course: "Nursing"
@@ -10698,6 +11080,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Nayli",
             role: "Vice-President (Post-Registration Academics)",
             course: "Nursing"
@@ -10710,6 +11093,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Asra",
             role: "Vice-President (Engagement & Safety)",
             course: "Nursing"
@@ -10722,6 +11106,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Anjelica",
             role: "Vice-President (Engagement & Safety)",
             course: "Nursing"
@@ -10734,6 +11119,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Yvonne",
             role: "Vice-President (Industry & Outreach)",
             course: "Nursing"
@@ -10746,6 +11132,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Xiao Ci",
             role: "Secretary",
             course: "Nursing"
@@ -10758,6 +11145,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Janice",
             role: "Head of Logistics",
             course: "Nursing"
@@ -10770,6 +11158,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Jess",
             role: "Head of Publicity",
             course: "Nursing"
@@ -10782,6 +11171,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "KT",
             role: "Year 1 Representative",
             course: "Nursing (Pre-Registration)"
@@ -10794,6 +11184,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Queenie",
             role: "Year 2 Representative",
             course: "Nursing (Pre-Registration)"
@@ -10806,6 +11197,7 @@ export const clubRecords: ClubRecord[] = [
         height: 640,
         people: [
           {
+            slide: 2,
             name: "Renee",
             role: "Year 4 Representative",
             course: "Nursing"
@@ -10839,31 +11231,37 @@ export const clubRecords: ClubRecord[] = [
         label: "Engagement",
         people: [
           {
+            slide: 2,
             name: "Xin Yi",
             role: "President",
             course: "Occupational Therapy"
           },
           {
+            slide: 3,
             name: "Matthias",
             role: "Vice-President (Engagement & Safety)",
             course: "Occupational Therapy"
           },
           {
+            slide: 4,
             name: "Eunice",
             role: "Vice-President (Industry & Outreach)",
             course: "Occupational Therapy"
           },
           {
+            slide: 5,
             name: "Lareen",
             role: "Logistics",
             course: "Occupational Therapy"
           },
           {
+            slide: 6,
             name: "Faith",
             role: "Secretary",
             course: "Occupational Therapy"
           },
           {
+            slide: 7,
             name: "Trina",
             role: "Publicity",
             course: "Occupational Therapy"
@@ -10877,41 +11275,49 @@ export const clubRecords: ClubRecord[] = [
         label: "Academics",
         people: [
           {
+            slide: 2,
             name: "Yu Min",
             role: "Vice-President (Academics)",
             course: "Occupational Therapy"
           },
           {
+            slide: 3,
             name: "Tze Jo",
             role: "Year 2 Representative",
             course: "Occupational Therapy"
           },
           {
+            slide: 3,
             name: "Xin Ying",
             role: "Year 2 Representative",
             course: "Occupational Therapy"
           },
           {
+            slide: 3,
             name: "Zayne",
             role: "Year 2 Representative",
             course: "Occupational Therapy"
           },
           {
+            slide: 4,
             name: "Kelly",
             role: "Year 3 Representative",
             course: "Occupational Therapy"
           },
           {
+            slide: 4,
             name: "Brosnan",
             role: "Year 3 Representative",
             course: "Occupational Therapy"
           },
           {
+            slide: 5,
             name: "Richmond",
             role: "Year 4 Representative",
             course: "Occupational Therapy"
           },
           {
+            slide: 5,
             name: "Caren",
             role: "Year 4 Representative",
             course: "Occupational Therapy"
@@ -11071,51 +11477,61 @@ export const clubRecords: ClubRecord[] = [
         label: "Speech and Language Therapy",
         people: [
           {
+            slide: 2,
             name: "Jovielle",
             role: "President",
             course: "Speech and Language Therapy"
           },
           {
+            slide: 3,
             name: "Angel",
             role: "Vice-President (Academics)",
             course: "Speech and Language Therapy"
           },
           {
+            slide: 4,
             name: "Carisse",
             role: "Vice-President (Engagement & Safety)",
             course: "Speech and Language Therapy"
           },
           {
+            slide: 5,
             name: "Chloe",
             role: "Vice-President (Industry & Outreach)",
             course: "Speech and Language Therapy"
           },
           {
+            slide: 6,
             name: "Arshiya",
             role: "Secretary",
             course: "Speech and Language Therapy"
           },
           {
+            slide: 7,
             name: "Clarice",
             role: "Publicity & Marketing",
             course: "Speech and Language Therapy"
           },
           {
+            slide: 9,
             name: "Gabrielle",
             role: "Year 1 Representative",
             course: "Speech and Language Therapy"
           },
           {
+            slide: 10,
             name: "Isabelle",
             role: "Year 2 Representative",
             course: "Speech and Language Therapy"
           },
           {
+            slide: 11,
             name: "Hui Ping",
             role: "Year 3 Representative",
             course: "Speech and Language Therapy"
           },
           {
+            slide: 12,
             name: "En Qi",
             role: "Year 4 Representative",
             course: "Speech and Language Therapy"
@@ -11544,14 +11960,17 @@ export const clubRecords: ClubRecord[] = [
             role: "Secretary"
           },
           {
+            slide: 2,
             name: "Zhi Hao",
             role: "Vice-President, Engagement and Safety"
           },
           {
+            slide: 2,
             name: "Timothy",
             role: "Vice-President, Academics"
           },
           {
+            slide: 2,
             name: "Macarius",
             role: "Vice-President, Industry and Outreach"
           }
@@ -11571,14 +11990,17 @@ export const clubRecords: ClubRecord[] = [
             role: "Publicity"
           },
           {
+            slide: 2,
             name: "Chloe",
             role: "Year 1 Representative"
           },
           {
+            slide: 2,
             name: "Danish",
             role: "Year 2 Representative"
           },
           {
+            slide: 2,
             name: "Howard",
             role: "Year 3 Representative"
           }
@@ -11718,11 +12140,13 @@ export const clubRecords: ClubRecord[] = [
             course: "Information and Communications Technology"
           },
           {
+            slide: 2,
             name: "Justin",
             role: "Vice-President (Academics)",
             course: "ICT (Information Security)"
           },
           {
+            slide: 3,
             name: "Tze Han",
             role: "Vice-President (Academics)",
             course: "ICT (Software Engineering)"
@@ -11741,6 +12165,7 @@ export const clubRecords: ClubRecord[] = [
             course: "Information and Communications Technology"
           },
           {
+            slide: 2,
             name: "Nicholas",
             role: "Vice-President (Engagement & Safety)",
             course: "Information and Communications Technology"
@@ -11807,6 +12232,7 @@ export const clubRecords: ClubRecord[] = [
             course: "ICT (Information Security)"
           },
           {
+            slide: 2,
             name: "Raynard",
             role: "Year 2 Representative",
             course: "ICT (Software Engineering)"
@@ -11825,6 +12251,7 @@ export const clubRecords: ClubRecord[] = [
             course: "ICT (Information Security)"
           },
           {
+            slide: 2,
             name: "Zhuo En",
             role: "Year 3 Representative",
             course: "ICT (Software Engineering)"

@@ -397,7 +397,7 @@
   border-top: 1px solid var(--line);
   padding-top: 26px;
 }
-.tribe-exco li:only-child {
+.tribe-exco li:only-child:not(.tribe-portrait-group) {
   grid-column: 1 / -1;
   max-width: 270px;
 }
@@ -418,15 +418,32 @@
 .tribe-exco a {
   display: block;
 }
-.tribe-exco h3 {
+.tribe-exco h3,
+.tribe-exco h4 {
   margin: 12px 0 5px;
   display: flex;
   justify-content: space-between;
   gap: 5px;
 }
-.tribe-exco h3 svg {
+.tribe-portrait-group {
+  grid-column: 1 / -1;
+}
+.tribe-portrait-group > h3 {
+  margin: 0;
+}
+.tribe-portrait-group > ul {
+  margin-top: 12px;
+}
+.tribe-portrait-group h4 {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.tribe-exco h3 svg,
+.tribe-exco h4 svg {
   color: var(--muted);
   width: 13px;
+  flex-shrink: 0;
 }
 .tribe-exco strong,
 .tribe-exco span:not(.sr-only) {
@@ -466,7 +483,7 @@
   border-top: 1px solid var(--line);
   padding-top: 18px;
 }
-.tribe-projects .tribe-departments {
+.tribe-projects > ul {
   margin-top: 0;
 }
 .tribe-departments .tribe-people {
@@ -535,7 +552,8 @@
   }
 }
 @container (min-width: 1020px) {
-  .tribe-exco ul:not(.tribe-departments):has(> li:nth-child(6):last-child) {
+  .tribe-exco > ul:not(.tribe-departments):has(> li:nth-child(6):last-child),
+  .tribe-exco > ul > .tribe-portrait-group > ul:has(> li:nth-child(6):last-child) {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
@@ -543,6 +561,9 @@
   .tribe-projects {
     grid-template-columns: min(34%, 390px) minmax(0, 1fr);
     gap: 36px;
+  }
+  .tribe-projects .tribe-portrait-group > ul {
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
   }
   @media (min-height: 600px) {
     .tribe-mosaic {
@@ -573,7 +594,7 @@
   .tribe-list a:hover {
     color: var(--red);
   }
-  .tribe-exco a:hover h3,
+  .tribe-exco a:hover :is(h3, h4),
   .tribe-photos a:hover figcaption,
   .tribe-activity .text-link:hover {
     text-decoration: underline;
@@ -730,7 +751,7 @@
   .tribe-exco h3 {
     font-size: 14px;
   }
-  .tribe-exco h3 svg {
+  .tribe-exco :is(h3, h4) svg {
     display: none;
   }
 }

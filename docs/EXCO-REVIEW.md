@@ -1,6 +1,10 @@
 # Find Your Tribe | EXCO coverage
 
-Reviewed on 16 December 2026. Of 150 profiles, 135 show committee introductions and three show team captains only. Eleven clubs have no confirmed EXCO information for this edition. SIT Vanguard has no EXCO.
+Reviewed on 18 December 2026. Of 150 profiles, 135 show committee introductions and three show team captains only. Eleven clubs have no confirmed EXCO information for this edition. SIT Vanguard has no EXCO.
+
+## Individual photos
+
+Use the [portrait and slide instructions](TRIBES.md#profile-and-image-sources) when adding a new committee. A post can contain both solo and shared introductions. Project Inclusgive, for example, introduces [the president](https://www.instagram.com/sit.projectinclusgive/p/DTaNwZECece/?img_index=2) individually and [the programmes team](https://www.instagram.com/sit.projectinclusgive/p/DTaNwZECece/?img_index=4) together.
 
 ## Cyberh4ts
 

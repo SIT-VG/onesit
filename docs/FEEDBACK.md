@@ -4,7 +4,7 @@ Students use [onesit.app/feedback](https://onesit.app/feedback). Share that addr
 
 - New feedback is public only. The API rejects private or unspecified audiences, including submissions from older pages. Private messages sent before the switch remain in a restricted archive and cannot be published.
 - Public suggestions appear as soon as the database accepts them. Refresh the list to see new posts. Each browser can upvote a suggestion and undo its vote.
-- Moderators use a private link. The link opens the live feedback page and shows the public board first. The server checks the key before showing controls for status changes, removal and the private archive. Open the link again to resume after exiting or refreshing. Anyone who has it can moderate, so keep it in a private location. Never put it in commits, issues or shared screenshots.
+- The moderation page only requests public suggestions. The server checks the key in the private link before showing controls for status changes and removal. Open the link again to resume after exiting or reloading the page. Anyone who has it can moderate, so keep it in a private location. Never put it in commits, issues or shared screenshots.
 - Only the moderator view shows statuses. They are New, Under Review, In Progress and Resolved. Removing an entry also removes its votes. Changing a status does not remove the entry.
 
 ## Contributing

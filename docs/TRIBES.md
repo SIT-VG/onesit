@@ -10,7 +10,7 @@ Reviewed on 16 December 2026. OneSIT has 150 profiles across 163 listings. The d
 
 SIT Vanguard always appears first. The second card rotates through varsity teams, sports clubs and performing arts groups. The third rotates through all remaining profiles. Shared sports accounts get one turn. Each group completes its own rotation before repeating.
 
-The cards change every Monday at midnight in Singapore. The browser calculates the same order for everyone from the profile slugs and the week beginning 14 December 2026. The regular rotation needs no weekly deployment.
+The cards change every Monday at midnight in Singapore. For 14 to 20 December 2026, IEEE SIT Student Branch and Communication and Digital Media SMC join Vanguard. The regular rotation starts on 21 December and needs no weekly deployment.
 
 For recruitment, a performance or a competition result, add a Monday to [featured-weeks.ts](../src/data/featured-weeks.ts). For example, this entry would feature Netball and IEEE for the week of 4 January 2027.
 
@@ -18,7 +18,9 @@ For recruitment, a performance or a competition result, add a Monday to [feature
 "2027-01-04": { sportsOrArts: "netball", other: "ieee" },
 ```
 
-Use the last part of each club's profile URL. Omit either slot to keep its usual rotation. A manual pick moves to the back of its group, so the displaced club gets the next available week. Keep past entries to preserve the order. Run `npm run check` and deploy the edit before the chosen Monday. The tests check each date and club category.
+Use the last part of each club's profile URL. Omit either slot to keep its usual rotation. To feature two clubs from the same group, use `pair` in display order as in the 14 December entry. Both move to the back of their group and the other group pauses for that week. Vanguard always keeps the first card.
+
+Keep past entries to preserve the order. Run `npm run check` and deploy the edit before the chosen Monday. The tests check each date and the selected clubs.
 
 ## Profile and image sources
 
@@ -28,7 +30,7 @@ The profile pictures, photographs and committee artwork in `public/tribes/` belo
 - [IEEE SIT Student Branch](https://www.instagram.com/ieee.sit/) supplies the bio and [2026 introductions](https://www.instagram.com/ieee.sit/p/DTolRyxE4tO/). Link directly to Telegram because the branch's Linktree still lists the AY25/26 membership form. The industry visit was a [joint post with EPE SMC](https://www.instagram.com/sitepesmc/p/DaRe-kgE8Df/).
 - [Communication and Digital Media SMC](https://www.instagram.com/sit_cdm/) supplies the [mission statement](https://www.instagram.com/sit_cdm/p/DTugxM0k_HI/), [Day One reel](https://www.instagram.com/sit_cdm/reel/DdlaoDNTpv3/) and ten individual introductions. The profile omits the leadership form that closed in September 2026.
 
-Both committees introduced their 2026 teams in January. OneSIT groups these introductions under AY25/26 EXCO. CDM's course label identifies the programme represented by the SMC. IEEE's slides state individual courses. Each person links to their introduction. Use the first image for an individual post. IEEE published a single carousel covering different people, so each person uses their own slide.
+Both committees introduced their 2026 teams in January. OneSIT groups these introductions under AY25/26 EXCO. CDM's course label identifies the programme represented by the SMC. IEEE's slides state individual courses. Each person links to their introduction. Use the first image that introduces the person. IEEE published a single carousel covering different people, so each person uses their own slide.
 
 ## Other profiles
 
@@ -43,7 +45,11 @@ The [Cyberh4ts introduction](https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7Er
 
 The HTM SMC portraits come from the individual slides in the 27 February 2026 posts for [the president and vice-presidents](https://www.instagram.com/sithtmsmc/p/DVPxteNCWT4/?img_index=2), [committee officers](https://www.instagram.com/sithtmsmc/p/DVPycrmCb_H/?img_index=2) and [year representatives](https://www.instagram.com/sithtmsmc/p/DVPyCeeiZW3/?img_index=2). List [Michelle Tan’s two roles](https://www.instagram.com/sithtmsmc/p/Dbpe-rEpVSa/) together under her [Academic Vice-President portrait](https://www.instagram.com/sithtmsmc/p/DVPxteNCWT4/?img_index=4).
 
-Check all slides and neighbouring posts in the series. Keep each person's name, role and any stated course under the original post cover. Leave out names that appear only as social handles. Distinguish subcommittee members from heads and deputies. The SITizen Yearbook posts use Instagram's square cover previews and link to the full introductions.
+Check all slides and neighbouring posts in the series. Match each portrait by the printed name and role. The slide order can differ from the roster. Keep any stated course with the member. Leave out names that appear only as social handles. Distinguish subcommittee members from heads and deputies.
+
+For an introduction carousel, use the original post URL and `posts/<post ID>` as the image base. Set each person's `slide` to the Instagram slide number and save the full image as `<post ID>-<slide>.webp`. Omit `slide` for the cover. Only keep the cover file if someone uses it or it forms part of a nine-post picture. Use `slideHeight` when a slide differs from the recorded height. People with the same slide share one card.
+
+Badminton lists the [club committee](https://www.instagram.com/sitshuttlers/p/DTHuHCHgJLd/) and [varsity captains](https://www.instagram.com/sitshuttlers/p/DTHuICDgIEb/) separately. The club portraits start with Justin on slide 2. The varsity portraits start with Yu Yang on slide 2.
 
 [Arts Festival](https://www.instagram.com/artsfest.sit/), [First Year Experience](https://www.instagram.com/sit.fye/) and [Inter-Cluster Games](https://www.instagram.com/sit_icg/) each published nine covers that form a single picture. Keep the teams in reading order and number their `tile` positions from 1 to 9 across the original grid. A cover without names can still link to the group post in the picture.
 

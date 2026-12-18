@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { expect, it } from "vitest";
 import { directory } from "../src/data/club-directory";
-import { profiles, profileByHandle } from "../src/data/tribes";
+import { introductionCards, profiles, profileByHandle } from "../src/data/tribes";
 import { tribeRoutes, pageMeta } from "../src/data/site";
 
 it("matches each profile to its directory entry, page title and local pictures", () => {
@@ -28,7 +28,10 @@ it("matches each profile to its directory entry, page title and local pictures",
           ]
         : [
             ...(profile.activity?.image ? [profile.activity.image] : []),
-            ...(profile.introductions || []).map((card) => card.image),
+            ...(profile.introductions || []).flatMap((source) => [
+              ...(source.tile ? [source.image] : []),
+              ...introductionCards(source).map((card) => card.image),
+            ]),
           ];
     const files = photos.map((photo) => photo + ".webp");
     if (!profile.initials) files.push(profile.slug + ".jpg");
@@ -87,7 +90,7 @@ it("keeps unique Instagram handles within each type and secure source links", ()
   }
 });
 
-it("keeps group introductions together and preserves each project's nine cover positions", () => {
+it("links each portrait to its slide and preserves each project's nine cover positions", () => {
   for (const profile of profiles) {
     if (!("introductions" in profile) || !profile.introductions) continue;
     const cards = profile.introductions;
@@ -95,12 +98,40 @@ it("keeps group introductions together and preserves each project's nine cover p
       people.map(({ name, role }) => [name.trim(), role.trim()].join("|")),
     );
     expect(new Set(roles).size, profile.name).toBe(roles.length);
+    for (const source of cards) {
+      const slides = introductionCards(source);
+      expect(slides.flatMap((card) => card.people)).toEqual(source.people);
+      expect(new Set(slides.map((card) => card.image)).size).toBe(slides.length);
+      for (const card of slides) {
+        const index = card.people[0]?.slide;
+        if (!index) continue;
+        expect(index).toBeGreaterThan(1);
+        expect(card.image).toBe(source.image + "-" + index);
+        expect(new URL(card.post).searchParams.get("img_index")).toBe(String(index));
+        for (const person of card.people) {
+          expect(person.slide).toBe(index);
+          expect(card.height).toBe(person.slideHeight ?? source.height);
+        }
+      }
+    }
     if (cards.some(({ tile }) => tile)) {
       expect(cards.map(({ tile }) => tile).sort()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
       expect(cards.every(({ label }) => label)).toBe(true);
       expect(new Set(cards.map(({ post }) => post)).size).toBe(9);
     }
   }
+});
+
+it("matches reordered slides by name and keeps shared pictures together", () => {
+  const handball = roster("sithandball");
+  expect(handball.find((member) => member.name === "Su Pyae")?.slide).toBe(4);
+  expect(handball.find((member) => member.name === "Yu Ting")?.slide).toBe(3);
+  const club = profileByHandle.get("sit.projectinclusgive");
+  if (!club || !("introductions" in club)) throw new Error("Missing Project Inclusgive");
+  const cards = club.introductions?.flatMap(introductionCards);
+  expect(cards).toHaveLength(6);
+  expect(cards?.find((card) => card.post.endsWith("?img_index=4"))?.people.map((p) => p.name))
+    .toEqual(["Ilora", "Avril"]);
 });
 
 function roster(handle: string) {

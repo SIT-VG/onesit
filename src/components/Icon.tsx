@@ -10,7 +10,6 @@ const paths: Record<string, string> = {
   more: "M5 5h14M5 12h14M5 19h14",
   arrow: "M5 12h14m-5-5 5 5-5 5",
   feedback: "M20 15a3 3 0 0 1-3 3h-6l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM7 8h8m-8 4h5",
-  lock: "M7 10V7a5 5 0 1 1 10 0v3M5 10h14v11H5zM12 14v3",
   upvote: "m5 13 7-7 7 7m-7-7v14",
   external:
     "M14 3h7v7m0-7L10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5",

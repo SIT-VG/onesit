@@ -52,15 +52,6 @@
   padding: 0;
   margin: 18px 0 0;
 }
-.fb-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 4px;
-  border-radius: 12px;
-  background: #efedf0;
-  gap: 4px;
-}
-.fb-switch button,
 .fb-reload {
   display: flex;
   align-items: center;
@@ -72,11 +63,6 @@
   font-weight: 600;
   border-radius: 9px;
   background: transparent;
-}
-.fb-switch button[aria-pressed="true"] {
-  background: white;
-  color: #af1b2c;
-  box-shadow: 0 1px 3px #22182216;
 }
 .fb-hint,
 .fb-empty p {
@@ -224,10 +210,6 @@
 .fb-controls > span {
   flex-basis: 100%;
 }
-.fb-tabs {
-  max-width: 450px;
-  margin-bottom: 20px;
-}
 .fb-moderation {
   max-width: 780px;
 }
@@ -260,8 +242,5 @@
 @container (max-width:345px) {
   .fb-entry [data-status] {
     margin-left: 0;
-  }
-  .fb-switch button {
-    font-size: 13px;
   }
 }

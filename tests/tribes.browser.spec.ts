@@ -4,8 +4,8 @@ const directory = "/find-your-tribe";
 
 test("weekly cards switch together at Singapore midnight and survive a reload", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
-  await page.clock.install({ time: new Date("2027-01-03T23:58:00+08:00") });
-  await page.clock.pauseAt(new Date("2027-01-03T23:59:59+08:00"));
+  await page.clock.install({ time: new Date("2026-12-20T23:58:00+08:00") });
+  await page.clock.pauseAt(new Date("2026-12-20T23:59:59+08:00"));
   await page.goto(directory);
   const section = page.getByRole("region", { name: "Featured This Week" });
   const links = section.locator(".tribe-open");
@@ -17,11 +17,17 @@ test("weekly cards switch together at Singapore midnight and survive a reload", 
       account: card.querySelector(".tribe-logo")?.getAttribute("href"),
     })),
   );
-  await expect(page.locator("#profiles")).toHaveAttribute("data-week", "2026-12-28");
+  await expect(page.locator("#profiles")).toHaveAttribute("data-week", "2026-12-14");
   await expect(links).toHaveCount(3);
   const before = await cards();
+  expect(before.map((card) => card.path)).toEqual([
+    directory + "/vanguard", directory + "/ieee", directory + "/cdm",
+  ]);
+  expect(before.map((card) => card.title)).toEqual([
+    "SIT Vanguard", "IEEE SIT Student Branch", "Communication and Digital Media SMC",
+  ]);
   await page.clock.fastForward(1000);
-  await expect(page.locator("#profiles")).toHaveAttribute("data-week", "2027-01-04");
+  await expect(page.locator("#profiles")).toHaveAttribute("data-week", "2026-12-21");
   const after = await cards();
   expect(after[0]).toEqual(before[0]);
   expect(after[0].path).toBe(directory + "/vanguard");
@@ -31,7 +37,7 @@ test("weekly cards switch together at Singapore midnight and survive a reload", 
     expect(after[i].image).toBe("/tribes/" + after[i].path?.split("/").pop() + ".jpg");
   }
   await page.reload();
-  await expect(page.locator("#profiles")).toHaveAttribute("data-week", "2027-01-04");
+  await expect(page.locator("#profiles")).toHaveAttribute("data-week", "2026-12-21");
   expect(await cards()).toEqual(after);
   await page.clock.resume();
   await links.nth(1).click();
@@ -280,9 +286,42 @@ test("all listings link to local profiles and shared teams keep both categories"
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("shared committee covers and the correct term for Dikir Barat", async ({ page }) => {
+test("Badminton shows separate club and varsity portraits with direct slide links", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto(directory + "/badminton");
+  const groups = page.locator(".tribe-portrait-group");
+  await expect(groups.locator("h3")).toHaveText(["Badminton Club", "Varsity Team"]);
+  for (const [team, post, names] of [
+    [0, "DTHuHCHgJLd", ["Justin", "Celeste", "Kai Min", "Marc", "Lynn", "Nabil"]],
+    [1, "DTHuICDgIEb", ["Yu Yang", "Sean Brian", "Mindy", "Wynn"]],
+  ] as const) {
+    const cards = groups.nth(team).locator("a");
+    await expect(cards.locator("h4")).toHaveText([...names]);
+    for (const [i, name] of names.entries()) {
+      const link = cards.nth(i);
+      await expect(link).toHaveAttribute("href", `https://www.instagram.com/sitshuttlers/p/${post}/?img_index=${i + 2}`);
+      const photo = link.locator("img");
+      await expect(photo).toHaveAttribute("src", `/tribes/posts/${post}-${i + 2}.webp`);
+      await photo.scrollIntoViewIfNeeded();
+      await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth), { message: name }).toBe(480);
+    }
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("project artwork links to the original covers and individual cards link to slides", async ({ page }) => {
+  await page.goto(directory + "/first-year-experience");
+  const team = page.locator(".tribe-exco");
+  await expect(team.locator(".tribe-mosaic img")).toHaveCount(9);
+  await expect(team.locator(".tribe-portrait-group img")).toHaveCount(53);
+  const intro = "https://www.instagram.com/sit.fye/p/Daj8XA-E6az/";
+  await expect(team.locator(`.tribe-mosaic a[href="${intro}"] img`)).toHaveAttribute("src", "/tribes/posts/Daj8XA-E6az.webp");
+  await expect(team.getByRole("link", { name: /Bhuvana/ })).toHaveAttribute("href", intro + "?img_index=5");
+});
+
+test("Reading Club portraits and the correct term for Dikir Barat", async ({ page }) => {
   await page.goto(directory + "/reading");
-  await expect(page.locator(".tribe-exco img")).toHaveCount(1);
+  await expect(page.locator(".tribe-exco img")).toHaveCount(4);
   await expect(page.locator(".tribe-exco h3")).toHaveText(["Jeevan", "Naeema", "Jernin", "Zi Siang"]);
   await page.goto(directory + "/dikir-barat");
   await expect(page.locator(".tribe-links a")).toHaveText(["@sitdikirbarat", "Telegram", "Linktree", "Registration form"]);
@@ -296,7 +335,7 @@ test("the two engineering committees keep their own officers, logos and sources"
   await page.goto(directory + "/mechanical-engineering-smc");
   await expect(page.locator(".tribe-logo")).toHaveAttribute("href", "https://www.instagram.com/sit.uofg.mec/");
   await expect(page.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/company/sitmecsmc");
-  await expect(page.locator(".tribe-exco img")).toHaveCount(3);
+  await expect(page.locator(".tribe-exco img")).toHaveCount(16);
   await expect(page.locator(".tribe-exco h4")).toHaveCount(16);
   await expect(page.locator(".tribe-exco h4").first()).toHaveText("Ashvin");
   await page.goto(directory + "/infrastructure-system-engineering-smc");
@@ -343,8 +382,12 @@ test("Cyberh4ts uses the standard AY25/26 heading and keeps all five officers", 
   await page.goto(directory + "/cyberh4ts");
   await expect(page.locator("#exco")).toHaveText("AY25/26 EXCO");
   const team = page.locator(".tribe-exco");
-  await expect(team.locator("a")).toHaveAttribute("href", "https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/");
-  await expect(team.locator("img")).toHaveAttribute("src", "/tribes/posts/DTRVKz7ErXH.webp");
+  await expect(team.locator("img")).toHaveCount(5);
+  for (let slide = 2; slide <= 6; slide++) {
+    const link = team.locator("a").nth(slide - 2);
+    await expect(link).toHaveAttribute("href", `https://www.instagram.com/sit.cyberh4ts/p/DTRVKz7ErXH/?img_index=${slide}`);
+    await expect(link.locator("img")).toHaveAttribute("src", `/tribes/posts/DTRVKz7ErXH-${slide}.webp`);
+  }
   await expect(team.locator("h3")).toHaveText(["Rithvik", "Ezra", "Winson", "Isaac", "Ivy"]);
   await expect(team.locator("strong")).toHaveText([
     "President", "Vice-President", "Secretary", "Tech Lead", "Publicity Head",

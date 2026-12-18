@@ -4,7 +4,6 @@ import options from "../data/feedback.json";
 import { site } from "../data/site";
 import "./feedback.css";
 
-type Audience = "private" | "public";
 type Entry = {
   id: string;
   message: string;
@@ -272,12 +271,10 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 
 function Board({
   token,
-  audience,
   onVerified,
   onPreview,
 }: {
   token: string;
-  audience: Audience;
   onVerified: (verified: boolean) => void;
   onPreview: (preview: boolean) => void;
 }) {
@@ -287,13 +284,12 @@ function Board({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(true);
   const heading = useRef<HTMLHeadingElement>(null);
-  const privateView = audience === "private";
   const refresh = () => setUpdate((v) => v + 1);
   useEffect(() => {
     let current = true;
     setBusy(true);
     setError("");
-    send<Page>({ op: "list", audience, offset }, token)
+    send<Page>({ op: "list", audience: "public", offset }, token)
       .then((data) => {
         if (!current) return;
         // A signed list request only succeeds after the server validates the link.
@@ -314,7 +310,7 @@ function Board({
     return () => {
       current = false;
     };
-  }, [token, audience, offset, update, onVerified, onPreview]);
+  }, [token, offset, update, onVerified, onPreview]);
 
   function move(next: number) {
     setOffset(next);
@@ -324,7 +320,7 @@ function Board({
     <section class="fb-board" aria-labelledby="fb-board-title">
       <div class="fb-heading">
         <h2 id="fb-board-title" tabIndex={-1} ref={heading}>
-          {privateView ? "Private archive" : "Public suggestions"}
+          Public suggestions
         </h2>
         <button
           class="fb-reload"
@@ -339,13 +335,9 @@ function Board({
       {!page && busy && <p role="status">Loading messages…</p>}
       {page && !page.entries.length && (
         <div class="fb-empty">
-          <Icon name={privateView ? "lock" : "feedback"} width="34" height="34" />
-          <h3>{privateView ? "No archived messages" : "No public suggestions yet"}</h3>
-          <p>
-            {privateView
-              ? "Only earlier private messages are kept here."
-              : "Be the first to suggest a change."}
-          </p>
+          <Icon name="feedback" width="34" height="34" />
+          <h3>No public suggestions yet</h3>
+          {!token && <p>Be the first to suggest a change.</p>}
         </div>
       )}
       {page?.entries.map((item) => (
@@ -360,11 +352,9 @@ function Board({
           <p>{item.message}</p>
           {token ? (
             <>
-              {!privateView && (
-                <small>
-                  {item.votes} {item.votes === 1 ? "upvote" : "upvotes"}
-                </small>
-              )}
+              <small>
+                {item.votes} {item.votes === 1 ? "upvote" : "upvotes"}
+              </small>
               <Controls item={item} token={token} reload={refresh} />
             </>
           ) : (
@@ -399,7 +389,6 @@ export default function Feedback() {
   const [token, setToken] = useState("");
   const [verified, setVerified] = useState(false);
   const managing = Boolean(token && verified);
-  const [audience, setAudience] = useState<Audience>("public");
   const [revision, setRevision] = useState(0);
   useEffect(() => {
     const hash = window.location.hash;
@@ -429,7 +418,6 @@ export default function Feedback() {
           <button
             class="button button-outline"
             onClick={() => {
-              setAudience("public");
               setToken("");
               setVerified(false);
             }}
@@ -438,19 +426,6 @@ export default function Feedback() {
           </button>
         )}
       </header>
-      {managing && (
-        <div class="fb-switch fb-tabs">
-          {(["public", "private"] as const).map((value) => (
-            <button
-              key={value}
-              aria-pressed={audience === value}
-              onClick={() => setAudience(value)}
-            >
-              {value === "private" ? "Private archive" : "Public suggestions"}
-            </button>
-          ))}
-        </div>
-      )}
       {preview ? (
         <section class="fb-empty" aria-labelledby="fb-board-title">
           <Icon name="feedback" width="34" height="34" />
@@ -464,8 +439,7 @@ export default function Feedback() {
         <div class={managing ? "fb-moderation" : "fb-layout"}>
           {!managing && <Compose published={() => setRevision((n) => n + 1)} />}
           <Board
-            key={audience + Boolean(token) + revision}
-            audience={audience}
+            key={token ? "moderator" : revision}
             token={token}
             onVerified={setVerified}
             onPreview={setPreview}

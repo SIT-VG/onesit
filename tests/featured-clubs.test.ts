@@ -48,11 +48,33 @@ it("moves manual picks to the back without skipping the displaced clubs", () => 
     .toEqual(original);
 });
 
-it("accepts only Monday picks that belong to the requested slot", () => {
+it("features IEEE and CDM together, then resumes both queues without skipping a turn", () => {
+  const picks: typeof weeklyPicks = { [monday]: { pair: ["ieee", "cdm"] } };
+  expect(featuredClubs(monday).map((club) => club.slug)).toEqual(["vanguard", "ieee", "cdm"]);
+  expect(featuredClubs(addDays(monday, -7), picks)).toEqual(featuredClubs(addDays(monday, -7), {}));
+  expect(featuredClubs(addDays(monday, 7), picks)).toEqual(featuredClubs(monday, {}));
+  const others = profiles.filter((club) => club.slug !== "vanguard" && !sportsOrArts.test(club.type));
+  const turns = others.map((_, i) => featuredClubs(addDays(monday, 7 * (i + 1)), picks)[2].slug);
+  expect(new Set(turns)).toEqual(new Set(others.map((club) => club.slug)));
+  expect(turns.slice(-2)).toEqual(["ieee", "cdm"]);
+});
+
+it("ignores invalid pairs and protects Vanguard's card", () => {
+  for (const slug of ["missing", "ieee", "vanguard"]) {
+    const cards = featuredClubs(monday, { [monday]: { pair: ["ieee", slug] } });
+    expect(cards).toEqual(featuredClubs(monday, {}));
+  }
+});
+
+it("validates scheduled Mondays, regular slots and special pairs", () => {
   for (const [date, picks] of Object.entries(weeklyPicks)) {
     expect(isDate(date), date).toBe(true);
     expect(new Date(date).getUTCDay(), date).toBe(1);
     const [, sports, other] = featuredClubs(date);
+    if ("pair" in picks) {
+      expect([sports.slug, other.slug], date).toEqual(picks.pair);
+      continue;
+    }
     if (picks.sportsOrArts !== undefined) expect(sports.slug, date).toBe(picks.sportsOrArts);
     if (picks.other !== undefined) expect(other.slug, date).toBe(picks.other);
   }

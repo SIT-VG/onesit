@@ -88,7 +88,7 @@ The Home link opens /feedback. It sits below the countdown on desktop and below 
 
 New feedback is public. Label the button “Post publicly” and remind people to leave out personal details. Posts appear immediately. Students can jump to suggestions on phones. Wider screens place the form and the board side by side.
 
-The private link opens the public board with controls after the server checks the key. Restrict status labels and the private archive to that view. Require confirmation before removing a message. Leave the moderation key out of the address bar and browser storage.
+The private link opens a single board of public suggestions. Show status labels and moderation controls only after the server checks the key. Require confirmation before removing a message. Leave the moderation key out of the address bar and browser storage.
 
 ## Useful Links
 
@@ -131,7 +131,7 @@ Show available services first. Keep spaces between words in service names and pr
 
 Every listing opens a OneSIT profile. On featured cards and profiles, a social icon on the logo indicates a direct link to that account. Keep unverified accounts out of the links. Use initials if no logo is available. Show one column of featured cards on phones. List the types in SIT's order and group student management committees by programme cluster.
 
-Keep the club’s purpose and current links together. Show a dated activity where available. Start the AY25/26 EXCO list immediately below its heading. Keep each introduction image at its original proportions. Show published names, roles and courses next to the matching cover. Group members from the same post under one image.
+Keep the club’s purpose and current links together. Show a dated activity where available. Start the AY25/26 EXCO list immediately below its heading. Keep each introduction image at its original proportions. Show each member’s name, role and published course with their individual portrait. Link to the exact slide. Keep people together when the club introduced them in a shared photo.
 
 Vanguard shows its AY26/27 programme beside the room photo, followed by four event photos in reading order. Keep the groups in full view, stack the photos on phones and open larger copies on request. Vanguard has no committee section.
 

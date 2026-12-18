@@ -9,6 +9,9 @@ type Person = {
   name: string;
   role: string;
   course?: string;
+  /** Instagram carousel position. Omit for the cover. People on the same slide share a card. */
+  slide?: number;
+  slideHeight?: number;
 };
 
 export type Introduction = {
@@ -20,6 +23,27 @@ export type Introduction = {
   tile?: number;
   people: Person[];
 };
+
+/** Keep roster order even when the officers appear in a different order on Instagram. */
+export function introductionCards(source: Introduction): Introduction[] {
+  if (!source.people.some((person) => person.slide)) return [source];
+  const cards = new Map<number, Introduction>();
+  for (const person of source.people) {
+    const slide = person.slide ?? 1;
+    let card = cards.get(slide);
+    if (!card) {
+      card = {
+        post: slide === 1 ? source.post : source.post + "?img_index=" + slide,
+        image: slide === 1 ? source.image : source.image + "-" + slide,
+        height: person.slideHeight ?? source.height,
+        people: [],
+      };
+      cards.set(slide, card);
+    }
+    card.people.push(person);
+  }
+  return [...cards.values()];
+}
 
 type Member = Person & Pick<Introduction, "image" | "post">;
 

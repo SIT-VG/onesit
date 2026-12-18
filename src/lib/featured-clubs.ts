@@ -42,17 +42,29 @@ export function featuredClubs(monday: string, picks: WeeklyPicks = weeklyPicks) 
     }
 
     for (const date of dates) {
-      const slug = picks[date][slot];
-      if (!slug || !Number.isInteger(position(date))) continue;
-      const chosen = queue.find((club) => club.slug === slug);
-      if (!chosen) continue;
-      if (date === monday) return chosen;
+      const turn = position(date);
+      if (!Number.isInteger(turn)) continue;
+      const pick = picks[date];
+      let chosen: Profile[];
+      if ("pair" in pick) {
+        const [first, second] = pick.pair.map((slug) => profiles.find((club) => club.slug === slug));
+        if (!first || !second || first === second || first === vanguard || second === vanguard) continue;
+        if (date === monday) return slot === "sportsOrArts" ? first : second;
+        // A special pair can use both cards from one group. Pause the other group.
+        chosen = [first, second].filter((club) => queue.includes(club));
+      } else {
+        const club = queue.find((candidate) => candidate.slug === pick[slot]);
+        if (!club) continue;
+        if (date === monday) return club;
+        chosen = [club];
+      }
 
-      // Advance through ordinary weeks, then move the manual pick to the back.
-      // The club it displaced is still first in line for the following week.
-      queue.push(...queue.splice(0, position(date)));
-      queue.splice(queue.indexOf(chosen), 1);
-      queue.push(chosen);
+      // Advance through ordinary weeks and leave displaced clubs first in line.
+      queue.push(...queue.splice(0, turn));
+      for (const club of chosen) {
+        queue.splice(queue.indexOf(club), 1);
+        queue.push(club);
+      }
       start = addDays(date, 7);
     }
     return queue[position(monday)];
