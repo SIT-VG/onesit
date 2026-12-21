@@ -21,7 +21,7 @@ import { useServiceSection } from "./lib/use-service-section";
 import { DirectoryContext, restoreDirectory, useDirectory, type DirectoryHistory } from "./lib/directory-state";
 import { ServiceCard } from "./components/ServiceCard";
 import { NewsletterCatalogue } from "./components/NewsletterCatalogue";
-import { categories, facilityPlans, rbsUrl, searchServices } from "./data/services";
+import { categories, facilityPlans, gpaPlan, rbsUrl, searchServices } from "./data/services";
 import { calendarVerified } from "./data/calendar";
 import { pageMeta, site, tribeRoutes } from "./data/site";
 import {
@@ -547,6 +547,15 @@ function About() {
           <a class="text-link" href={rbsUrl} target="_blank" rel="noopener noreferrer">
             Book a room in RBS <Icon name="external" />
           </a>
+        </div>
+      </section>
+      <section class="about-section" aria-labelledby="gpa-plan">
+        <span class="about-symbol">
+          <Icon name="calculator" />
+        </span>
+        <div>
+          <h2 id="gpa-plan">Proposed GPA Calculator</h2>
+          <p>{gpaPlan}</p>
         </div>
       </section>
       <section class="about-section">

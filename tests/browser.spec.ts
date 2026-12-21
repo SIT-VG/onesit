@@ -86,26 +86,16 @@ test("mobile services retain icons, disabled state and favourites", async ({
   await expect(
     page.getByRole("heading", { name: "Campus, connected." }),
   ).toBeVisible();
-  const facilities = page.locator(".service-soon");
-  await expect(facilities).toHaveCount(1);
-  await expect(facilities.locator("h3")).toHaveText("Campus Facilities");
-  await expect(facilities).toContainText("Coming soon");
-  await facilities.scrollIntoViewIfNeeded();
-  await expect
-    .poll(() =>
-      facilities
-        .locator("img")
-        .evaluate(
-          (image: HTMLImageElement) => image.complete && image.naturalWidth > 0,
-        ),
-    )
-    .toBe(true);
-  expect(
-    await facilities
-      .locator("img")
-      .evaluate((image) => getComputedStyle(image).filter),
-  ).toBe("grayscale(1)");
-  await expect(facilities.locator("a, button")).toHaveCount(0);
+  const previews = page.locator(".service-soon");
+  await expect(previews.locator("h3")).toHaveText(["Campus Facilities", "GPA Calculator"]);
+  await expect(previews.locator("a, button")).toHaveCount(0);
+  for (const card of await previews.all()) {
+    await expect(card).toContainText("Coming soon");
+    const icon = card.locator("img");
+    await icon.scrollIntoViewIfNeeded();
+    await expect.poll(() => icon.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(icon).toHaveCSS("filter", "grayscale(1)");
+  }
   await page
     .getByRole("button", { name: "Add ReadyTalent to favourites", exact: true })
     .click();
@@ -122,6 +112,19 @@ test("mobile services retain icons, disabled state and favourites", async ({
   ).toBeVisible();
   expect(requests.some((url) => url.includes("newsletter.worker"))).toBe(false);
   expect(requests.some((url) => url.startsWith("https://"))).toBe(false);
+});
+test("GPA Calculator is a searchable preview under Study", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/services");
+  await page.getByRole("button", { name: "Study", exact: true }).click();
+  for (const query of ["GPA", "grade point average", "module grades"]) {
+    await page.getByRole("searchbox").fill(query);
+    await expect(page.locator(".service-grid h3")).toHaveText(["GPA Calculator"]);
+    await expect(page.locator(".service-grid")).toContainText("Coming soon");
+    await expect(page.locator(".service-grid a, .service-grid button")).toHaveCount(0);
+  }
+  await page.getByRole("button", { name: "Campus", exact: true }).click();
+  await expect(page.getByText("No services found")).toBeVisible();
 });
 test("Services separates planned facilities from the working RBS link", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
@@ -169,6 +172,9 @@ test("About OneSIT links to the feature form without a Coming Soon page", async 
   await expect(plan.getByRole("link", { name: "Book a room in RBS" })).toHaveAttribute(
     "href", "https://rbs.singaporetech.edu.sg/",
   );
+  const calculator = page.getByRole("region", { name: "Proposed GPA Calculator" });
+  await expect(calculator).toContainText("trimester and cumulative grade point average");
+  await expect(calculator).toContainText("module grades and credits");
   const suggestion = page.getByRole("link", { name: "Suggest a feature on GitHub" });
   await expect(suggestion).toHaveAttribute(
     "href",

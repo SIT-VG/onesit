@@ -59,6 +59,8 @@ OneSIT saves your preferences in your browser. No OneSIT account is required.
 | Study spaces by block | List places for quiet study or group work and note whether they need a booking. |
 | Room availability | Identify bookable rooms and share official links for checking available times. |
 
+**GPA Calculator** is listed as coming soon under Study. The proposed tool would use module grades and credits to estimate trimester and cumulative GPA. You can help by sharing worked examples with fictional grades and credits.
+
 [Check open issues](https://github.com/SIT-VG/onesit/issues) before starting. Comment on a matching issue or [share a location or suggestion](https://github.com/SIT-VG/onesit/issues/new?template=feature.yml). Include a public map or source if available. Leave out personal timetables and booking details.
 
 You can also [update club profiles and results](docs/TRIBES.md) or [add campus events](docs/NEWSLETTERS.md). See the [contribution guide](CONTRIBUTING.md) for pull requests.

@@ -121,7 +121,7 @@ Instagram                         App Store | Google Play
        @handle             [date] SIT Timetable Grabber
 ```
 
-MediHub downloads and guidance are in Useful Links. Campus Facilities is the only coming-soon card in Services.
+MediHub downloads and guidance are in Useful Links. Services lists Campus Facilities and GPA Calculator as coming soon. About OneSIT describes both proposals.
 
 Search results open the matching section. The community column stays in view beside longer guides when the desktop window is tall enough. The illustrated plane moves towards Punggol Coast on focus or press. Keep the Chrome Web Store and IN4SIT links above the timetable guide. Its four numbered steps match the labels in the diagram.
 

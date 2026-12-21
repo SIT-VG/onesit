@@ -19,6 +19,9 @@ export const facilityPlans = [
   "View room availability by date and time.",
 ];
 
+export const gpaPlan =
+  "Estimate your trimester and cumulative grade point average from module grades and credits.";
+
 export const rbsUrl = "https://rbs.singaporetech.edu.sg/";
 
 export const services: Service[] = [
@@ -142,6 +145,15 @@ export const services: Service[] = [
     category: "Campus",
     status: "soon",
     icon: "facilities",
+  },
+  {
+    id: "gpa-calculator",
+    name: "GPA Calculator",
+    description: "Estimate your GPA from grades & credits",
+    planned: [gpaPlan],
+    category: "Study",
+    status: "soon",
+    icon: "calculator",
   },
 ];
 

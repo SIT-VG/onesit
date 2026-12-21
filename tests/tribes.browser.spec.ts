@@ -91,6 +91,7 @@ test("Services places inactive cards last and opens the directory on demand", as
     "Find Your Tribe",
     "Support & Financial Aid",
     "Campus Facilities",
+    "GPA Calculator",
   ]);
   await expect(page.locator(".service-soon a, .service-soon button")).toHaveCount(0);
   await page.getByRole("searchbox").fill("CCA");

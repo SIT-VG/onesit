@@ -5,6 +5,7 @@ const paths: Record<string, string> = {
   mrt: "M6 16h12V5a3 3 0 0 0-3-3H9a3 3 0 0 0-3 3v11zm0-7h12M9 13h.01M15 13h.01M8 16l-3 6m11-6 3 6M7 20h10",
   home: "m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",
   grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  calculator: "M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8v3H8zM8 12h.01M12 12h.01M16 12h.01M8 15.5h.01M12 15.5h.01M16 15.5V19M8 19h4",
   calendar:
     "M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m3 10h2m4 0h2m-8 4h2",
   more: "M5 5h14M5 12h14M5 19h14",
