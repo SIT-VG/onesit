@@ -10,6 +10,7 @@
         "summary": "Volunteer to teach children aged 6 to 12 basic cajon rhythms. No prior cajon experience is needed. Practice sessions take place on 21 and 22 December, from 12pm to 2pm.",
         "when": "28 December 2026",
         "where": "Harvest Care Centre",
+        "venueMap": { "googleQuery": "Harvest Care Centre, Singapore" },
         "endDate": "2026-12-28",
         "actions": [
           {
@@ -30,6 +31,7 @@
         "summary": "An original Tamil stage play with English subtitles, combining romance, comedy, family, dance and time travel. Standard tickets are $15, excluding booking fees. Check the ticket page for current offers.",
         "when": "9 January 2027, 7pm to 9pm; doors open at 6.30pm",
         "where": "SIT Ho Bee Auditorium",
+        "venueMap": { "wayfinderId": "e867d652-6af4-4ff7-bbd4-7b08249e82d1" },
         "endDate": "2027-01-09",
         "actions": [
           {
@@ -75,6 +77,7 @@
         "summary": "Form a team of four to develop an idea for community service, mental health or youth employability. Open to ITE, junior college, polytechnic and university students. Register interest by 6 December and submit your idea and presentation by 9 December at 12pm.",
         "when": "Finalist presentations: 12 December 2026, 9am to 2pm",
         "where": "NUS School of Computing",
+        "venueMap": { "googleQuery": "NUS School of Computing, Singapore" },
         "registrationCloses": "2026-12-06",
         "endDate": "2026-12-12",
         "actions": [
@@ -96,6 +99,7 @@
         "summary": "A free AI coding workshop and career discussion for Singapore citizen and permanent resident students studying Information and Digital Technologies. Final-year students receive priority. Register by 10 December at 11.59pm; places require organiser confirmation.",
         "when": "11 December 2026, 5pm to 8pm; doors open at 4.30pm",
         "where": "Lifelong Learning Institute, Event Hall 1-2",
+        "venueMap": { "googleQuery": "Lifelong Learning Institute, Singapore" },
         "registrationCloses": "2026-12-10",
         "endDate": "2026-12-11",
         "actions": [
@@ -117,6 +121,7 @@
         "summary": "Committee sessions, speaker panels, workshops and a delegate dance, with preparation support for newcomers. The organiser lists delegate eligibility as secondary school and junior college students. Regular registration closes 31 January 2027.",
         "when": "12 to 14 March 2027",
         "where": "OWIS Digital Campus, Punggol Digital District",
+        "venueMap": { "googleQuery": "OWIS Digital Campus, 27 Punggol Field Walk, Singapore" },
         "registrationCloses": "2027-01-31",
         "endDate": "2027-03-14",
         "actions": [
@@ -187,6 +192,7 @@
         "summary": "SIT students and staff receive 15% off TCM services, capped at $30. Physician consultations, medication and retail products are excluded. Present the original promotion image and your SIT pass, and quote “SIT 15%” when booking.",
         "when": "",
         "where": "All Kin Teck Tong branches",
+        "venueMap": { "googleQuery": "Kin Teck Tong, Singapore" },
         "actions": [
           {
             "label": "Services and appointments",
@@ -198,6 +204,51 @@
         "width": 331,
         "height": 570,
         "addedOn": "2026-11-19"
+      }
+    ]
+  },
+  {
+    "id": "spotlight",
+    "title": "SITizen Spotlight",
+    "entries": [
+      {
+        "id": "asean-university-games-2026",
+        "title": "Eight bronzes at the ASEAN University Games",
+        "summary": "Fourteen SIT athletes represented Singapore across eight sports in Malaysia and brought home eight bronze medals. For the first time, an SIT student carried Singapore’s flag at the opening ceremony.",
+        "when": "10 to 19 December 2026",
+        "photoAlt": "Singapore athletes competing in track events at the ASEAN University Games",
+        "poster": "/newsletters/2026-12-28/asean-university-games-original.webp",
+        "preview": "/newsletters/2026-12-28/asean-university-games-preview.webp",
+        "width": 600,
+        "height": 400,
+        "addedOn": "2026-12-28",
+        "actions": []
+      },
+      {
+        "id": "enable-awards-2026",
+        "title": "Promise Award for work on accessibility",
+        "summary": "The Goh Chok Tong Enable Awards recognised an SIT Computing Science graduate who taught digital skills and built a prototype that lets people with visual impairments fill in and sign PDF forms independently.",
+        "when": "30 November 2026",
+        "photoAlt": "Presentation of the Promise Award at the 2026 Goh Chok Tong Enable Awards",
+        "poster": "/newsletters/2026-12-28/enable-awards-original.webp",
+        "preview": "/newsletters/2026-12-28/enable-awards-preview.webp",
+        "width": 600,
+        "height": 428,
+        "addedOn": "2026-12-28",
+        "actions": []
+      },
+      {
+        "id": "optiprime-robotx-2026",
+        "title": "Team OptiPrime’s RobotX debut",
+        "summary": "Team OptiPrime won the Most Collaborative Award at the Maritime RobotX Challenge and placed third out of 22 teams for its technical design report. The 25 SIT students built three autonomous robots with help from alumni and staff.",
+        "when": "9 to 14 November 2026",
+        "photoAlt": "Team OptiPrime with the SIT flag and three robots at the Maritime RobotX Challenge",
+        "poster": "/newsletters/2026-12-28/optiprime-original.webp",
+        "preview": "/newsletters/2026-12-28/optiprime-preview.webp",
+        "width": 600,
+        "height": 400,
+        "addedOn": "2026-12-28",
+        "actions": []
       }
     ]
   }

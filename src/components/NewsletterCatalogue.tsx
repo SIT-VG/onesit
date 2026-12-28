@@ -1,7 +1,7 @@
 import catalogue from "../data/catalogue.json";
 import { Icon } from "./Icon";
 import "./newsletter-catalogue.css";
-import { currentCatalogue } from "../lib/catalogue";
+import { currentCatalogue, type CatalogueEntry } from "../lib/catalogue";
 import { singaporeDay } from "../lib/dates";
 
 // Match the static entries during hydration before applying today's deadlines.
@@ -10,6 +10,24 @@ const initialDay =
   (typeof document !== "undefined" &&
     document.querySelector<HTMLElement>("[data-catalogue-day]")?.dataset.catalogueDay) ||
   singaporeDay();
+
+function Venue({ where, venueMap }: Pick<CatalogueEntry, "where" | "venueMap">) {
+  if (!venueMap) return <>{where}</>;
+  const onCampus = "wayfinderId" in venueMap;
+  const provider = onCampus ? "SIT Campus Wayfinder" : "Google Maps";
+  const href = onCampus
+    ? `https://pcmap-sit-visitor.netlify.app/?pcs_sc=poi&pcs_poi=${encodeURIComponent(venueMap.wayfinderId)}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueMap.googleQuery)}`;
+  return (
+    <a class="catalogue-venue" href={href} target="_blank" rel="noopener noreferrer"
+      aria-label={`Open ${where} in ${provider} (opens in a new tab)`}
+      title={`Open in ${provider}`}>
+      <span>{where}</span>
+      <img src={onCampus ? "/links/campus-wayfinder.png" : "/links/google-maps.png"}
+        width="16" height="16" alt="" />
+    </a>
+  );
+}
 
 export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean; now?: Date | null }) {
   const SectionHeading = nested ? "h3" : "h2";
@@ -60,8 +78,10 @@ export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean;
                 tabIndex={-1} aria-labelledby={`title-${entry.id}`}>
                 <div class="catalogue-info">
                   <h3 id={`title-${entry.id}`}>{entry.title}</h3>
-                  <p class="catalogue-organiser">By {entry.organiser}</p>
-                  {(entry.when || entry.where) && (
+                  {entry.organiser && <p class="catalogue-organiser">By {entry.organiser}</p>}
+                  {section.id === "spotlight" ? (
+                    <p class="catalogue-organiser">{entry.when}</p>
+                  ) : (entry.when || entry.where) && (
                     <dl class="catalogue-facts">
                       {entry.when && (
                         <div>
@@ -70,9 +90,9 @@ export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean;
                         </div>
                       )}
                       {entry.where && (
-                        <div>
+                        <div class="catalogue-location">
                           <dt>Venue</dt>
-                          <dd>{entry.where}</dd>
+                          <dd><Venue where={entry.where} venueMap={entry.venueMap} /></dd>
                         </div>
                       )}
                     </dl>
@@ -83,7 +103,9 @@ export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean;
                   href={entry.poster}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View ${entry.title} poster (opens in a new tab)`}
+                  aria-label={entry.photoAlt
+                    ? `View photo of ${entry.photoAlt} (opens in a new tab)`
+                    : `View ${entry.title} poster (opens in a new tab)`}
                 >
                   <img
                     src={entry.preview}
@@ -92,12 +114,12 @@ export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean;
                     loading={sectionIndex === 0 && entryIndex === 0 ? "eager" : "lazy"}
                     fetchpriority={sectionIndex === 0 && entryIndex === 0 ? "high" : undefined}
                     decoding="async"
-                    alt={`${entry.title} poster`}
+                    alt={entry.photoAlt || `${entry.title} poster`}
                   />
                 </a>
                 <div class="catalogue-details">
                   <p class="catalogue-summary">{entry.summary}</p>
-                  <div class="catalogue-actions">
+                  {entry.actions.length > 0 && <div class="catalogue-actions">
                     {entry.actions.map((action) => (
                       <a
                         key={action.url}
@@ -111,7 +133,7 @@ export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean;
                         <Icon name="external" />
                       </a>
                     ))}
-                  </div>
+                  </div>}
                 </div>
               </article>
             ))}

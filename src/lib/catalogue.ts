@@ -6,10 +6,12 @@ export type CatalogueAction = {
 export type CatalogueEntry = {
   id: string;
   title: string;
-  organiser: string;
+  organiser?: string;
   summary: string;
   when: string;
-  where: string;
+  where?: string;
+  venueMap?: { wayfinderId: string } | { googleQuery: string };
+  photoAlt?: string;
   poster: string;
   preview: string;
   width: number;
@@ -29,9 +31,9 @@ export function currentCatalogue(sections: CatalogueSection[], today: string): C
   const notPast = (date?: string) => !date || date >= today;
   return sections.map(section => {
     let entries = section.entries
-      .filter(entry => notPast(entry.registrationCloses) && notPast(entry.endDate))
+      .filter(entry => entry.addedOn <= today && notPast(entry.registrationCloses) && notPast(entry.endDate))
       .map(entry => ({ ...entry, actions: entry.actions.filter(action => notPast(action.closesOn)) }))
-      .filter((entry) => entry.actions.length > 0 || section.id === "announcements");
+      .filter(entry => entry.actions.length > 0 || section.id === "announcements" || section.id === "spotlight");
     if (section.id === "announcements") {
       entries = entries.sort((a, b) => b.addedOn.localeCompare(a.addedOn)).slice(0, 3);
     }

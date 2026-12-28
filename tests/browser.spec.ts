@@ -367,6 +367,35 @@ test("event previews open the right details and Back returns to the preview", as
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(scroll);
 });
 
+test("Spotlight previews open dated achievements and full photos without sign-up buttons", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-28T12:00:00+08:00") });
+  await page.goto("/");
+  const links = page.getByRole("navigation", { name: "Newsletter sections" }).getByRole("link");
+  await expect(links).toHaveCount(4);
+  for (const width of [1440, 1024, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    const tops = await links.evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+    expect(tops[0]).toBe(tops[1]);
+    expect(tops[2]).toBe(tops[3]);
+  }
+  await page.getByRole("link", { name: "SITizen Spotlight 3" }).click();
+  const section = page.locator("#catalogue-spotlight");
+  await expect(section.locator(".catalogue-preview")).toHaveCount(3);
+  await section.getByRole("link", { name: /Eight bronzes/ }).click();
+  const games = page.locator("#event-asean-university-games-2026");
+  await expect(games).toBeFocused();
+  await expect(games).toContainText("10 to 19 December 2026");
+  await expect(section.locator(".catalogue-summary")).toHaveCount(3);
+  await expect(section.locator(".catalogue-action")).toHaveCount(0);
+  await expect(page.locator("#catalogue-announcements article")).toHaveCount(3);
+  const popup = page.waitForEvent("popup");
+  await games.getByRole("link", { name: /View photo/ }).click();
+  const photo = await popup;
+  await expect(photo).toHaveURL(/asean-university-games-original\.webp$/);
+  await expect.poll(() => photo.locator("img").evaluate(image => image.naturalWidth)).toBeGreaterThan(600);
+  await photo.close();
+});
+
 test("newsletter catalogue keeps its sections and opens original posters", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-04T12:00:00+08:00") });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -399,6 +428,26 @@ test("newsletter catalogue keeps its sections and opens original posters", async
   await expect(popup).toHaveURL(/cajon-in-society-original\.png$/);
   expect(await popup.locator("img").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
   await popup.close();
+});
+
+test("physical venues open Wayfinder or Google Maps and online events have no map", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-04T12:00:00+08:00") });
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/events");
+  const auditorium = page.getByRole("link", { name: /Ho Bee Auditorium in SIT Campus Wayfinder/ });
+  await expect(auditorium).toHaveAttribute("href",
+    "https://pcmap-sit-visitor.netlify.app/?pcs_sc=poi&pcs_poi=e867d652-6af4-4ff7-bbd4-7b08249e82d1");
+  const centre = page.getByRole("link", { name: /Harvest Care Centre in Google Maps/ });
+  await expect(centre).toHaveAttribute("href",
+    "https://www.google.com/maps/search/?api=1&query=Harvest%20Care%20Centre%2C%20Singapore");
+  await expect(page.locator(".catalogue-location").filter({ hasText: "Online" }).getByRole("link")).toHaveCount(0);
+  const maps = page.locator(".catalogue-venue");
+  await expect(maps).toHaveCount(6);
+  await expect.poll(() => maps.evaluateAll(links => links.every(link => {
+    const rect = link.getBoundingClientRect();
+    return link.getAttribute("target") === "_blank" && link.getAttribute("rel")?.includes("noopener") &&
+      rect.height >= 44 && rect.right <= innerWidth && !!link.querySelector("img")?.naturalWidth;
+  }))).toBe(true);
 });
 
 test("catalogue actions retain source URLs and open separately", async ({ page, context }) => {

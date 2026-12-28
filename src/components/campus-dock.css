@@ -405,6 +405,13 @@
     margin-top: 26px;
   }
 }
+/* The heading shares the row from 740px, leaving less room for the four links. */
+@container (540px <= width < 696px) or (740px <= width < 900px) {
+  .dock-catalogue .catalogue-sections:has(a:nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 720px) {
   .home-shell .app-header {
     border-bottom: 0;

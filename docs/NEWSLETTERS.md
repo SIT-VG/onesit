@@ -8,9 +8,19 @@ The source panel contains extracted text, web links and embedded image previews.
 
 The event form exports dated summaries in `events.json` format. Its initial entries are two previously reviewed examples. Load your working file before editing. This export does not replace the public catalogue or include its section groups and posters.
 
+## Venue links
+
+Keep the display name in `where`. For a physical venue add a `venueMap` object, even when a campus club organises an event off site.
+
+* For [SIT Campus Wayfinder](https://www.singaporetech.edu.sg/campus-wayfinder), use `wayfinderId` with the map's point of interest identifier. The link opens the visitor map embedded on SIT's page. Check the selected room and floor in a fresh tab. [Ho Bee Auditorium](https://pcmap-sit-visitor.netlify.app/?pcs_sc=poi&pcs_poi=e867d652-6af4-4ff7-bbd4-7b08249e82d1) should open at E3-02-01.
+* For other venues, use `googleQuery` with a specific place name and address or city. Check the [Google Maps search](https://developers.google.com/maps/documentation/urls/get-started#search-action) result against the venue. For a multi-branch offer, search for the business across Singapore.
+* Omit `venueMap` for online events and unknown locations. The icons in `public/links` come from the [visitor map](https://pcmap-sit-visitor.netlify.app/favicon.ico) and [Google Maps](https://www.google.com/images/branding/product/ico/web_maps_icon_32dp.ico).
+
 ## Publish the catalogue
 
-Home and Events use `src/data/catalogue.json`. The 4 December 2026 update contains nine entries: three internal items, three external events and three announcements. All six December items are included. The older art;SITry feedback form and YMUN registration remain open. The Kin Teck Tong offer is retained as the third announcement; Sushi-GO and the sustainability report have been replaced by the two newer announcements.
+Home and Events use `src/data/catalogue.json`. Entries appear from their `addedOn` date in Singapore. The 28 December 2026 update adds three SITizen Spotlight cards alongside internal events, external events and announcements.
+
+Use the `spotlight` section for achievements. Put the most recent result first. Enter the date of the achievement in `when` and leave `actions` empty when there is no public link. Past results have no registration deadline or event expiry. Use `photoAlt` to describe each photograph, with a small WebP preview and a full-size version that opens on request. Keep student lists and personal details out of the summaries.
 
 1. Review each title, organiser, summary, date, venue and poster against the newsletter. Check linked registration pages for deadlines and explicit closure notices without submitting forms. Preserve incomplete dates rather than inventing a year or time. Remove passed events and closed registrations. A future event date does not mean registration is still open.
 2. Edit the appropriate section in `src/data/catalogue.json`. Keep entry IDs unique. Record `addedOn` as the date added to OneSIT. Leave absent display dates or venues empty. Retain registration links in `actions` as `{ "label": "Registration form", "url": "https://…" }`. Extract links from the email and decode any QR codes from the original posters. Match each link to its item and check redirects. Use survey, report or organiser labels for destinations that are not registration forms. An offer without a source link may use an empty actions array; its poster still opens. Do not invent registration links or include review notes, email metadata or recipient information.

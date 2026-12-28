@@ -25,7 +25,7 @@ export const pageMeta: Record<string, { title: string; description: string }> =
     "/events": {
       title: "What’s Happening",
       description:
-        "Current internal and external events, registration links, posters and the latest campus announcements.",
+        "Find events, registration links, campus announcements and student achievements in SITizen Spotlight.",
     },
     "/academic-calendar": {
       title: "Academic Calendar",

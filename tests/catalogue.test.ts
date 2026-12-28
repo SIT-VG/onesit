@@ -44,6 +44,16 @@ describe("newsletter catalogue", () => {
     expect(items[0].entries[0].id).toBe("oldest");
   });
 
+  it("shows Spotlight stories from their publication day without requiring registration or displacing announcements", () => {
+    const items = [
+      ...section([entry("first"), entry("second"), entry("third")], "announcements"),
+      ...section([entry("story", { addedOn: "2026-12-28", actions: [] })], "spotlight"),
+    ];
+    expect(currentCatalogue(items, "2026-12-27").map(group => group.id)).toEqual(["announcements"]);
+    expect(currentCatalogue(items, "2026-12-28").map(group => group.entries.length)).toEqual([3, 1]);
+    expect(currentCatalogue(items, "2027-01-01")[1].entries[0].id).toBe("story");
+  });
+
   it("validates publication dates and links, with unique IDs and matching current sections", () => {
     const entries = data.flatMap(group => group.entries) as CatalogueEntry[];
     expect(new Set(entries.map(item => item.id)).size).toBe(entries.length);
