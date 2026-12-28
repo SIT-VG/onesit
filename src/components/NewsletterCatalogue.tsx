@@ -29,6 +29,26 @@ function Venue({ where, venueMap }: Pick<CatalogueEntry, "where" | "venueMap">) 
   );
 }
 
+function SpotlightRoster({ roster }: { roster: NonNullable<CatalogueEntry["roster"]> }) {
+  const count = roster.groups.reduce((total, group) => total + group.names.length, 0);
+  return (
+    <details class="spotlight-roster">
+      <summary>
+        Meet the {count} {roster.label}
+        <Icon name="chevron" width={16} height={16} />
+      </summary>
+      {roster.groups.map(group => (
+        <div key={group.title}>
+          <h4>{group.title}</h4>
+          <ul>
+            {group.names.map(name => <li key={name}>{name}</li>)}
+          </ul>
+        </div>
+      ))}
+    </details>
+  );
+}
+
 export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean; now?: Date | null }) {
   const SectionHeading = nested ? "h3" : "h2";
   const day = now ? singaporeDay(now) : initialDay;
@@ -119,6 +139,7 @@ export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean;
                 </a>
                 <div class="catalogue-details">
                   <p class="catalogue-summary">{entry.summary}</p>
+                  {entry.roster && <SpotlightRoster roster={entry.roster} />}
                   {entry.actions.length > 0 && <div class="catalogue-actions">
                     {entry.actions.map((action) => (
                       <a

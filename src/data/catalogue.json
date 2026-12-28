@@ -214,7 +214,28 @@
       {
         "id": "asean-university-games-2026",
         "title": "Eight bronzes at the ASEAN University Games",
-        "summary": "Fourteen SIT athletes represented Singapore across eight sports in Malaysia and brought home eight bronze medals. For the first time, an SIT student carried Singapore’s flag at the opening ceremony.",
+        "summary": "Fourteen SIT athletes represented Singapore across eight sports in Malaysia and brought home eight bronze medals. Ellie Low Teng Teng became the first SIT student to carry Singapore’s flag at the opening ceremony.",
+        "roster": {
+          "label": "athletes",
+          "groups": [
+            {
+              "title": "Athletics",
+              "names": [
+                "Chai Wen Bin",
+                "Marcus Jiro Agaran Prudencio",
+                "Ng Xuan Jie",
+                "Tan Hong An, Daryl"
+              ]
+            },
+            { "title": "Archery", "names": ["Ellie Low Teng Teng"] },
+            { "title": "Badminton", "names": ["Torance Jng Yao Chee", "Zev Ng Ke Zhi"] },
+            { "title": "Basketball", "names": ["Tsai Qi Xun Azel"] },
+            { "title": "Football", "names": ["Ihsan Hadi bin Iswandi"] },
+            { "title": "Karate", "names": ["Cheryl Chia Sze En", "Joey Chew"] },
+            { "title": "Silat", "names": ["Aqil Zubair bin Taufek"] },
+            { "title": "Taekwondo", "names": ["Chung Kan Tat", "Yap Jing Mei"] }
+          ]
+        },
         "when": "10 to 19 December 2026",
         "photoAlt": "Singapore athletes competing in track events at the ASEAN University Games",
         "poster": "/newsletters/2026-12-28/asean-university-games-original.webp",
@@ -226,8 +247,8 @@
       },
       {
         "id": "enable-awards-2026",
-        "title": "Promise Award for work on accessibility",
-        "summary": "The Goh Chok Tong Enable Awards recognised an SIT Computing Science graduate who taught digital skills and built a prototype that lets people with visual impairments fill in and sign PDF forms independently.",
+        "title": "Au Yew Zhang Dallon receives the Promise Award",
+        "summary": "The Goh Chok Tong Enable Awards recognised Dallon’s work on accessibility. The SIT Computing Science graduate taught digital skills and built a prototype that lets people with visual impairments fill in and sign PDF forms independently.",
         "when": "30 November 2026",
         "photoAlt": "Presentation of the Promise Award at the 2026 Goh Chok Tong Enable Awards",
         "poster": "/newsletters/2026-12-28/enable-awards-original.webp",
@@ -241,6 +262,46 @@
         "id": "optiprime-robotx-2026",
         "title": "Team OptiPrime’s RobotX debut",
         "summary": "Team OptiPrime won the Most Collaborative Award at the Maritime RobotX Challenge and placed third out of 22 teams for its technical design report. The 25 SIT students built three autonomous robots with help from alumni and staff.",
+        "roster": {
+          "label": "team members",
+          "groups": [
+            { "title": "Overall team lead", "names": ["Calwin Ang Wei Xuan"] },
+            {
+              "title": "Leads",
+              "names": [
+                "Chow Xiong Yong Hugh",
+                "Ng Yuen Tao",
+                "Nigel Loke Yue Yang",
+                "Jaison Tan Yann Hann",
+                "Toh Jia Jun, Fabian"
+              ]
+            },
+            {
+              "title": "Participants",
+              "names": [
+                "Alexi Kizhakkepurathu George",
+                "Tan Gen Yen",
+                "Gatchalian Sherwin II Soberano",
+                "Alicia Wong Yuan Qi",
+                "Ramonito Jhon Pines Wong",
+                "Muhammad Khair Aydil bin Suandi",
+                "Glenda Chong Yi Xuan",
+                "Jarvis Leow Zhensheng",
+                "Cheng Xi",
+                "Muas Jabar bin Abdullah",
+                "Matthias Chua Jia Jun",
+                "Brian Ong Wei Rong",
+                "Kwok Yan Shan",
+                "Ng Wei Lun",
+                "Zhong Jun'en Clifton",
+                "Alvin To Yie Kwan",
+                "Lua Yan Ying",
+                "Goh Xin Yue",
+                "Ong Jin Han Gerald"
+              ]
+            }
+          ]
+        },
         "when": "9 to 14 November 2026",
         "photoAlt": "Team OptiPrime with the SIT flag and three robots at the Maritime RobotX Challenge",
         "poster": "/newsletters/2026-12-28/optiprime-original.webp",

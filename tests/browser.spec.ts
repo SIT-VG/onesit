@@ -396,6 +396,27 @@ test("Spotlight previews open dated achievements and full photos without sign-up
   await photo.close();
 });
 
+test("Spotlight lists each team by sport or role and keeps the individual award visible", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-28T12:00:00+08:00") });
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/events#catalogue-spotlight");
+  const spotlight = page.locator("#catalogue-spotlight");
+  await expect(spotlight.locator("#event-enable-awards-2026 h3")).toHaveText(/.+ receives the Promise Award/);
+  for (const [label, total, groups] of [["athletes", 14, 8], ["team members", 25, 3]] as const) {
+    const roster = spotlight.locator("details").filter({ hasText: `Meet the ${total} ${label}` });
+    const toggle = roster.locator("summary");
+    await expect(roster).not.toHaveAttribute("open", "");
+    await toggle.press("Enter");
+    await expect(roster.getByRole("heading")).toHaveCount(groups);
+    const names = roster.getByRole("listitem");
+    await expect(names).toHaveCount(total);
+    expect(new Set(await names.allTextContents()).size).toBe(total);
+    expect(await roster.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await toggle.press("Space");
+    await expect(roster.getByRole("listitem")).toHaveCount(0);
+  }
+});
+
 test("newsletter catalogue keeps its sections and opens original posters", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-04T12:00:00+08:00") });
   await page.setViewportSize({ width: 390, height: 844 });

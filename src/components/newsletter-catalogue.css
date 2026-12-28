@@ -147,6 +147,40 @@
   font-size: 15px;
   line-height: 1.65;
 }
+.spotlight-roster {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.spotlight-roster summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  color: var(--red);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.spotlight-roster summary::-webkit-details-marker { display: none; }
+.spotlight-roster summary svg { transform: rotate(90deg); }
+.spotlight-roster[open] summary svg { transform: rotate(-90deg); }
+.spotlight-roster h4 {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.spotlight-roster ul {
+  margin: 0;
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+.spotlight-roster li::marker { color: var(--red); }
+.spotlight-roster li + li { margin-top: 5px; }
+.spotlight-roster div + div { margin-top: 16px; }
 .catalogue-actions {
   display: flex;
   flex-wrap: wrap;

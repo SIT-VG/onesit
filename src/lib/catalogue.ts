@@ -12,6 +12,10 @@ export type CatalogueEntry = {
   where?: string;
   venueMap?: { wayfinderId: string } | { googleQuery: string };
   photoAlt?: string;
+  roster?: {
+    label: string;
+    groups: { title: string; names: string[] }[];
+  };
   poster: string;
   preview: string;
   width: number;
