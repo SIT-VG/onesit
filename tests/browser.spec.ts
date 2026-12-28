@@ -532,14 +532,21 @@ test("catalogue deadlines update on both pages across Singapore midnight", async
 test("newsletter uses inert text and exports only reviewed fields", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/tools/newsletter");
+  await expect(page.getByText("This tool cannot publish events to OneSIT.", { exact: false })).toBeVisible();
   await expect(page.getByLabel("Event title", { exact: true })).toBeHidden();
+  const editor = page.getByText("Enter event details manually", { exact: true });
+  await editor.click();
+  await expect(page.getByRole("button", { name: "Add to export list" })).toBeVisible();
+  await editor.click();
   await page
     .locator(".export-list")
     .getByRole("button", { name: "Edit", exact: true })
     .first()
     .click();
   await expect(page.getByLabel("Event title", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Update export list" })).toBeVisible();
   await page.getByRole("button", { name: "Cancel edit" }).click();
   await page.getByLabel("Open .msg newsletter", { exact: true }).setInputFiles({
     name: "bad.msg",
@@ -571,8 +578,11 @@ test("newsletter uses inert text and exports only reviewed fields", async ({
       buffer: Buffer.from(JSON.stringify(input)),
     });
   const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Export events" }).click();
+  await page.getByRole("button", { name: "Download events.json" }).click();
   const file = await download;
+  expect(file.suggestedFilename()).toBe("events.json");
+  await expect(page.locator(".tool-status")).toContainText("Nothing was published to OneSIT.");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const exported = JSON.parse(await fs.readFile((await file.path())!, "utf8"));
   expect(exported[0].recipients).toBeUndefined();
   expect(exported[0].title).toBe("Test event");

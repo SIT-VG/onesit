@@ -59,7 +59,7 @@ export const pageMeta: Record<string, { title: string; description: string }> =
     "/tools/newsletter": {
       title: "Newsletter review",
       description:
-        "Review a newsletter on your device and export selected event summaries for OneSIT.",
+        "Review and export event summaries on your device. This tool cannot publish events to OneSIT.",
     },
     "/404": {
       title: "Page not found",

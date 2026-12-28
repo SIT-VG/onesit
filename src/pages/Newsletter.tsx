@@ -161,7 +161,7 @@ export default function Newsletter() {
           images,
         });
         setStatus(
-          "Newsletter opened on this device. Review details before adding an event.",
+          "Newsletter opened on this device. Check the event details before adding them to your export list.",
         );
       };
       task.onerror = () => {
@@ -185,7 +185,7 @@ export default function Newsletter() {
       const problems = validateEvents(value);
       if (problems.length) throw new Error(problems.slice(0, 3).join(" "));
       setEntries((value as CampusEvent[]).map(cleanEvent));
-      setStatus("Existing event feed loaded.");
+      setStatus("Your export list now contains the events from this file.");
       setError("");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Invalid event file.");
@@ -195,7 +195,7 @@ export default function Newsletter() {
     e.preventDefault();
     setError("");
     if (!reviewed) {
-      setError("Review the event details and public source before adding it.");
+      setError("Check the event details and source before updating your export list.");
       return;
     }
     const duplicate = entries.find(
@@ -225,7 +225,7 @@ export default function Newsletter() {
     );
     setDraft(blankDraft());
     setReviewed(false);
-    setStatus("Reviewed event added to the export list.");
+    setStatus("Export list updated. Download the file to keep your changes.");
   }
   function edit(event: CampusEvent) {
     if (editor.current) editor.current.open = true;
@@ -268,7 +268,7 @@ export default function Newsletter() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setStatus(
-      "Event summaries exported. Commit events.json to publish them. No email content or posters were exported.",
+      "Download started for events.json. Nothing was published to OneSIT.",
     );
   }
   return (
@@ -280,7 +280,10 @@ export default function Newsletter() {
       <div class="page-heading">
         <div>
           <h1>Newsletter review</h1>
-          <p>Open locally. Review carefully. Publish selected events.</p>
+          <p>
+            Review event details and export selected events to a file on your
+            device. This tool cannot publish events to OneSIT.
+          </p>
         </div>
       </div>
       <div class="privacy-note">
@@ -395,14 +398,14 @@ export default function Newsletter() {
                 Choose an Outlook .msg file, up to 50 MiB. Text, source links
                 and posters will appear here for review.
               </p>
-              <p>You can also add an event manually.</p>
+              <p>You can also enter event details manually.</p>
             </div>
           )}
         </section>
         <section class="review-editor">
           <details class="event-editor-disclosure" ref={editor}>
             <summary id="event-form-heading">
-              {draft.id ? "Edit event" : "Add an event manually"}
+              {draft.id ? "Edit event details" : "Enter event details manually"}
               <Icon name="chevron" />
             </summary>
             <form onSubmit={saveDraft}>
@@ -497,14 +500,13 @@ export default function Newsletter() {
                     onChange={(e) => setReviewed(e.currentTarget.checked)}
                   />
                   <span>
-                    I checked the details and source. This summary is suitable
-                    for public publication.
+                    I checked the event details and source link for this export.
                   </span>
                 </label>
                 <div class="form-actions">
                   <button class="button button-primary" type="submit">
                     <Icon name="plus" />
-                    {draft.id ? "Save changes" : "Add event"}
+                    {draft.id ? "Update export list" : "Add to export list"}
                   </button>
                   {draft.id && (
                     <button
@@ -529,13 +531,12 @@ export default function Newsletter() {
           <h2>Events to export ({entries.length})</h2>
           <button class="button button-primary" onClick={exportFeed}>
             <Icon name="download" />
-            Export events
+            Download events.json
           </button>
         </div>
         <p class="section-intro">
-          This list starts with two previously reviewed examples. Load your
-          working event file before editing. Removing an entry excludes it from
-          the exported file.
+          This list starts with two examples. Load your own event file or
+          remove any entries you want to leave out of the download.
         </p>
         <ul class="export-list">
           {entries.map((event) => (
@@ -562,9 +563,8 @@ export default function Newsletter() {
           ))}
         </ul>
         <p class="help-note">
-          Exported summaries are review material. The public catalogue is
-          maintained separately with its section groups and posters. See the
-          newsletter maintenance guide in the repository before publishing.
+          Changes to this list stay in your browser. Downloading the file
+          does not change What’s Happening on OneSIT.
         </p>
       </section>
     </div>
