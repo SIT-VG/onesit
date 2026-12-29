@@ -177,7 +177,8 @@ function Shell() {
             </span>
             <p>{site.affiliation}</p>
             <a href="/about">
-              Made by a SITizen <Icon name="arrow" />
+              <span>A Vanguard <br />Student-led Initiative</span>
+              <Icon name="arrow" />
             </a>
           </div>
           <a
