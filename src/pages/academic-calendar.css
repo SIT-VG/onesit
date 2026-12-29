@@ -229,10 +229,6 @@
 .ac-source { flex-wrap: wrap; gap: 0 12px; color: var(--muted); font-size: 12px; margin-top: 15px; }
 .ac-source a { gap: 6px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
 .ac-source svg { width: 14px; }
-@media (min-width: 721px) {
-  /* The desktop rail already includes the affiliation notice and About link. */
-  .app-content:has(.academic-calendar) .page-footer { display: none; }
-}
 @container (max-width: 1020px) {
   .ac-date-year { display: block; margin: 1px 0 0; }
   .ac-layout { grid-template-columns: minmax(0, 2fr) minmax(280px,1fr); gap: 12px; }

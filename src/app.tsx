@@ -94,6 +94,11 @@ function Navigation() {
     </nav>
   );
 }
+
+function VanguardCredit() {
+  return <span class="vanguard-credit">A Vanguard <br />Student-led Initiative</span>;
+}
+
 function Shell() {
   const location = useLocation();
   useRouteTransition(location.route);
@@ -167,19 +172,18 @@ function Shell() {
       <div class={`app-shell ${location.path === "/" ? "home-shell" : ""}`}>
         <header class="app-header">
           <a href="/" class="brand-link" aria-label="OneSIT home">
-            <img src="/brand/onesit.svg" alt="OneSIT" width="131" height="30" />
+            <img src="/brand/onesit.svg" alt="OneSIT" width="131" height="32" />
           </a>
-          <p class="rail-subtitle">Your campus companion.</p>
+          <p class="campus-marker">
+            <Icon name="pin" /> SIT Punggol
+          </p>
           <Navigation />
           <div class="rail-bottom">
-            <span class="campus-marker">
-              <Icon name="pin" /> SIT Punggol
-            </span>
-            <p>{site.affiliation}</p>
             <a href="/about">
-              <span>A Vanguard <br />Student-led Initiative</span>
+              <VanguardCredit />
               <Icon name="arrow" />
             </a>
+            <p>{site.affiliation}</p>
           </div>
           <a
             class="mobile-settings icon-button"
@@ -210,7 +214,10 @@ function Shell() {
             </ErrorBoundary>
           </main>
           <footer class="page-footer">
-            <span>{site.affiliation}</span>
+            <div>
+              <VanguardCredit />
+              <span>{site.affiliation}</span>
+            </div>
             <a href="/about">
               About OneSIT <Icon name="arrow" />
             </a>
@@ -527,7 +534,7 @@ function About() {
         Your OneSIT
       </a>
       <div class="about-brand">
-        <img src="/brand/onesit.svg" alt="OneSIT" width="240" height="55" />
+        <img src="/brand/onesit.svg" alt="OneSIT" width="220" height="53" />
       </div>
       <h1>A companion for campus life.</h1>
       <p class="about-lead">

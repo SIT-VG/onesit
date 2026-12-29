@@ -1,10 +1,5 @@
-import { mkdir, writeFile, copyFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 await mkdir("public/services", { recursive: true });
-await mkdir("public/brand", { recursive: true });
-await copyFile(
-  "assets/brand/concepts/onesit-wordmark-only.svg",
-  "public/brand/onesit.svg",
-);
 const icons = {
   in4sit: ["#f7e8eb", "#ba2639", "M8 9h8v16H8zM19 9h5l5 8v8h-5V17l-5-8z"],
   xsite: ["#e6f1f0", "#24766d", "m10 10 16 16m0-16L10 26"],

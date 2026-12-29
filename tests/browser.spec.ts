@@ -15,6 +15,38 @@ for (const width of [320, 360, 430]) {
     }
   });
 }
+test("the Vanguard credit and About link move between the sidebar and phone footer", async ({ page }) => {
+  await page.goto("/");
+  const marker = page.getByText("SIT Punggol", { exact: true });
+  const sidebar = page.locator(".rail-bottom");
+  const footer = page.getByRole("contentinfo");
+  const credit = "A Vanguard Student-led Initiative";
+  for (const width of [1440, 721, 720, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    const desktop = width > 720;
+    await expect(marker).toBeVisible({ visible: desktop });
+    await expect(sidebar).toBeVisible({ visible: desktop });
+    await expect(footer).toBeVisible({ visible: !desktop });
+    const region = desktop ? sidebar : footer;
+    await expect(region.locator(".vanguard-credit")).toHaveText(credit);
+    await expect(region.getByText("Not affiliated with SIT.", { exact: true })).toBeVisible();
+    await expect(region.getByRole("link")).toHaveAttribute("href", "/about");
+    if (desktop) {
+      const logo = page.getByRole("link", { name: "OneSIT home" });
+      const nav = page.getByRole("navigation", { name: "Main navigation" });
+      const location = (await marker.boundingBox())!;
+      expect(location.y).toBeGreaterThan((await logo.boundingBox())!.y);
+      expect(location.y).toBeLessThan((await nav.boundingBox())!.y);
+    } else {
+      await footer.scrollIntoViewIfNeeded();
+      const box = (await footer.boundingBox())!;
+      expect(box.y + box.height).toBeLessThan((await page.locator(".navigation").boundingBox())!.y);
+    }
+  }
+  await footer.getByRole("link", { name: "About OneSIT" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+});
+
 test("all four tabs remain in reach on short landscape screens", async ({ page }) => {
   await page.goto("/");
   for (const height of [294, 320, 390]) {

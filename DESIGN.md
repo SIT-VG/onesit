@@ -27,7 +27,7 @@ Screenshot: Small week label, one countdown, four service icons and dated events
 
 ## System
 
-- Home surface: #FFFFFF. Other pages: #F7F7F8. Ink: #242327. Secondary text: #69666E. Lines: #E7E5E9. Accent: #C72535. Soft accent: #FBECEF. Wordmark red: #F0323C.
+- Home surface: #FFFFFF. Other pages: #F7F7F8. Ink: #242327. Secondary text: #69666E. Lines: #E7E5E9. Accent: #C72535. Soft accent: #FBECEF. Wordmark red: #E42236.
 - System sans typography. On phones: 24px shortcut heading, 18px section headings, 12px week label, 15px countdown value. Native select text stays 16px to avoid automatic zoom on mobile browsers.
 - Phone gutters are 20px, reducing to 16px at 320px. Keep four shortcuts per row, the bottom navigation and safe-area padding. Reserve scroll padding above the tabs for keyboard focus. In short landscape windows the compact sidebar keeps all four tabs visible and scrolls if needed.
 - Desktop keeps the navigation rail. Where the content area has at least 740px, shortcuts sit on the left. The date, academic week, countdown and feedback share the right column. The newsletter spans both columns. Posters use three columns on wide screens, two on tablets and one on phones.
@@ -58,7 +58,8 @@ Internal events
 [thumbnail, title and date open event]
 ...remaining newsletter sections
 
-Not affiliated with SIT.    About OneSIT
+A Vanguard Student-led Initiative
+Not affiliated with SIT.          About OneSIT
 Home       Services       Events    More
 ```
 
@@ -74,7 +75,9 @@ Transport is a separate page with Bus arrivals and MRT timings tabs. Show the ne
 
 The 4 December 2026 update adds two internal events, two external events and two announcements. The older art;SITry feedback form, YMUN registration and Kin Teck Tong offer remain. Home and Events retain the newsletter's section order. Known registration deadlines and event end dates remove expired entries using Singapore calendar days. A form without a published deadline is not assigned an invented deadline. Announcements shows the newest three by addition date, removing the oldest from view when another is added.
 
-The first smaller WebP preview loads eagerly and the remaining previews load lazily. Selecting an image opens the original in a new tab. No separate poster links or reviewer comments appear. Raw email and recipient information remain excluded. The sidebar location label is exactly “SIT Punggol”.
+The first smaller WebP preview loads eagerly and the remaining previews load lazily. Selecting an image opens the original in a new tab. No separate poster links or reviewer comments appear. Raw email and recipient information remain excluded.
+
+Place “SIT Punggol” under the sidebar logo. Link the two-line Vanguard credit to About above the affiliation notice at the bottom of the sidebar. Show the page footer only on screens up to 720px wide.
 
 The visible week and selected countdown use Singapore calendar days. Personal overrides remain supported. Missing published dates show an explicit pending state. Service destinations handle their own sign-in.
 
