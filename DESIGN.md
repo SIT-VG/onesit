@@ -77,7 +77,7 @@ The 4 December 2026 update adds two internal events, two external events and two
 
 The first smaller WebP preview loads eagerly and the remaining previews load lazily. Selecting an image opens the original in a new tab. No separate poster links or reviewer comments appear. Raw email and recipient information remain excluded.
 
-Place “SIT Punggol” under the sidebar logo. Link the two-line Vanguard credit to About above the affiliation notice at the bottom of the sidebar. Show the page footer only on screens up to 720px wide.
+Place “Your campus companion.” under the sidebar logo. Hide the tagline in short landscape windows and on phones. Link the two-line Vanguard credit to About above the affiliation notice at the bottom of the sidebar. Show the page footer only on screens up to 720px wide.
 
 The visible week and selected countdown use Singapore calendar days. Personal overrides remain supported. Missing published dates show an explicit pending state. Service destinations handle their own sign-in.
 

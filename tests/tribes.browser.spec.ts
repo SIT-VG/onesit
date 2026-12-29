@@ -393,7 +393,11 @@ test("Peer Supporters shows full portrait covers with each pair in photo order",
       const height = Number(await img.getAttribute("height"));
       expect(size).toEqual([480, height, height]);
     }
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const { content, available } = await page.evaluate(() => ({
+      content: document.documentElement.scrollWidth,
+      available: document.body.clientWidth,
+    }));
+    expect(content).toBe(available);
   }
 });
 

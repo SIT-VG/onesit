@@ -147,6 +147,30 @@
     "title": "Announcements",
     "entries": [
       {
+        "id": "amibox-food-lockers",
+        "title": "AmiBOX Food Lockers at W3",
+        "organiser": "SIT Estates Division",
+        "when": "From 4 January 2027",
+        "where": "Block W3, Level 2 Food Court",
+        "venueMap": { "wayfinderId": "866d9724-5ebb-4314-a62f-6a32565ff671" },
+        "summary": "The launch roadshow runs from 10am to 3pm on 4 and 5 January 2027. The lockers are open from 11.30am to 8pm on weekdays except public holidays. Meals start at $3, with halal, non-halal and vegetarian options. Select SIT Block W3 in AmiApp. Order by 3am for lunch collection from 11.30am to 2pm or by 11am for dinner collection from 5.30pm to 8pm. Scan your QR code at the locker to collect your meal.",
+        "actions": [
+          {
+            "label": "AmiApp for iOS",
+            "url": "https://apps.apple.com/sg/app/ami-app/id6670741050"
+          },
+          {
+            "label": "AmiApp for Android",
+            "url": "https://play.google.com/store/apps/details?id=com.changcheng.superapp"
+          }
+        ],
+        "poster": "/newsletters/2026-12-29/amibox-food-lockers-original.png",
+        "preview": "/newsletters/2026-12-29/amibox-food-lockers-preview.webp",
+        "width": 571,
+        "height": 720,
+        "addedOn": "2026-12-29"
+      },
+      {
         "id": "millennium-trust-2027",
         "title": "Cheng YH and Chan LY Millennium Trust 2027",
         "organiser": "Cheng YH and Chan LY Millennium Trust",

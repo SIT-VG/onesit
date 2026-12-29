@@ -153,17 +153,10 @@ a {
   height: auto;
   display: block;
 }
-.campus-marker {
-  display: flex;
-  gap: 7px;
-  align-items: center;
+.rail-subtitle {
   font-size: 12px;
   color: var(--muted);
   padding: 8px 6px 36px;
-}
-.campus-marker svg {
-  width: 15px;
-  height: 15px;
 }
 .navigation {
   display: flex;
@@ -230,17 +223,14 @@ a {
 }
 main {
   min-height: calc(100vh - 130px);
+  max-width: 1160px;
+  margin-inline: auto;
 }
 main:focus {
   outline: none;
 }
-.page {
-  max-width: 1160px;
-  margin: auto;
-}
 .narrow-page {
   max-width: 780px;
-  margin-left: 0;
 }
 .page-heading {
   display: flex;
@@ -1091,9 +1081,9 @@ main:focus {
     color: var(--red);
   }
 }
-@media (min-width: 1680px) {
-  .app-header {
-    left: calc((100vw - 1680px) / 2);
+@media (min-width: 721px) {
+  html {
+    scrollbar-gutter: stable;
   }
 }
 @media (max-width: 1190px) {
@@ -1141,7 +1131,7 @@ main:focus {
     padding-block: 10px;
   }
   .app-header > * { flex-shrink: 0; }
-  .campus-marker { padding-block: 0 4px; }
+  .rail-subtitle { display: none; }
   .navigation { gap: 4px; margin-top: 8px; }
   .navigation a { min-height: 44px; padding-block: 9px; }
   .rail-bottom { padding-top: 12px; }
@@ -1179,7 +1169,7 @@ main:focus {
   .brand-link img {
     width: 119px;
   }
-  .campus-marker,
+  .rail-subtitle,
   .rail-bottom {
     display: none;
   }
@@ -1231,6 +1221,9 @@ main:focus {
   }
   main {
     min-height: calc(100vh - 255px);
+  }
+  .page {
+    margin-inline: auto;
   }
   .page-heading {
     margin-bottom: 25px;

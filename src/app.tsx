@@ -174,9 +174,7 @@ function Shell() {
           <a href="/" class="brand-link" aria-label="OneSIT home">
             <img src="/brand/onesit.svg" alt="OneSIT" width="131" height="32" />
           </a>
-          <p class="campus-marker">
-            <Icon name="pin" /> SIT Punggol
-          </p>
+          <p class="rail-subtitle">Your campus companion.</p>
           <Navigation />
           <div class="rail-bottom">
             <a href="/about">

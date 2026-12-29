@@ -14,9 +14,9 @@ Not affiliated with SIT.
 </div>
 
 <p align="center">
-  <a href="docs/media/mobile-home.png"><img src="docs/media/mobile-home.png" width="31%" alt="Home with the academic week, days left in the trimester break and favourite shortcuts" /></a>
+  <a href="docs/media/mobile-home.png"><img src="docs/media/mobile-home.png" width="31%" alt="Home with the trimester break countdown, favourite shortcuts and What’s Happening" /></a>
   <a href="docs/media/mobile-academic-calendar.png"><img src="docs/media/mobile-academic-calendar.png" width="31%" alt="Academic Calendar with trimester dates, breaks and weekly schedules" /></a>
-  <a href="docs/media/mobile-find-your-tribe.png"><img src="docs/media/mobile-find-your-tribe.png" width="31%" alt="Find Your Tribe with featured clubs, search and categories" /></a>
+  <a href="docs/media/mobile-find-your-tribe.png"><img src="docs/media/mobile-find-your-tribe.png" width="31%" alt="Find Your Tribe with this week’s featured clubs, search and categories" /></a>
 </p>
 
 ## Features
@@ -35,13 +35,30 @@ Not affiliated with SIT.
 OneSIT saves your preferences in your browser. No OneSIT account is required.
 
 <details>
-<summary>More screenshots</summary>
+<summary>More mobile screenshots</summary>
 
 <p align="center">
   <a href="docs/media/mobile-services.png"><img src="docs/media/mobile-services.png" width="31%" alt="Services with search, category filters and starred campus tools" /></a>
   <a href="docs/media/mobile-useful-links.png"><img src="docs/media/mobile-useful-links.png" width="31%" alt="Useful Links with the Voices of SIT Punggol Telegram group and SIT Instagram accounts" /></a>
   <a href="docs/media/mobile-transport.png"><img src="docs/media/mobile-transport.png" width="31%" alt="Punggol Coast MRT first and last train times towards HarbourFront" /></a>
 </p>
+
+<p align="center">
+  <a href="docs/media/mobile-spotlight.png"><img src="docs/media/mobile-spotlight.png" width="31%" alt="Announcements and SITizen Spotlight stories above the Vanguard credit and About link" /></a>
+  <a href="docs/media/mobile-feedback.png"><img src="docs/media/mobile-feedback.png" width="31%" alt="Anonymous feedback form with a category selector and public posting notice" /></a>
+  <a href="docs/media/mobile-about.png"><img src="docs/media/mobile-about.png" width="31%" alt="About OneSIT with planned campus facilities and a link to book rooms" /></a>
+</p>
+
+</details>
+
+<details>
+<summary>Desktop screenshots</summary>
+
+<p align="center">
+  <a href="docs/media/desktop-home.png"><img src="docs/media/desktop-home.png" width="96%" alt="Desktop Home with the OneSIT sidebar, shortcuts, academic countdown, events and SITizen Spotlight" /></a>
+</p>
+
+[More and academic date settings](docs/media/desktop-more.png) · [About OneSIT](docs/media/desktop-about.png)
 
 </details>
 

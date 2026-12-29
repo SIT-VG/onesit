@@ -17,14 +17,16 @@ for (const width of [320, 360, 430]) {
 }
 test("the Vanguard credit and About link move between the sidebar and phone footer", async ({ page }) => {
   await page.goto("/");
-  const marker = page.getByText("SIT Punggol", { exact: true });
+  const header = page.locator(".app-header");
+  const subtitle = header.getByText("Your campus companion.", { exact: true });
+  await expect(header).not.toContainText("SIT Punggol");
   const sidebar = page.locator(".rail-bottom");
   const footer = page.getByRole("contentinfo");
   const credit = "A Vanguard Student-led Initiative";
   for (const width of [1440, 721, 720, 320]) {
     await page.setViewportSize({ width, height: 844 });
     const desktop = width > 720;
-    await expect(marker).toBeVisible({ visible: desktop });
+    await expect(subtitle).toBeVisible({ visible: desktop });
     await expect(sidebar).toBeVisible({ visible: desktop });
     await expect(footer).toBeVisible({ visible: !desktop });
     const region = desktop ? sidebar : footer;
@@ -34,9 +36,9 @@ test("the Vanguard credit and About link move between the sidebar and phone foot
     if (desktop) {
       const logo = page.getByRole("link", { name: "OneSIT home" });
       const nav = page.getByRole("navigation", { name: "Main navigation" });
-      const location = (await marker.boundingBox())!;
-      expect(location.y).toBeGreaterThan((await logo.boundingBox())!.y);
-      expect(location.y).toBeLessThan((await nav.boundingBox())!.y);
+      const tagline = (await subtitle.boundingBox())!;
+      expect(tagline.y).toBeGreaterThan((await logo.boundingBox())!.y);
+      expect(tagline.y).toBeLessThan((await nav.boundingBox())!.y);
     } else {
       await footer.scrollIntoViewIfNeeded();
       const box = (await footer.boundingBox())!;
@@ -45,6 +47,24 @@ test("the Vanguard credit and About link move between the sidebar and phone foot
   }
   await footer.getByRole("link", { name: "About OneSIT" }).click();
   await expect(page).toHaveURL(/\/about$/);
+});
+
+test("desktop pages share a left edge when their content widths differ", async ({ page }) => {
+  for (const width of [1440, 1696, 1920]) {
+    await page.setViewportSize({ width, height: 960 });
+    await page.goto("/services");
+    const content = page.locator("main > .page");
+    const sidebar = page.locator(".app-header");
+    const start = (await content.boundingBox())!.x;
+    const rail = (await sidebar.boundingBox())!.x;
+    for (const route of ["/", "/events", "/more", "/about"]) {
+      await page.goto(route);
+      const box = (await content.boundingBox())!;
+      expect(box.x, `${route} at ${width}px`).toBe(start);
+      expect((await sidebar.boundingBox())!.x).toBe(rail);
+      if (route === "/more" || route === "/about") expect(box.width).toBe(780);
+    }
+  }
 });
 
 test("all four tabs remain in reach on short landscape screens", async ({ page }) => {
