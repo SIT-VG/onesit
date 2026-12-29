@@ -15,6 +15,7 @@ import {
   type Introduction,
   type Photo,
   type Profile,
+  type VanguardPillar,
 } from "../data/tribes";
 import "./tribes.css";
 
@@ -229,6 +230,39 @@ function photoFormat({ width, height }: Photo) {
   return width / height > 1.6 ? "wide" : "landscape";
 }
 
+function VanguardPillars({ pillars, account }: { pillars: VanguardPillar[]; account: string }) {
+  return (
+    <section class="tribe-pillars" aria-labelledby="vanguard-pillars">
+      <h2 id="vanguard-pillars">AY25/26 Vanguard Members</h2>
+      <div class="pillar-grid">
+        {pillars.map(({ name, postId, members }) => (
+          <article key={postId} aria-labelledby={`pillar-${postId}`}>
+            <a {...external} href={`${account}p/${postId}/?img_index=2`}>
+              <img
+                loading="lazy"
+                src={`/tribes/posts/${postId}-2.webp`}
+                width="480"
+                height="600"
+                alt=""
+              />
+              <h3 id={`pillar-${postId}`}>{name} <Icon name="external" /></h3>
+              <span class="sr-only">Open team photo on Instagram in a new tab</span>
+            </a>
+            <ul>
+              {members.map(member => (
+                <li key={member.name}>
+                  {member.name}
+                  {member.role && <span>{member.role}</span>}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function EventPhotos({ events }: { events: Photo[] }) {
   return (
     <section class="tribe-events" aria-labelledby="recent-events">
@@ -424,7 +458,10 @@ function ClubProfile({ club }: { club: Profile }) {
         )}
       </div>
       {"programme" in club ? (
-        <EventPhotos events={club.events} />
+        <>
+          <VanguardPillars pillars={club.pillars} account={account} />
+          <EventPhotos events={club.events} />
+        </>
       ) : (
         club.introductions && (
           <Committee posts={club.introductions} heading={club.introductionHeading} />

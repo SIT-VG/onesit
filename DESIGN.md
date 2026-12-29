@@ -133,7 +133,7 @@ Every listing opens a OneSIT profile. On featured cards and profiles, a social i
 
 Keep the club’s purpose and current links together. Show a dated activity where available. Start the AY25/26 EXCO list immediately below its heading. Keep each introduction image at its original proportions. Show each member’s name, role and published course with their individual portrait. Link to the exact slide. Keep people together when the club introduced them in a shared photo.
 
-Vanguard shows its AY26/27 programme beside the room photo, followed by four event photos in reading order. Keep the groups in full view, stack the photos on phones and open larger copies on request. Vanguard has no committee section.
+Vanguard shows its AY26/27 programme beside the room photo. “AY25/26 Vanguard Members” groups the names by pillar under each labelled team photo. Link the photos to the matching Instagram slides. Keep the four event photos in reading order after the pillars. Keep the groups in full view, stack the photos on phones and open larger event photos on request. Vanguard has no committee section.
 
 ## Support & Financial Aid
 

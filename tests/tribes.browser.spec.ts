@@ -140,6 +140,28 @@ test("club achievements show the correct teams and competitions on a narrow scre
   await expect(results).toHaveCount(0);
 });
 
+test("AY25/26 Vanguard Members shows the six labelled team photos and their Instagram slides", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto(directory + "/vanguard");
+  const pillars = page.getByRole("region", { name: "AY25/26 Vanguard Members", exact: true });
+  await expect(pillars.getByRole("switch")).toHaveCount(0);
+  const teams = pillars.getByRole("article");
+  await expect(teams).toHaveCount(6);
+  await expect(pillars.getByRole("listitem")).toHaveCount(27);
+  await expect(pillars.getByRole("article", { name: "Campus Connection" })).toContainText("HR & Publicity");
+  await expect(pillars.getByRole("article", { name: "Student Organisations" }).locator("li")).toHaveCount(9);
+  const posts = ["Dhabc8Wn_QG", "DhabR92HzCA", "DhabCtRH7Xm", "DhaZlizH9ml", "DhaYv0on7gd", "DhaYlhqH-AF"];
+  for (const [i, post] of posts.entries()) {
+    const link = teams.nth(i).getByRole("link");
+    await expect(link).toHaveAttribute("href", `https://www.instagram.com/sit.vanguard/p/${post}/?img_index=2`);
+    const image = link.locator("img");
+    await expect(image).toHaveAttribute("src", `/tribes/posts/${post}-2.webp`);
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate((img: HTMLImageElement) => img.decode());
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
 test("Vanguard replaces the post with the room and four event photos in order", async ({
   page,
 }) => {

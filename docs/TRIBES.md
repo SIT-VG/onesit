@@ -53,6 +53,12 @@ Badminton lists the [club committee](https://www.instagram.com/sitshuttlers/p/DT
 
 [Arts Festival](https://www.instagram.com/artsfest.sit/), [First Year Experience](https://www.instagram.com/sit.fye/) and [Inter-Cluster Games](https://www.instagram.com/sit_icg/) each published nine covers that form a single picture. Keep the teams in reading order and number their `tile` positions from 1 to 9 across the original grid. A cover without names can still link to the group post in the picture.
 
+## Vanguard pillars
+
+The six posts from 26 December 2026 introduce 27 members under “AY25/26 Vanguard Members”. Keep this group separate from the AY26/27 programme. Use the labelled team photo from slide 2 of each post, save it as `posts/<post ID>-2.webp` and link directly to that slide.
+
+The sources in display order are [Campus Connection](https://www.instagram.com/sit.vanguard/p/Dhabc8Wn_QG/?img_index=2), [Arts](https://www.instagram.com/sit.vanguard/p/DhabR92HzCA/?img_index=2), [Sports](https://www.instagram.com/sit.vanguard/p/DhabCtRH7Xm/?img_index=2), [Leadership Development](https://www.instagram.com/sit.vanguard/p/DhaZlizH9ml/?img_index=2), [Student Organisations](https://www.instagram.com/sit.vanguard/p/DhaYv0on7gd/?img_index=2) and [Wellness](https://www.instagram.com/sit.vanguard/p/DhaYlhqH-AF/?img_index=2). Campus Connection and Wellness identify individual responsibilities.
+
 ## Recent achievements
 
 The SITizen Spotlight issues of 28 April, 28 September and 2 November 2026 and their results tables cover 22 competition results across 20 clubs. The September table includes varsity swimming. Track & Field competes in the SUniG road race.

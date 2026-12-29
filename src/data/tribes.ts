@@ -59,6 +59,12 @@ export type Photo = {
   height: number;
 };
 
+export type VanguardPillar = {
+  name: string;
+  postId: string;
+  members: { name: string; role?: string }[];
+};
+
 export type ClubPost = {
   date: string;
   title: string;
@@ -93,6 +99,7 @@ export type Profile = { name: string; type: string } & (
       roles: string[];
       room: Photo;
       events: Photo[];
+      pillars: VanguardPillar[];
     })
   | (ClubRecord & { description: string })
 );
@@ -132,6 +139,69 @@ const pilotProfiles: Profile[] = [
       width: 1200,
       height: 900,
     },
+    // Slide 2 of each post identifies the AY25/26 members.
+    pillars: [
+      {
+        name: "Campus Connection",
+        postId: "Dhabc8Wn_QG",
+        members: [
+          { name: "Alani", role: "Helix" },
+          { name: "Zhi Rong", role: "HR & Publicity" },
+          { name: "Livia", role: "Club Fair" },
+          { name: "Lashika", role: "Day Zero" },
+        ],
+      },
+      {
+        name: "Arts",
+        postId: "DhabR92HzCA",
+        members: [
+          { name: "Jiemin" },
+          { name: "Sarah" },
+          { name: "Huiying" },
+          { name: "James" },
+        ],
+      },
+      {
+        name: "Sports",
+        postId: "DhabCtRH7Xm",
+        members: [
+          { name: "Celine" },
+          { name: "Kalai" },
+          { name: "Mashoud" },
+          { name: "Hwee Wen" },
+          { name: "Akmal" },
+        ],
+      },
+      {
+        name: "Leadership Development",
+        postId: "DhaZlizH9ml",
+        members: [{ name: "Jun Yu" }, { name: "En Yi" }],
+      },
+      {
+        name: "Student Organisations",
+        postId: "DhaYv0on7gd",
+        members: [
+          { name: "Naveen" },
+          { name: "Caitlyn" },
+          { name: "Jeslyn" },
+          { name: "Ashley" },
+          { name: "Anshul" },
+          { name: "Lalithhaa" },
+          { name: "Yong Ting" },
+          { name: "Cheyenne" },
+          { name: "Hinmun" },
+        ],
+      },
+      {
+        name: "Wellness",
+        postId: "DhaYlhqH-AF",
+        members: [
+          { name: "Xujie", role: "Publicity & Media" },
+          { name: "Cong Ying", role: "xSiTe micro modules" },
+          { name: "Fong Yi", role: "Oasis & Lounge" },
+        ],
+      },
+    ],
     events: [
       {
         image: "odyssey-2026",

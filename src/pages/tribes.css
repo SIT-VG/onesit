@@ -123,6 +123,7 @@
   font-size: 18px;
 }
 .tribe-groups,
+.tribe-pillars,
 .tribe-events,
 .tribe-exco {
   margin-top: 36px;
@@ -332,6 +333,7 @@
 }
 .tribe-cover img,
 .tribes figure img,
+.pillar-grid img,
 .tribe-exco img {
   display: block;
   width: 100%;
@@ -361,6 +363,42 @@
   border-left: 3px solid var(--accent);
   padding-left: 12px;
   text-wrap: pretty;
+}
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 16px;
+  margin-top: 16px;
+}
+.pillar-grid a { display: block; }
+.pillar-grid h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pillar-grid h3 svg {
+  width: 14px;
+  color: var(--accent);
+}
+.pillar-grid ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.pillar-grid ul:has(li:nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pillar-grid li span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
 }
 .tribe-photos {
   display: flex;
@@ -392,6 +430,7 @@
   height: 14px;
   color: var(--accent);
 }
+.tribe-pillars,
 .tribe-events,
 .tribe-exco {
   border-top: 1px solid var(--line);
@@ -594,6 +633,7 @@
   .tribe-list a:hover {
     color: var(--red);
   }
+  .pillar-grid a:hover h3,
   .tribe-exco a:hover :is(h3, h4),
   .tribe-photos a:hover figcaption,
   .tribe-activity .text-link:hover {
@@ -605,6 +645,9 @@
 }
 
 @container (max-width: 900px) {
+  .pillar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .tribe-overview {
     grid-template-columns: 1fr;
   }
@@ -677,6 +720,7 @@
   .tribe-cover {
     flex-basis: 34%;
   }
+  .tribe-pillars,
   .tribe-events,
   .tribe-exco {
     margin-top: 26px;
@@ -689,6 +733,9 @@
   .tribe-exco h3 {
     font-size: 15px;
   }
+}
+@container (max-width: 580px) {
+  .pillar-grid { grid-template-columns: 1fr; }
 }
 @container (max-width: 540px) {
   .tribe-photos {

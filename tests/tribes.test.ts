@@ -24,6 +24,7 @@ it("matches each profile to its directory entry, page title and local pictures",
       "programme" in profile
         ? [
             profile.room.image,
+            ...profile.pillars.map(({ postId }) => `posts/${postId}-2`),
             ...profile.events.flatMap(({ image }) => [image, image + "-small"]),
           ]
         : [
@@ -42,6 +43,20 @@ it("matches each profile to its directory entry, page title and local pictures",
   }
   const used = [...images].filter((file) => file.startsWith("posts/")).sort();
   expect(used).toEqual(readdirSync("public/tribes/posts").map((name) => "posts/" + name).sort());
+});
+
+it("matches the six 2026 Vanguard posts to 27 members without creating an EXCO", () => {
+  const vanguard = profileByHandle.get("sit.vanguard");
+  if (!vanguard || !("pillars" in vanguard)) throw new Error("Missing Vanguard pillars");
+  expect(vanguard).not.toHaveProperty("introductions");
+  expect(vanguard.pillars.map(({ name, members }) => [name, members.length])).toEqual([
+    ["Campus Connection", 4], ["Arts", 4], ["Sports", 5],
+    ["Leadership Development", 2], ["Student Organisations", 9], ["Wellness", 3],
+  ]);
+  expect(new Set(vanguard.pillars.map(p => p.postId)).size).toBe(6);
+  const members = vanguard.pillars.flatMap(p => p.members);
+  expect(new Set(members.map(m => m.name)).size).toBe(27);
+  expect(members.filter(m => m.role)).toHaveLength(7);
 });
 
 it("keeps SUniG results with the competing squads and groups each competition once", () => {
