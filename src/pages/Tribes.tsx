@@ -255,29 +255,19 @@ function VanguardPillars({ pillars, account }: { pillars: VanguardPillar[]; acco
 function EventPhotos({ events }: { events: Photo[] }) {
   return (
     <section class="tribe-events" aria-labelledby="recent-events">
-      <h2 id="recent-events">Recent events</h2>
+      <h2 id="recent-events">Recent Events</h2>
       <div class="tribe-photos">
         {events.map((photo) => (
-          <a
-            key={photo.image}
-            {...external}
-            href={`/tribes/${photo.image}.webp`}
-            data-format={photoFormat(photo)}
-          >
-            <figure>
-              <img
-                loading="lazy"
-                src={`/tribes/${photo.image}-small.webp`}
-                width={photo.width}
-                height={photo.height}
-                alt={photo.alt}
-              />
-              <figcaption>
-                {photo.caption} <Icon name="external" />
-              </figcaption>
-            </figure>
-            <span class="sr-only">Open larger photo in a new tab</span>
-          </a>
+          <figure key={photo.image} data-format={photoFormat(photo)}>
+            <img
+              loading="lazy"
+              src={`/tribes/${photo.image}-small.webp`}
+              width={photo.width}
+              height={photo.height}
+              alt={photo.alt}
+            />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
         ))}
       </div>
     </section>

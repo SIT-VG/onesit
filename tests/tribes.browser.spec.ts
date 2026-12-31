@@ -162,7 +162,7 @@ test("AY25/26 Vanguard Members shows the six labelled team photos and their Inst
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("Vanguard replaces the post with the room and four event photos in order", async ({
+test("Vanguard shows the room and four static Recent Events photos in order", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 844 });
@@ -183,7 +183,10 @@ test("Vanguard replaces the post with the room and four event photos in order", 
   await expect(page.locator(".tribe-room figcaption")).toHaveText(
     "Our home away from home, the Vanguard room! You might catch some of us hanging out here a little too often...",
   );
-  const photos = page.locator(".tribe-photos a");
+  const events = page.getByRole("region", { name: "Recent Events", exact: true });
+  await expect(events.getByRole("heading", { name: "Recent Events", exact: true })).toBeVisible();
+  await expect(events.locator('a, button, [role="link"], [role="button"], [tabindex]')).toHaveCount(0);
+  const photos = events.locator("figure");
   await expect(photos.locator("figcaption")).toHaveText([
     "Odyssey ’26",
     "New Leaders’ Briefing (NLB)",
@@ -196,18 +199,12 @@ test("Vanguard replaces the post with the room and four event photos in order", 
     "sams-orientation",
     "pdd-opening-festival",
   ].entries()) {
-    const link = photos.nth(i);
-    await expect(link).toHaveAttribute("href", "/tribes/" + image + ".webp");
-    const preview = link.locator("img");
+    const preview = photos.nth(i).locator("img");
     await expect(preview).toHaveAttribute("src", "/tribes/" + image + "-small.webp");
     await preview.scrollIntoViewIfNeeded();
     await preview.evaluate((img: HTMLImageElement) => img.decode());
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-  const [popup] = await Promise.all([page.waitForEvent("popup"), photos.last().press("Enter")]);
-  await expect(popup).toHaveURL(/\/tribes\/pdd-opening-festival\.webp$/);
-  await popup.locator("img").evaluate((img: HTMLImageElement) => img.decode());
-  await popup.close();
   for (const [width, columns] of [
     [390, 1],
     [768, 1],
