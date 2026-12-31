@@ -17,6 +17,7 @@ import {
 import { Icon } from "./components/Icon";
 import { CampusDock } from "./components/CampusDock";
 import { useRouteTransition } from "./lib/route-transition";
+import { publicPage } from "./lib/analytics";
 import { useServiceSection } from "./lib/use-service-section";
 import { DirectoryContext, restoreDirectory, useDirectory, type DirectoryHistory } from "./lib/directory-state";
 import { ServiceCard } from "./components/ServiceCard";
@@ -102,7 +103,20 @@ function VanguardCredit() {
 function Shell() {
   const location = useLocation();
   useRouteTransition(location.route);
-  const tribePath = location.path.replace(/\/$/, "");
+  const path = location.path.replace(/\/$/, "") || "/";
+  useEffect(() => {
+    if (!import.meta.env.PROD || !import.meta.env.VERCEL_PRODUCTION ||
+        window.location.origin !== site.url || !publicPage(path)) return;
+    // The analytics script can also read the original referring URL.
+    if (/[?#]/.test(document.referrer)) return;
+    let current = true;
+    void import("./lib/pageview").then(({ recordPage }) => {
+      if (current) recordPage(path);
+    }).catch(() => {
+      // Analytics may be blocked. Navigation must still work.
+    });
+    return () => { current = false; };
+  }, [path]);
   const [preferences, setPreferences] =
     useState<Preferences>(initialPreferences);
   const [now, setNow] = useState<Date | null>(null);
@@ -202,7 +216,7 @@ function Shell() {
                 <Route path="/transport" component={Transport} />
                 <Route path="/useful-links" component={UsefulLinks} />
                 <Route path="/support" component={Support} />
-                {tribeRoutes.includes(tribePath) && <Route path={tribePath} component={Tribes} />}
+                {tribeRoutes.includes(path) && <Route path={path} component={Tribes} />}
                 <Route path="/events" component={Events} />
                 <Route path="/more" component={More} />
                 <Route path="/about" component={About} />
@@ -610,6 +624,12 @@ function About() {
         privacy policies. OneSIT stores personal settings in your browser and
         does not collect your school credentials. The transport screen requests
         bus estimates from ArriveLah. Feedback appears on the public board as soon as you post it.
+      </p>
+      <p class="help-note">
+        We use Vercel Web Analytics to count visitors and page views on public
+        pages. We exclude feedback, moderation and newsletter tools. We remove
+        query strings and page fragments and do not record searches, shortcut
+        clicks or personal settings.
       </p>
     </div>
   );

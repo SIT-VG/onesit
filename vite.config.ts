@@ -2,6 +2,9 @@ import preact from "@preact/preset-vite";
 import { defineConfig } from "vite";
 import tribePages from "./src/data/tribe-pages.json" with { type: "json" };
 export default defineConfig({
+  define: {
+    "import.meta.env.VERCEL_PRODUCTION": process.env.VERCEL_ENV === "production",
+  },
   plugins: [
     preact({
       prerender: {
