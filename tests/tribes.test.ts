@@ -1,8 +1,63 @@
 import { existsSync, readdirSync } from "node:fs";
 import { expect, it } from "vitest";
 import { directory } from "../src/data/club-directory";
-import { introductionCards, profiles, profileByHandle } from "../src/data/tribes";
+import { introductionCards, profiles, profileByHandle, searchClubs } from "../src/data/tribes";
 import { tribeRoutes, pageMeta } from "../src/data/site";
+
+it("finds every profile by each of its keywords in all its directory groups", () => {
+  for (const club of profiles) {
+    const keywords = club.keywords.map((word) => word.trim().toLowerCase());
+    expect(keywords, club.slug).not.toContain("");
+    expect(keywords.length, club.slug).toBeGreaterThan(0);
+    expect(new Set(keywords).size, club.slug).toBe(keywords.length);
+    for (const keyword of keywords) {
+      const groups = searchClubs(keyword)
+        .filter(({ entries }) => entries.some(({ handle }) => handle === club.handle))
+        .map(({ type }) => type);
+      expect(groups.join(" · "), `${club.slug} via ${keyword}`).toBe(club.type);
+    }
+  }
+});
+
+it("keeps programme abbreviations distinct from unrelated partial matches", () => {
+  const names = (query: string) =>
+    searchClubs(query).flatMap((group) => group.entries.map((entry) => entry.name));
+  expect(names("ai")).toEqual(["Applied Artificial Intelligence SMC"]);
+  expect(names("OT")).toEqual(["Occupational Therapy SMC"]);
+  expect(names("CS")).toEqual(["Computing Science SMC"]);
+  expect(names("GG")).toEqual(["Gamers' Guild"]);
+  expect(names("IT")).toHaveLength(5);
+  expect(names("art")).not.toContain("Darts");
+  expect(names("art")).not.toContain("Karate");
+  expect(names("!!!")).toEqual([]);
+  expect(names("TUM")).toEqual(["Electronics and Data Engineering SMC", "Chemical Engineering SMC"]);
+  expect(names("e-sports")).toEqual(["Gamers' Guild"]);
+  expect(names("Gamers Guild")).toEqual(["Gamers' Guild"]);
+  expect(names("cajon")).toEqual(["BRIO"]);
+  expect(names("photo & media")).toEqual(["Photo and Media"]);
+  expect(names("@sit.gg")).toEqual(["Gamers' Guild"]);
+});
+
+it("keeps exact directory types separate from clubs that mention them", () => {
+  for (const group of directory) {
+    expect(searchClubs(group.type.toLowerCase())).toEqual([group]);
+  }
+});
+
+it("finds interests in keywords, descriptions and Vanguard roles", () => {
+  const handles = (query: string) =>
+    searchClubs(query).flatMap((group) => group.entries.map((entry) => entry.handle));
+  expect(handles("  GaMiNg ")).toEqual(["sit.gg", "dp.smc"]);
+  expect(handles("photography")).toEqual(["sit.pamc"]);
+  expect(handles("photo   walks")).toEqual(["sit.pamc"]);
+  expect(handles("first-aid")).toEqual(["sitredcross", "sit.cdlionhearters"]);
+  expect(handles("student voice")).toEqual(["sit.vanguard"]);
+  expect(handles("coding")).toContain("sitech.developersclub");
+  expect(handles("DJ")).toContain("sit.audiowerks");
+  expect(handles("@gaming")).toEqual([]);
+  expect(handles("art")).not.toContain("sitfoodieconnect");
+  expect(searchClubs("  ")).toBe(directory);
+});
 
 it("matches each profile to its directory entry, page title and local pictures", () => {
   const base = "/find-your-tribe";

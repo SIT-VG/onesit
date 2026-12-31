@@ -11,6 +11,7 @@ import {
   introductionCards,
   profileByHandle,
   profiles,
+  searchClubs,
   type ClubPost,
   type Introduction,
   type Photo,
@@ -113,20 +114,8 @@ function ClubList({ group }: { group: (typeof directory)[number] }) {
 
 function Directory() {
   const { query, setQuery, remember } = useDirectory(base);
-  const term = query.trim().toLowerCase();
-  const results = term
-    ? directory
-        .map(({ type, entries }) => ({
-          type,
-          entries: entries.filter(({ name, handle, cluster }) => {
-            const profile = profileByHandle.get(handle);
-            return [name, "@" + handle, type, cluster, profile?.name].some((value) =>
-              value?.toLowerCase().includes(term),
-            );
-          }),
-        }))
-        .filter((group) => group.entries.length)
-    : directory;
+  const term = query.trim();
+  const results = searchClubs(term);
   const count = results.reduce((sum, group) => sum + group.entries.length, 0);
 
   return (
@@ -138,10 +127,10 @@ function Directory() {
         <h1>Find Your Tribe</h1>
         <label class="search-field">
           <Icon name="search" />
-          <span class="sr-only">Search clubs by name, type or Instagram handle</span>
+          <span class="sr-only">Search clubs by name, interest, type or Instagram handle</span>
           <input
             type="search"
-            placeholder="Club, type or @handle"
+            placeholder="Club, interest or @handle"
             value={query}
             onInput={(e) => setQuery(e.currentTarget.value)}
           />

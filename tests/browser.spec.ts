@@ -136,7 +136,7 @@ test("mobile services retain icons, disabled state and favourites", async ({
   page.on("request", (r) => requests.push(r.url()));
   await page.goto("/services");
   await expect(
-    page.getByRole("heading", { name: "Campus, connected." }),
+    page.getByRole("heading", { name: "All of SIT in one place." }),
   ).toBeVisible();
   const previews = page.locator(".service-soon");
   await expect(previews.locator("h3")).toHaveText(["Campus Facilities", "GPA Calculator"]);

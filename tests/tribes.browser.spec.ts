@@ -227,6 +227,40 @@ test("Vanguard replaces the post with the room and four event photos in order", 
   }
 });
 
+test("searching by interest opens the right club and restores the query on return", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto(directory);
+  const search = page.getByRole("searchbox", { name: /interest/ });
+  const result = page.locator(".tribe-result a");
+  await search.fill("gaming");
+  await expect(result).toHaveText(["Gamers' Guild", "DigiPen SMC"]);
+  await result.first().click();
+  await expect(page).toHaveURL(directory + "/gamers-guild");
+  await page.goBack();
+  await expect(search).toHaveValue("gaming");
+  await search.fill("photography");
+  await expect(result).toHaveText(["Photo and Media"]);
+  await result.click();
+  await expect(page).toHaveURL(directory + "/photo-and-media");
+});
+
+test("interest searches keep the right categories and short programme codes", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(directory);
+  const search = page.getByRole("searchbox");
+  const results = page.locator(".tribe-result a");
+  await search.fill("martial arts");
+  await expect(page.locator(".tribe-result h3")).toHaveText(["Varsity Teams", "Sports Clubs"]);
+  await expect(results.filter({ hasText: "Karate" })).toHaveCount(2);
+  await expect(results.filter({ hasText: "Kickboxing" })).toHaveCount(1);
+  await search.fill("ot");
+  await expect(results).toHaveText(["Occupational Therapy SMC"]);
+  await expect(page.locator(".tribe-result h4")).toHaveText("Health and Social Sciences");
+  await search.fill("TKD");
+  await expect(results).toHaveText(["Taekwondo", "Taekwondo"]);
+  await expect(page).toHaveURL(directory);
+});
+
 test("directory search respects sports groups, handles and programme clusters", async ({
   page,
 }) => {

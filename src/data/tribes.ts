@@ -78,6 +78,8 @@ export type ClubPost = {
 type Identity = {
   slug: string;
   handle: string;
+  /** Related interests, alternative names and common abbreviations for the directory. */
+  keywords: string[];
   initials?: string;
   noInstagram?: boolean;
   links: { icon: SocialIconName; label: string; url: string }[];
@@ -122,6 +124,7 @@ const pilotProfiles: Profile[] = [
     slug: "vanguard",
     name: "SIT Vanguard",
     handle: "sit.vanguard",
+    keywords: ["VG", "student leadership", "student representation", "campus traditions", "student feedback"],
     type: "Leadership",
     programme: "AY26/27 Vanguard Programme",
     roles: [
@@ -237,6 +240,7 @@ const pilotProfiles: Profile[] = [
     slug: "ieee",
     name: "IEEE SIT Student Branch",
     handle: "ieee.sit",
+    keywords: ["IEEE", "electrical engineering", "electronics engineering", "engineering society"],
     type: "Student Industry Chapters",
     quote: "Promoting IEEE’s mission through events & seminars at SIT.",
     description:
@@ -294,6 +298,7 @@ const pilotProfiles: Profile[] = [
     slug: "cdm",
     name: "Communication and Digital Media SMC",
     handle: "sit_cdm",
+    keywords: ["CDM", "communications", "media studies", "digital communications", "content creation"],
     type: "Student Management Committees",
     quote: "We’re here to foster a strong and connected CDM community",
     quoteUrl: cdm + "p/DTugxM0k_HI/",
@@ -337,3 +342,58 @@ export const profiles: Profile[] = [
 ];
 
 export const profileByHandle = new Map(profiles.map((club) => [club.handle, club]));
+
+function words(text: string) {
+  return text.toLowerCase()
+    .normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/['’]/g, "")
+    .replace(/&/g, " and ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+// A short keyword such as OT should find Occupational Therapy, not Photo and Media.
+const shortKeywords = new Map<string, Set<string>>();
+const interests = new Map<string, string[]>();
+for (const club of profiles) {
+  const details = "description" in club ? [club.description] : club.roles;
+  const phrases = [club.name, ...club.keywords, ...details];
+  interests.set(club.handle, phrases.map((phrase) => ` ${words(phrase)} `));
+  for (const keyword of club.keywords) {
+    if (keyword.length > 3) continue;
+    const key = keyword.toLowerCase();
+    const handles = shortKeywords.get(key) ?? new Set<string>();
+    handles.add(club.handle);
+    shortKeywords.set(key, handles);
+  }
+}
+
+export function searchClubs(query: string) {
+  const term = query.trim().toLowerCase().replace(/\s+/g, " ");
+  if (!term) return directory;
+  const category = directory.find(({ type }) => type.toLowerCase() === term);
+  if (category) return [category];
+
+  const exact = shortKeywords.get(term);
+  const interest = words(term);
+  // Short queries match the start of a name or a whole word in the description.
+  // For example, "art" finds Performing Arts but skips Darts and "martial arts".
+  const short = interest.length > 0 && interest.length <= 3;
+  const prefix = short ? ` ${interest} ` : ` ${interest}`;
+  function matchesLabel(label: string) {
+    if (short) return ` ${words(label)}`.includes(` ${interest}`);
+    return label.toLowerCase().includes(term);
+  }
+  return directory
+    .map(({ type, entries }) => ({
+      type,
+      entries: entries.filter(({ name, handle, cluster }) => {
+        if (exact) return exact.has(handle);
+        if (term.startsWith("@")) return handle.toLowerCase().startsWith(term.slice(1));
+        const labels = [name, handle, type, cluster, profileByHandle.get(handle)?.name];
+        return labels.some((label) => label && matchesLabel(label)) ||
+          (interest.length >= 2 && interests.get(handle)?.some((phrase) => phrase.includes(prefix)));
+      }),
+    }))
+    .filter((group) => group.entries.length);
+}

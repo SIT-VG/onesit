@@ -291,7 +291,7 @@ function Services() {
   return (
     <div class="page">
       <PageHeading
-        title="Campus, connected."
+        title="All of SIT in one place."
         description="Your everyday services, one tap away."
       />
       <div class="service-tools">

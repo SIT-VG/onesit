@@ -6,6 +6,12 @@ Reviewed on 16 December 2026. OneSIT has 150 profiles across 163 listings. The d
 
 [Find Your Tribe at SIT](https://www.singaporetech.edu.sg/life-at-sit/find-your-tribe) supplies the groups, programme clusters and Instagram destinations in `src/data/club-directory.ts`. The 163 listings include Vanguard under Leadership. Some sports have both a varsity team and a recreational club with the same account. Keep both listings.
 
+## Search by interest
+
+Add a `keywords` list to each profile in `src/data/club-profiles.ts` or, for the three pilot profiles, `src/data/tribes.ts`. Include common abbreviations, alternative names and related interests that students might type. For example, Gamers' Guild includes `gaming` and `esports`. Shared teams use the same keywords in both listings.
+
+Search already checks names, types, programme clusters, Instagram handles and descriptions or Vanguard roles. A two or three letter keyword such as `OT` takes priority over partial matches. Start with `@` to search handles only. Searches run in the browser.
+
 ## Featured This Week
 
 SIT Vanguard always appears first. The second card rotates through varsity teams, sports clubs and performing arts groups. The third rotates through all remaining profiles. Shared sports accounts get one turn. Each group completes its own rotation before repeating.

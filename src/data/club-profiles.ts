@@ -5,6 +5,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "community-service-club",
     handle: "sit.csc",
+    keywords: ["CSC", "volunteering", "community outreach", "charity", "arts and crafts", "community work"],
     quote: "Where empowered individuals serve from the heart, beyond the self, for the community.",
     links: [
       {
@@ -83,6 +84,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "magical-hearts",
     handle: "sitmagicalhearts",
+    keywords: ["volunteering", "magicians", "magic tricks", "stage magic", "community outreach"],
     quote: "Founded to Empower the Community through Magic",
     links: [
       {
@@ -170,6 +172,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "project-inclusgive",
     handle: "sit.projectinclusgive",
+    keywords: ["volunteering", "disability support", "inclusion", "accessibility", "special needs"],
     quote: "Embracing Disabilities, Promoting Inclusivity",
     links: [
       {
@@ -243,6 +246,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "project-youth",
     handle: "sit.projectyouth",
+    keywords: ["volunteering", "youth mentoring", "youth development", "community outreach"],
     quote: "Providing support for Youths to discover their aspirations and develop into resilient & confident individuals",
     links: [
       {
@@ -348,6 +352,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "red-cross-youth",
     handle: "sitredcross",
+    keywords: ["RCY", "volunteering", "blood drive", "emergency response", "psychological first aid"],
     links: [
       {
         icon: "telegram",
@@ -421,6 +426,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "rotaract",
     handle: "sitrotaractclub",
+    keywords: ["volunteering", "charity", "community outreach", "rotary club"],
     links: [
       {
         icon: "telegram",
@@ -439,6 +445,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "sitintegrates",
     handle: "sitintegrates",
+    keywords: ["volunteering", "migrant worker outreach", "social inclusion", "community integration"],
     quote: "Making Singapore a 2nd home for our migrant brothers since 2021!",
     links: [
       {
@@ -548,6 +555,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "sitizen-ambassadors",
     handle: "sit.sams",
+    keywords: ["SAMs", "student ambassadors", "campus ambassadors", "university outreach", "student leadership"],
     links: [
       {
         icon: "website",
@@ -623,6 +631,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "cyberh4ts",
     handle: "sit.cyberh4ts",
+    keywords: ["cyber hats", "cyberhats", "cyber security", "ethical hacking", "CTF", "capture the flag", "information security", "IT"],
     quote: "Student-led cybersecurity club @ Singapore Institute of Technology focused on learning, hands-on skills, and community events like CTFs and workshops!",
     links: [
       {
@@ -676,6 +685,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "isaca",
     handle: "isaca.sit",
+    keywords: ["IT", "IT audit", "cyber security", "information security", "IT governance", "technology risk"],
     links: [
       {
         icon: "telegram",
@@ -756,6 +766,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "ies",
     handle: "ies.sit",
+    keywords: ["professional engineering", "engineering society", "engineering careers"],
     links: [],
     introductions: [
       {
@@ -791,6 +802,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "imeche",
     handle: "situofg.imeche.sc",
+    keywords: ["mechanical design", "mech eng", "engineering society", "student engineering projects"],
     quote: "Improving the world through Engineering",
     links: [],
     activity: {
@@ -838,6 +850,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "pcma",
     handle: "sitpcma",
+    keywords: ["MICE", "event planning", "event management", "business conferences", "conventions"],
     links: [],
     activity: {
       title: "PCMA Connect 2026",
@@ -924,6 +937,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "pmi",
     handle: "sit.pmi",
+    keywords: ["project planning", "managing projects", "project managers", "PM"],
     links: [
       {
         icon: "linktree",
@@ -1010,6 +1024,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "swe",
     handle: "sit.swe",
+    keywords: ["women in STEM", "women in engineering", "female engineers", "engineering careers"],
     quote: "Our aim is to empower women to achieve their fullest potential in STEM while demonstrating diversity & inclusion",
     links: [
       {
@@ -1073,6 +1088,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "asme",
     handle: "sit.asme",
+    keywords: ["mechanical design", "mech eng", "engineering society", "mechanical systems"],
     links: [],
     introductions: [
       {
@@ -1140,6 +1156,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "action-for-environmental-conservation",
     handle: "aec.sit",
+    keywords: ["AEC", "nature walks", "sustainability", "ecology", "cleanups", "volunteering"],
     quote: "A conscious start for a better tomorrow!",
     links: [
       {
@@ -1221,6 +1238,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "adventure",
     handle: "sit.dare",
+    keywords: ["hiking", "trekking", "trail walks", "outdoor recreation"],
     quote: "Daring Adventures, Real Experience",
     links: [
       {
@@ -1313,6 +1331,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "aviation-society",
     handle: "sit.aviation",
+    keywords: ["flying", "aircraft", "planes", "aerospace", "drone flying"],
     quote: "Come Fly with Us!",
     links: [],
     activity: {
@@ -1400,6 +1419,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "astronomers",
     handle: "sit.astronomers",
+    keywords: ["astronomy", "stargazing", "astrophotography", "space", "stars"],
     links: [
       {
         icon: "telegram",
@@ -1473,6 +1493,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "cd-lionhearters",
     handle: "sit.cdlionhearters",
+    keywords: ["civil defence", "CDLH", "first responders", "emergency response", "volunteering"],
     quote: "Empowering students to be First Responders",
     links: [],
     activity: {
@@ -1548,6 +1569,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "darts",
     handle: "sit.darts",
+    keywords: ["dartboard", "dart throwing", "target sports", "bullseye"],
     quote: "Shoot for the skies, fulfill your full potential, one dart at a time",
     links: [
       {
@@ -1641,6 +1663,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "digital-sustainability-club",
     handle: "sit_dgsc",
+    keywords: ["DGSC", "green tech", "sustainable technology", "digital art", "eco friendly computing", "green computing"],
     links: [
       {
         icon: "telegram",
@@ -1721,6 +1744,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "film-society",
     handle: "sit.filmsociety",
+    keywords: ["movies", "cinema", "film screenings", "movie discussions"],
     quote: "Celebrating the magic of cinema, we bring together film lovers for screenings and discussions that inspire!",
     links: [],
     activity: {
@@ -1802,6 +1826,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "foodie-connect",
     handle: "sitfoodieconnect",
+    keywords: ["cafe hopping", "food tasting", "dining", "food drives", "food lovers"],
     links: [],
     activity: {
       title: "Spring café hopping",
@@ -1888,6 +1913,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "gamers-guild",
     handle: "sit.gg",
+    keywords: ["GG", "gaming", "video games", "esports", "e-sports", "LAN party"],
     quote: "It’s not gg with GG~",
     links: [
       {
@@ -1991,6 +2017,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "indian-cultural-club",
     handle: "sit.indianculturalclub",
+    keywords: ["ICC", "Indian arts", "Indian culture", "cultural performances", "Tamil theatre"],
     quote: "Create a Community within SIT centred around Pillars of Indian Culture",
     links: [],
     activity: {
@@ -2072,6 +2099,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "international-student-network",
     handle: "sit.internationalstudents",
+    keywords: ["ISN", "overseas students", "international students", "cultural exchange", "social outings"],
     quote: "Global Learners, Growing Community",
     links: [],
     activity: {
@@ -2157,6 +2185,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "investment-and-commerce",
     handle: "sitinvest",
+    keywords: ["finance", "stock market", "trading", "financial markets", "investing"],
     quote: "Investing in knowledge, connections & tomorrow.",
     links: [
       {
@@ -2176,6 +2205,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "japanese-culture-club",
     handle: "sit.jcc",
+    keywords: ["JCC", "Japanese arts", "Japan", "model building", "plastic models"],
     quote: "Experience Japan with us",
     links: [],
     activity: {
@@ -2257,6 +2287,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "motorcycle",
     handle: "sitmotorcycleclub",
+    keywords: ["motorbike", "motorcycling", "bikers", "motorcycle riding"],
     quote: "Let's hit the road, create memories, and experience the freedom of the ride together!",
     links: [
       {
@@ -2350,6 +2381,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "public-speaking",
     handle: "sit.publicspeakingclub",
+    keywords: ["presentations", "storytelling", "speeches", "communication skills", "oratory"],
     quote: "Grow your Confidence with Us!",
     links: [
       {
@@ -2431,6 +2463,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "reading",
     handle: "sit.readingclub",
+    keywords: ["book club", "literature", "book discussions", "readers"],
     quote: "We are not your usual reading club",
     links: [
       {
@@ -2479,6 +2512,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "scuba-diving",
     handle: "sit.scuba",
+    keywords: ["underwater", "ocean conservation", "marine conservation", "water sports"],
     quote: "Fun, Accessible and Meaningful",
     links: [],
     activity: {
@@ -2554,6 +2588,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "sign-language",
     handle: "sit.signlanguage",
+    keywords: ["signing", "deaf community", "accessibility", "nonverbal communication", "signing workshop"],
     quote: "Sign it out LOUD 📢!!",
     links: [
       {
@@ -2635,6 +2670,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "sitech-developers",
     handle: "sitech.developersclub",
+    keywords: ["coding", "programming", "software development", "app development", "hackathons", "HackRift", "IT"],
     quote: "Empowering student developers and fostering a community of passionate tech individuals",
     links: [
       {
@@ -2705,6 +2741,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "sitourism",
     handle: "sitourism_",
+    keywords: ["hospitality", "travel", "hotel management", "hotel tours"],
     links: [
       {
         icon: "linktree",
@@ -2773,6 +2810,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "viva-voce",
     handle: "sitvivavoce",
+    keywords: ["emceeing", "MC", "public speaking", "event hosting", "master of ceremonies"],
     links: [
       {
         icon: "linktree",
@@ -2865,6 +2903,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "wau-malay-cultural-society",
     handle: "sit.waumcs",
+    keywords: ["MCS", "Malay culture", "Malay traditions", "cultural activities"],
     links: [
       {
         icon: "telegram",
@@ -3042,6 +3081,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "whiskurs",
     handle: "sitwhiskurs",
+    keywords: ["animal care", "pets", "animal lovers", "animal welfare"],
     links: [],
     activity: {
       title: "Meeting the animals",
@@ -3116,6 +3156,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "diversity-and-inclusion-student-advocates",
     handle: "sit.disa",
+    keywords: ["DISA", "inclusion advocacy", "equality", "belonging", "student wellbeing"],
     quote: "We are a student group that advocates for inclusivity & community wellness at @singaporetech",
     links: [
       {
@@ -3197,6 +3238,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "peer-supporters",
     handle: "sit.peersupporters",
+    keywords: ["mental health", "peer support", "stress management", "emotional support", "wellbeing"],
     quote: "creating a SAFE and SUPPORTIVE student community",
     links: [],
     activity: {
@@ -3261,6 +3303,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "audiowerks",
     handle: "sit.audiowerks",
+    keywords: ["DJ", "DJing", "music mixing", "turntables", "live music"],
     links: [],
     activity: {
       title: "Matcha Rave",
@@ -3335,6 +3378,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "ballroom",
     handle: "sit.ballroom",
+    keywords: ["dance", "ballroom dancing", "partner dance", "couples dance"],
     links: [
       {
         icon: "linktree",
@@ -3399,6 +3443,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "brio",
     handle: "sit.brio",
+    keywords: ["cajon", "box drum", "drumming", "music", "percussion ensemble", "drums"],
     links: [],
     activity: {
       title: "Cajon in Society",
@@ -3451,6 +3496,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "breakers",
     handle: "sit.breakers",
+    keywords: ["breakdance", "breakdancing", "street dance", "b-boy", "b-girl", "dance"],
     links: [],
     activity: {
       title: "Inter-university breaking session",
@@ -3520,6 +3566,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "chinese-orchestra",
     handle: "sitchineseorchestra",
+    keywords: ["CO", "Chinese music", "orchestral music", "traditional music"],
     links: [
       {
         icon: "linktree",
@@ -3612,6 +3659,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "dstreak-flo",
     handle: "sit.df",
+    keywords: ["jazz dance", "dance", "dancing", "choreography", "dstreak"],
     links: [
       {
         icon: "linktree",
@@ -3698,6 +3746,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "dancesport",
     handle: "sit.dancesport",
+    keywords: ["dance sport", "competitive dance", "partner dance", "ballroom dancing"],
     achievements: [
       {
         competition: "15th TDA Championships 2026",
@@ -3801,6 +3850,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "dikir-barat",
     handle: "sitdikirbarat",
+    keywords: ["Malay music", "traditional Malay performance", "group vocals", "rhythm"],
     achievements: [
       {
         competition: "Piala Suara Serumpun 2026",
@@ -3909,6 +3959,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "guitar-ensemble",
     handle: "sitguitar",
+    keywords: ["guitarists", "string instruments", "music", "guitar playing"],
     links: [],
     activity: {
       title: "Beginner masterclass",
@@ -3978,6 +4029,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "just-singers",
     handle: "sit.justsingers",
+    keywords: ["acapella", "a cappella", "vocal harmony", "singing", "vocal music", "choir"],
     quote: "No instruments. Just voices. Just Singers.",
     links: [
       {
@@ -4065,6 +4117,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "malay-dance",
     handle: "sitmalay.dance",
+    keywords: ["traditional Malay dance", "Malay culture", "dancing", "traditional dance"],
     links: [
       {
         icon: "linktree",
@@ -4140,6 +4193,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "muzeka",
     handle: "sit.muzeka",
+    keywords: ["live band", "live music", "singing", "instrumentalists", "jamming"],
     links: [
       {
         icon: "linktree",
@@ -4231,6 +4285,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "nritya",
     handle: "sit.nritya",
+    keywords: ["Indian performing arts", "Indian culture", "dancing", "dance choreography"],
     links: [],
     activity: {
       title: "The final performance of 2026",
@@ -4293,6 +4348,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "photo-and-media",
     handle: "sit.pamc",
+    keywords: ["PAMC", "videography", "camera", "photographers", "photo walk"],
     quote: "Capturing Moments, Crafting Stories",
     links: [
       {
@@ -4369,6 +4425,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "pianissimo",
     handle: "sit.pianissimo",
+    keywords: ["pianists", "keyboard", "piano music", "piano playing"],
     links: [],
     activity: {
       title: "The Melodies We Return To",
@@ -4411,6 +4468,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "poco-a-poco",
     handle: "sit.pocoapoco",
+    keywords: ["dancing", "dance choreography", "beginner dance", "storytelling"],
     quote: "No experience needed!",
     links: [],
     activity: {
@@ -4498,6 +4556,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "recreational-dance",
     handle: "sit.recreationaldance",
+    keywords: ["Latin dance", "social dance", "salsa dancing", "partner dance"],
     quote: "Salsa, Shines, Social Dance",
     links: [
       {
@@ -4560,6 +4619,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "soul-extreme",
     handle: "soul.extreme",
+    keywords: ["hiphop", "hip hop dance", "street dancing", "dance crew", "popping"],
     links: [
       {
         icon: "linktree",
@@ -4652,6 +4712,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "string-ensemble",
     handle: "sit.stringensemble",
+    keywords: ["strings", "string quartet", "classical music", "bowed instruments"],
     links: [],
     activity: {
       title: "Community Engagement Appreciation Day",
@@ -4721,6 +4782,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "symphonique",
     handle: "sit.symphonique",
+    keywords: ["concert band", "wind band", "band music", "instrumental music"],
     links: [
       {
         icon: "website",
@@ -4812,6 +4874,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "vocalist-insight",
     handle: "sit.vocalistinsight",
+    keywords: ["singing", "singers", "live music", "vocals", "instrumentalists"],
     links: [],
     activity: {
       title: "SITizen Day 2026",
@@ -4863,6 +4926,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "arts-festival",
     handle: "artsfest.sit",
+    keywords: ["arts fest", "artsfest", "festival planning", "performing arts events", "event production"],
     links: [
       {
         icon: "telegram",
@@ -5047,6 +5111,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "first-year-experience",
     handle: "sit.fye",
+    keywords: ["FYE", "freshmen", "freshers", "orientation", "welcome activities"],
     links: [
       {
         icon: "linktree",
@@ -5413,6 +5478,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "inter-cluster-games",
     handle: "sit_icg",
+    keywords: ["ICG", "intercluster games", "sports competition", "cluster sports"],
     quote: "Five Clusters | One Champion",
     links: [
       {
@@ -5651,6 +5717,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "sitizen-yearbook",
     handle: "sit.yearbook",
+    keywords: ["year book", "graduation", "student publications", "editing", "class photos"],
     quote: "Dedicated to creating an authentic and holistic keepsake for every graduating SITIzen.",
     links: [],
     activity: {
@@ -5810,6 +5877,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "archery",
     handle: "sit_archery",
+    keywords: ["bow and arrow", "target shooting", "archers", "target sports"],
     links: [],
     activity: {
       title: "Class of 2026",
@@ -5850,6 +5918,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "badminton",
     handle: "sitshuttlers",
+    keywords: ["shuttlecock", "shuttlers", "racket sports", "racquet sports"],
     links: [],
     activity: {
       title: "Shuttlers Open",
@@ -5940,6 +6009,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "basketball",
     handle: "sitbasketball",
+    keywords: ["bball", "hoops", "basket ball", "team sports"],
     links: [],
     activity: {
       title: "Men’s varsity trials",
@@ -6026,6 +6096,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "bowling",
     handle: "sitbowlingclub",
+    keywords: ["tenpin", "ten pin bowling", "bowling alley", "bowlers"],
     achievements: [
       {
         competition: "SUniG 2026",
@@ -6130,6 +6201,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "canoeing",
     handle: "sitcanoeing",
+    keywords: ["paddling", "canoe racing", "water sports", "paddle sports"],
     achievements: [
       {
         competition: "Inter-Tertiary & Alumni Canoe Sprint Championships 2026",
@@ -6189,6 +6261,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "cuesports",
     handle: "sitcuesports",
+    keywords: ["cue sports", "billiards", "pool table", "pool players"],
     achievements: [
       {
         competition: "ARC College Challenge Cup 2026",
@@ -6272,6 +6345,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "dragon-boat",
     handle: "sitdb",
+    keywords: ["DB", "dragonboat", "paddling", "boat racing", "water sports"],
     links: [],
     activity: {
       title: "Singapore Regatta Waterfest",
@@ -6332,6 +6406,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "floorball",
     handle: "sitfloorball",
+    keywords: ["floor ball", "indoor hockey", "stick sports", "team sports"],
     achievements: [
       {
         competition: "SUniG 2026",
@@ -6397,6 +6472,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "mens-football",
     handle: "sitfootball",
+    keywords: ["soccer", "men's football", "men's soccer", "field sports", "team sports"],
     introductionHeading: "AY25/26 Team Captains",
     links: [],
     activity: {
@@ -6421,6 +6497,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "womens-football",
     handle: "sitwft",
+    keywords: ["soccer", "women's football", "women's soccer", "field sports", "team sports"],
     links: [],
     activity: {
       title: "A match against SMU",
@@ -6433,6 +6510,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "golf",
     handle: "sitgolfclub",
+    keywords: ["golfing", "putting", "golf swing", "driving range"],
     quote: "Practice Winning Everyday",
     links: [
       {
@@ -6538,6 +6616,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "handball",
     handle: "sithandball",
+    keywords: ["team handball", "indoor handball", "team sports", "Wolves"],
     achievements: [
       {
         competition: "SUniG 2026",
@@ -6607,6 +6686,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "judo",
     handle: "sitjudo",
+    keywords: ["martial arts", "grappling", "throws", "combat sports"],
     links: [],
     activity: {
       title: "An introduction to judo",
@@ -6619,6 +6699,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "karate",
     handle: "sit_karate",
+    keywords: ["martial arts", "combat sports", "karateka", "striking"],
     quote: "A black belt is not the end, it is the very beginning",
     links: [
       {
@@ -6712,6 +6793,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "netball",
     handle: "sitnetball",
+    keywords: ["net ball", "court sports", "team sports"],
     achievements: [
       {
         competition: "SUniG 2026",
@@ -6730,6 +6812,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "powerlifting",
     handle: "sitpowerlifting",
+    keywords: ["power lifting", "weight training", "strength training", "gym", "lifting"],
     achievements: [
       {
         competition: "Powerlifting Tertiary Nationals 2026",
@@ -6811,6 +6894,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "rock-climbing",
     handle: "sitrockclimbingclub",
+    keywords: ["rockclimbing", "sport climbing", "climbers", "bouldering", "SNCS"],
     achievements: [
       {
         competition: "NUS BoulderActive 2026",
@@ -6919,6 +7003,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "rugby",
     handle: "sitrugby",
+    keywords: ["contact rugby", "contact sports", "team sports", "Bears"],
     achievements: [
       {
         competition: "Singapore Rugby Union Tertiary Sevens 2026",
@@ -6979,6 +7064,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "silat",
     handle: "sitsilat",
+    keywords: ["pencak silat", "martial arts", "combat sports", "Malay martial arts"],
     achievements: [
       {
         competition: "SIT Tertiary Silat Championship 2026",
@@ -7073,6 +7159,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "squash",
     handle: "sit.squash",
+    keywords: ["racket sports", "racquet sports", "squash court"],
     links: [
       {
         icon: "linktree",
@@ -7181,6 +7268,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "varsity-swimming",
     handle: "sit.swimming",
+    keywords: ["competitive swimming", "swim team", "aquatics", "water sports"],
     achievements: [
       {
         competition: "SUniG 2026",
@@ -7223,6 +7311,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "table-tennis",
     handle: "sit.tabletennis",
+    keywords: ["ping pong", "pingpong", "tabletennis", "racket sports", "racquet sports"],
     links: [],
     activity: {
       title: "Home games at Punggol",
@@ -7333,6 +7422,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "taekwondo",
     handle: "sittaekwondo",
+    keywords: ["TKD", "tae kwon do", "taekwon-do", "martial arts", "combat sports", "kicking"],
     links: [
       {
         icon: "telegram",
@@ -7419,6 +7509,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "tchoukball",
     handle: "sit_tchoukball",
+    keywords: ["tchouk ball", "rebound sports", "team sports"],
     achievements: [
       {
         competition: "SUniG 2026",
@@ -7492,6 +7583,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "tennis",
     handle: "sit.tennis",
+    keywords: ["lawn tennis", "racket sports", "racquet sports", "court sports"],
     links: [],
     activity: {
       title: "Meeting the tennis club",
@@ -7554,6 +7646,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "touch-rugby",
     handle: "sit.touch",
+    keywords: ["touch football", "non contact rugby", "team sports", "Blackbucks"],
     achievements: [
       {
         competition: "SUniG 2026",
@@ -7576,6 +7669,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "track-and-field",
     handle: "sit.tracknfield",
+    keywords: ["athletics", "running", "sprinting", "long distance", "track n field"],
     achievements: [
       {
         competition: "SUniG 2026",
@@ -7620,6 +7714,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "ultimate-frisbee",
     handle: "sit.ultimate",
+    keywords: ["ultimate disc", "disc sports", "frisbee", "team sports"],
     achievements: [
       {
         competition: "SUniG 2026",
@@ -7639,6 +7734,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "volleyball",
     handle: "sit.volleyball",
+    keywords: ["vball", "volley ball", "team sports", "court sports", "v-ball"],
     links: [],
     activity: {
       title: "Preparing for the university games",
@@ -7651,6 +7747,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "water-polo",
     handle: "sit_waterpolo",
+    keywords: ["waterpolo", "aquatics", "water sports", "team sports"],
     links: [],
     activity: {
       title: "NUS Open 2026",
@@ -7689,6 +7786,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "wushu",
     handle: "sitwushu",
+    keywords: ["kung fu", "Chinese martial arts", "martial arts", "wushu routines"],
     achievements: [
       {
         competition: "NTU Invitational Wushu Championship 2026",
@@ -7745,6 +7843,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "boxing",
     handle: "sit.boxing",
+    keywords: ["combat sports", "martial arts", "punching", "boxers"],
     links: [
       {
         icon: "telegram",
@@ -7825,6 +7924,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "calisthenics",
     handle: "sitcalisthenics",
+    keywords: ["bodyweight training", "fitness", "strength training", "pull ups", "street workout"],
     quote: "Any skill level is welcome!",
     links: [],
     activity: {
@@ -7884,6 +7984,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "futsal",
     handle: "sitfutsalclub",
+    keywords: ["indoor soccer", "indoor football", "five a side", "5 a side", "team sports"],
     links: [
       {
         icon: "telegram",
@@ -7911,6 +8012,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "hockey",
     handle: "sit.hawks",
+    keywords: ["field hockey", "field sports", "stick sports", "team sports"],
     links: [
       {
         icon: "telegram",
@@ -7979,6 +8081,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "in-line-skating",
     handle: "sit.inlineskate",
+    keywords: ["inline skating", "rollerblading", "roller blades", "roller skating"],
     links: [],
     activity: {
       title: "Halloween skate",
@@ -8041,6 +8144,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "jiujitsu",
     handle: "sitjiujitsu",
+    keywords: ["jiu jitsu", "jujitsu", "BJJ", "martial arts", "combat sports", "grappling"],
     links: [],
     activity: {
       title: "First sessions after Club Fair",
@@ -8083,6 +8187,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "kickboxing",
     handle: "sit.kickboxing",
+    keywords: ["kick boxing", "martial arts", "combat sports", "striking"],
     links: [
       {
         icon: "telegram",
@@ -8151,6 +8256,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "lion-and-dragon-cultural-arts",
     handle: "sit.liondragondance",
+    keywords: ["lion dance", "dragon dance", "Chinese culture", "CNY"],
     achievements: [
       {
         competition: "NTU Institutional Lion Dance Competition 2026",
@@ -8237,6 +8343,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "mind-sports",
     handle: "sit.mindsports",
+    keywords: ["mindsports", "board games", "tabletop games", "strategy", "chess", "Chinese chess", "xiangqi"],
     links: [
       {
         icon: "telegram",
@@ -8358,6 +8465,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "pickleball",
     handle: "sitpickleball",
+    keywords: ["pickle ball", "paddle games", "racket sports", "racquet sports"],
     achievements: [
       {
         competition: "SIT Invitational Tertiary Pickleball Competition 2026",
@@ -8438,6 +8546,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "running",
     handle: "sit.runningclub",
+    keywords: ["jogging", "runners", "distance running", "run club", "fitness"],
     links: [
       {
         icon: "linktree",
@@ -8506,6 +8615,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "sharkies",
     handle: "sitsharkies",
+    keywords: ["social swimming", "recreational swimming", "lap swimming", "aquatics", "water sports"],
     quote: "For Laps & Laughs",
     links: [],
     activity: {
@@ -8548,6 +8658,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "wrestling",
     handle: "sitwrestlingclub",
+    keywords: ["grappling", "takedowns", "combat sports", "wrestlers"],
     links: [],
     activity: {
       title: "How the wrestling team runs",
@@ -8584,6 +8695,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "accountancy-smc",
     handle: "sitacc.smc",
+    keywords: ["ACC", "accounting", "accountants", "audit"],
     links: [
       {
         icon: "linktree",
@@ -8688,6 +8800,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "aviation-management-smc",
     handle: "sit.atm",
+    keywords: ["ATM", "air transport management", "airport management", "airlines"],
     links: [],
     activity: {
       title: "Aviation Management in Tianjin",
@@ -8812,6 +8925,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "business-and-infocomm-technology-smc",
     handle: "sit.bit_",
+    keywords: ["BIT", "IT", "business IT", "business technology", "business computing"],
     quote: "Building our future, bit by bit",
     links: [],
     activity: {
@@ -8863,6 +8977,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "hospitality-and-tourism-management-smc",
     handle: "sithtmsmc",
+    keywords: ["HTM", "hotel management", "tourism management", "hospitality business"],
     links: [],
     activity: {
       title: "Meet the AY26/27 committee",
@@ -8985,6 +9100,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "culinary-institute-of-america-smc",
     handle: "ciachefsg",
+    keywords: ["CIA", "culinary arts", "chefs", "cooking", "baking"],
     links: [
       {
         icon: "website",
@@ -9003,11 +9119,13 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "aero-engineering-smc",
     handle: "ae.smc",
+    keywords: ["AE", "aerospace", "aeronautical engineering", "aircraft design"],
     links: []
   },
   {
     slug: "aircraft-systems-engineering-smc",
     handle: "sit.asesmc",
+    keywords: ["ASE", "aircraft maintenance", "aviation engineering", "aerospace"],
     links: [],
     activity: {
       title: "Aircraft maintenance students in Tianjin",
@@ -9132,6 +9250,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "civil-engineering-smc",
     handle: "sit_cve",
+    keywords: ["CVE", "structural engineering", "civil structures", "construction"],
     links: [],
     activity: {
       title: "SUCCEED 2026",
@@ -9190,6 +9309,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "digital-supply-chain-smc",
     handle: "sitdscsmc",
+    keywords: ["DSC", "logistics", "supply chain management", "distribution"],
     links: [
       {
         icon: "telegram",
@@ -9335,6 +9455,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "electrical-and-electronics-engineering-smc",
     handle: "siteeesmc",
+    keywords: ["EEE", "electrical engineering", "electronics", "circuits"],
     links: [],
     activity: {
       title: "How the committee works",
@@ -9393,6 +9514,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "electrical-power-engineering-smc",
     handle: "sitepesmc",
+    keywords: ["EPE", "power systems", "electrical engineering", "energy systems"],
     links: [],
     activity: {
       title: "Capstone poster presentations",
@@ -9484,6 +9606,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "electronics-and-data-engineering-smc",
     handle: "sit.tum.ede",
+    keywords: ["EDE", "TUM", "data engineering", "electronic systems"],
     links: [
       {
         icon: "linktree",
@@ -9608,6 +9731,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "engineering-systems-smc",
     handle: "SIT.ESE",
+    keywords: ["ESE", "systems engineering", "engineering systems design"],
     links: [],
     activity: {
       title: "Annual general meeting",
@@ -9693,6 +9817,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "infrastructure-system-engineering-smc",
     handle: "sit.mec.smc",
+    keywords: ["ISE", "infrastructure systems", "infrastructure engineering"],
     links: [],
     introductions: [
       {
@@ -9748,6 +9873,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "mechanical-design-and-manufacturing-engineering-smc",
     handle: "sit.mdme",
+    keywords: ["MDME", "manufacturing", "mechanical design", "product design"],
     links: [],
     activity: {
       title: "Bubble tea break",
@@ -9812,6 +9938,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "mechanical-engineering-smc",
     handle: "sit.uofg.mec",
+    keywords: ["MEC", "mech eng", "mechanics", "UofG"],
     links: [
       {
         icon: "linkedin",
@@ -9953,6 +10080,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "mechatronics-systems-smc",
     handle: "sitdp.mets",
+    keywords: ["MeTS", "mechatronic engineering", "automation", "robotics"],
     links: [
       {
         icon: "telegram",
@@ -10072,6 +10200,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "naval-architecture-and-marine-engineering-smc",
     handle: "sit.name",
+    keywords: ["NAME", "ship design", "maritime engineering", "marine systems"],
     links: [
       {
         icon: "telegram",
@@ -10200,6 +10329,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "robotics-systems-smc",
     handle: "SIT_RS_SMC",
+    keywords: ["RS", "robots", "robotics engineering", "automation"],
     links: [],
     activity: {
       title: "Robotics Systems at Day Zero",
@@ -10322,6 +10452,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "sustainable-built-environment-smc",
     handle: "SIT.SBE",
+    keywords: ["SBE", "green buildings", "building services", "sustainable buildings"],
     links: [
       {
         icon: "telegram",
@@ -10472,6 +10603,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "chemical-engineering-smc",
     handle: "sit.ce.smc",
+    keywords: ["CE", "chem eng", "process engineering", "TUM", "ChE"],
     links: [
       {
         icon: "linktree",
@@ -10580,6 +10712,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "food-technology-smc",
     handle: "sit.foodtech",
+    keywords: ["food tech", "food science", "food processing"],
     links: [],
     activity: {
       title: "Programme dialogue and Secret Santa",
@@ -10687,6 +10820,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "pharmaceutical-engineering-smc",
     handle: "sit.pharmeng",
+    keywords: ["pharm eng", "pharma", "pharmaceutical manufacturing", "drug production"],
     links: [
       {
         icon: "linktree",
@@ -10827,6 +10961,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "diagnostic-radiography-radiation-therapy-smc",
     handle: "sitdrrt",
+    keywords: ["DRRT", "DR", "RT", "medical imaging", "radiotherapy"],
     links: [
       {
         icon: "telegram",
@@ -10923,6 +11058,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "dietetics-and-nutrition-smc",
     handle: "sit.dtn",
+    keywords: ["DTN", "dietitians", "dieticians", "nutrition science"],
     links: [
       {
         icon: "linktree",
@@ -11005,6 +11141,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "nursing-smc",
     handle: "sit_nursing",
+    keywords: ["student nurses", "patient care", "nursing students"],
     links: [],
     activity: {
       title: "Student Nurses Appreciation Day",
@@ -11175,6 +11312,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "occupational-therapy-smc",
     handle: "sitoccupationaltherapy",
+    keywords: ["OT", "occupational therapists", "rehabilitation"],
     links: [
       {
         icon: "linktree",
@@ -11295,6 +11433,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "physiotherapy-smc",
     handle: "sitphysiotherapy",
+    keywords: ["PT", "physio", "physical therapy", "rehabilitation"],
     links: [],
     activity: {
       title: "The second sports day of 2026",
@@ -11421,6 +11560,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "speech-and-language-therapy-smc",
     handle: "sit.slt",
+    keywords: ["SLT", "speech therapy", "speech therapists", "speech pathology"],
     links: [
       {
         icon: "linktree",
@@ -11509,6 +11649,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "applied-artificial-intelligence-smc",
     handle: "sitaaismc",
+    keywords: ["AAI", "AI", "machine learning", "ML", "deep learning"],
     links: [
       {
         icon: "tiktok",
@@ -11617,6 +11758,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "applied-computing-smc",
     handle: "sitacsmc",
+    keywords: ["AC", "financial technology", "fintech", "computational finance"],
     links: [
       {
         icon: "telegram",
@@ -11762,6 +11904,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "applied-computing-csm-smc",
     handle: "sit.ac.csm",
+    keywords: ["CSM", "microcredentials", "stackable credentials"],
     links: [],
     activity: {
       title: "The first CSM graduates",
@@ -11774,6 +11917,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "computer-engineering-smc",
     handle: "sit.computerengineeringsmc",
+    keywords: ["CEG", "computer hardware", "embedded systems", "hardware engineering"],
     links: [],
     activity: {
       title: "What The Hack 2026",
@@ -11902,6 +12046,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "computing-science-smc",
     handle: "SIT.CSSMC",
+    keywords: ["CS", "computer science", "programming", "coding", "UofG"],
     quote: "For students, By Students",
     links: [],
     activity: {
@@ -11984,6 +12129,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "digipen-smc",
     handle: "dp.smc",
+    keywords: ["DP", "game development", "game design", "video games", "real time interactive simulation", "RTIS"],
     links: [
       {
         icon: "telegram",
@@ -12074,6 +12220,7 @@ export const clubRecords: ClubRecord[] = [
   {
     slug: "information-and-communications-technology-smc",
     handle: "sitictsmc",
+    keywords: ["ICT", "IT", "infocomm", "software engineering", "information security", "cyber security", "infosec"],
     links: [
       {
         icon: "telegram",
