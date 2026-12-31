@@ -1,7 +1,7 @@
 import catalogue from "../data/catalogue.json";
 import { Icon } from "./Icon";
 import "./newsletter-catalogue.css";
-import { currentCatalogue, type CatalogueEntry } from "../lib/catalogue";
+import { currentCatalogue, type CatalogueEntry, type CatalogueVenue } from "../lib/catalogue";
 import { singaporeDay } from "../lib/dates";
 
 // Match the static entries during hydration before applying today's deadlines.
@@ -11,7 +11,7 @@ const initialDay =
     document.querySelector<HTMLElement>("[data-catalogue-day]")?.dataset.catalogueDay) ||
   singaporeDay();
 
-function Venue({ where, venueMap }: Pick<CatalogueEntry, "where" | "venueMap">) {
+function Venue({ where, venueMap }: CatalogueVenue) {
   if (!venueMap) return <>{where}</>;
   const onCampus = "wayfinderId" in venueMap;
   const provider = onCampus ? "SIT Campus Wayfinder" : "Google Maps";
@@ -26,6 +26,29 @@ function Venue({ where, venueMap }: Pick<CatalogueEntry, "where" | "venueMap">) 
       <img src={onCampus ? "/links/campus-wayfinder.png" : "/links/google-maps.png"}
         width="16" height="16" alt="" />
     </a>
+  );
+}
+
+function EventFacts({ entry }: { entry: CatalogueEntry }) {
+  const groups = entry.venueGroups ?? (entry.where
+    ? [{ label: "Venue", places: [{ where: entry.where, venueMap: entry.venueMap }] }]
+    : []);
+  if (!entry.when && !groups.length) return null;
+  return (
+    <dl class="catalogue-facts">
+      {entry.when && (
+        <div>
+          <dt>Date and time</dt>
+          <dd>{entry.when}</dd>
+        </div>
+      )}
+      {groups.map(({ label, places }) => (
+        <div key={label} class="catalogue-location">
+          <dt>{label}</dt>
+          {places.map(place => <dd key={place.where}><Venue {...place} /></dd>)}
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -88,7 +111,7 @@ export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean;
                   <img src={entry.preview} alt="" width="64" height="64" loading="lazy" />
                   <div>
                     <h4>{entry.title}</h4>
-                    <p>{entry.when || entry.organiser}</p>
+                    {(entry.when || entry.organiser) && <p>{entry.when || entry.organiser}</p>}
                   </div>
                   <Icon name="arrow" />
                 </a>
@@ -101,22 +124,7 @@ export function NewsletterCatalogue({ nested = false, now }: { nested?: boolean;
                   {entry.organiser && <p class="catalogue-organiser">By {entry.organiser}</p>}
                   {section.id === "spotlight" ? (
                     <p class="catalogue-organiser">{entry.when}</p>
-                  ) : (entry.when || entry.where) && (
-                    <dl class="catalogue-facts">
-                      {entry.when && (
-                        <div>
-                          <dt>Date and time</dt>
-                          <dd>{entry.when}</dd>
-                        </div>
-                      )}
-                      {entry.where && (
-                        <div class="catalogue-location">
-                          <dt>Venue</dt>
-                          <dd><Venue where={entry.where} venueMap={entry.venueMap} /></dd>
-                        </div>
-                      )}
-                    </dl>
-                  )}
+                  ) : <EventFacts entry={entry} />}
                 </div>
                 <a
                   class="catalogue-poster"

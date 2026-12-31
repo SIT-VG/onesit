@@ -412,6 +412,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@container (540px <= width < 1020px) {
+  .dock-catalogue .catalogue-sections:has(a:nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dock-catalogue .catalogue-sections a:last-child:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 1020px) {
+  .dock-catalogue .catalogue-sections:has(a:nth-child(5)) a {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+}
 @media (max-width: 720px) {
   .home-shell .app-header {
     border-bottom: 0;

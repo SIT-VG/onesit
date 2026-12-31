@@ -15,10 +15,13 @@ Keep the display name in `where`. For a physical venue add a `venueMap` object, 
 * For [SIT Campus Wayfinder](https://www.singaporetech.edu.sg/campus-wayfinder), use `wayfinderId` with the map's point of interest identifier. The link opens the visitor map embedded on SIT's page. Check the selected room and floor in a fresh tab. [Ho Bee Auditorium](https://pcmap-sit-visitor.netlify.app/?pcs_sc=poi&pcs_poi=e867d652-6af4-4ff7-bbd4-7b08249e82d1) should open at E3-02-01.
 * For other venues, use `googleQuery` with a specific place name and address or city. Check the [Google Maps search](https://developers.google.com/maps/documentation/urls/get-started#search-action) result against the venue. For a multi-branch offer, search for the business across Singapore.
 * Omit `venueMap` for online events and unknown locations. The icons in `public/links` come from the [visitor map](https://pcmap-sit-visitor.netlify.app/favicon.ico) and [Google Maps](https://www.google.com/images/branding/product/ico/web_maps_icon_32dp.ico).
+* For several locations, use `venueGroups` with a `label` and a list of `places`. Give each place its own `where` and, when verified, `venueMap`.
 
 ## Publish the catalogue
 
-Home and Events use `src/data/catalogue.json`. Entries appear from their `addedOn` date in Singapore. The 28 December 2026 update adds three SITizen Spotlight cards alongside internal events, external events and announcements.
+Home and Events use `src/data/catalogue.json`. Entries appear from their `addedOn` date in Singapore. Use the Recruitment section for student team applications. Empty sections disappear automatically.
+
+When an organiser explicitly allows walk-ins after advance registration closes, set `walkIn` to `true`, put `closesOn` on the sign-up action and set `endDate` on the event. A top-level `registrationCloses` hides the entire entry.
 
 Use the `spotlight` section for achievements. Put the most recent result first. Enter the date of the achievement in `when` and leave `actions` empty when there is no public link. Past results have no registration deadline or event expiry. Use `photoAlt` to describe each photograph, with a small WebP preview and a full-size version that opens on request.
 
@@ -36,6 +39,15 @@ The site is public. Publish only material selected for public inclusion. Keep ra
 The static HTML reflects the build date. The browser refreshes date filtering every 30 seconds and on return to the tab. Undated forms and capacity-based closures require manual review.
 
 ## Current source checks
+
+### 31 December 2026
+
+* The two trading posters have different QR codes. One opens the [SIT trading challenge](https://arena.symda.io/landing/37), the other the introductory session form. The organiser confirms the minimum age of 18, the 22 January close at 5pm and the 31 January deadline for the POEMS account used to claim vouchers.
+* The introductory session, Welcome Tea and First Year Experience forms redirect to Microsoft sign-in. Their response status could not be verified. The newsletter gives 4 January for recruitment applications and 8 January for festival sign-up. It also confirms free walk-in admission on 15 January.
+* Campus Wayfinder confirms Lectorial 7 at E2-01-02 and The Forum on W1 Level 1. The appliance poster lists microwaves at E4 Foodgle and W3 Wholesome, and fridges on E2 Level 2 and W3 Level 2M. Only the two food courts have verified map links.
+* The AmiBOX details match the 29 December announcement. Keep its original publication date and a single listing.
+
+### 4 December 2026
 
 Checked on 4 December 2026. Nine items have ten action links. Three QR codes were decoded from the December posters. QR decoding is a maintenance step and adds no browser dependency. The email contains 22 embedded images, including the six published posters, but no PDF attachment. Sign-in requirements are labelled on the relevant buttons.
 

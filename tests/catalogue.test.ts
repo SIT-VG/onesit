@@ -24,6 +24,18 @@ describe("newsletter catalogue", () => {
     expect(result[0].entries.map(item => item.id)).toEqual(["undated"]);
   });
 
+  it("keeps a walk-in event after advance sign-up closes, through its last day", () => {
+    const items = section([entry("drop-in", {
+      walkIn: true,
+      endDate: "2027-01-15",
+      actions: [{ label: "Sign up", url: "https://example.com", closesOn: "2027-01-08" }],
+    })]);
+    expect(currentCatalogue(items, "2027-01-08")[0].entries[0].actions).toHaveLength(1);
+    expect(currentCatalogue(items, "2027-01-09")[0].entries[0].actions).toEqual([]);
+    expect(currentCatalogue(items, "2027-01-15")[0].entries[0].id).toBe("drop-in");
+    expect(currentCatalogue(items, "2027-01-16")).toEqual([]);
+  });
+
   it("expires one action without losing a still-open feedback form", () => {
     const items = section([entry("combined", { actions: [
       {label: "Feedback", url: "https://example.com/feedback"},

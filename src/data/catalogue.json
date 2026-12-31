@@ -4,6 +4,70 @@
     "title": "Internal events",
     "entries": [
       {
+        "id": "phillipcapital-trading-challenge",
+        "title": "PhillipCapital Youth Stock Trading Challenge",
+        "organiser": "Phillip Securities and SIT Investment & Commerce Club (SITIAC)",
+        "summary": "SIT students aged 18 and above can trade selected SGX stocks with S$100,000 in virtual funds. Registration stays open until the competition ends at 5pm on 22 January. To qualify for a S$10 POEMS stock voucher, make at least one buy trade, verify your student status with SITIAC and have a POEMS account with the same email address by 31 January 2027.",
+        "when": "11 to 22 January 2027",
+        "where": "Online",
+        "registrationCloses": "2027-01-22",
+        "endDate": "2027-01-22",
+        "actions": [
+          {
+            "label": "Challenge details and registration",
+            "url": "https://arena.symda.io/landing/37"
+          }
+        ],
+        "poster": "/newsletters/2026-12-31/phillipcapital-trading-challenge-original.jpg",
+        "preview": "/newsletters/2026-12-31/phillipcapital-trading-challenge-preview.webp",
+        "width": 720,
+        "height": 720,
+        "addedOn": "2026-12-31"
+      },
+      {
+        "id": "trading-challenge-introduction",
+        "title": "PhillipCapital Trading Challenge Introductory Session",
+        "organiser": "Phillip Securities and SIT Investment & Commerce Club (SITIAC)",
+        "summary": "Bryce Lam will demonstrate the trading platform and explain how stocks, bonds and exchange-traded funds work. The session covers the risks and costs of investing, followed by networking.",
+        "when": "8 January 2027, 5pm to 7pm",
+        "where": "Lectorial 7, E2-01-02, Campus Court",
+        "venueMap": { "wayfinderId": "9af5a89f-1cb6-4dee-a3cb-d517bd485c47" },
+        "endDate": "2027-01-08",
+        "actions": [
+          {
+            "label": "Session sign-up (SIT sign-in)",
+            "url": "https://forms.cloud.microsoft/r/qrcTUs2kHC?origin=QRCode"
+          }
+        ],
+        "poster": "/newsletters/2026-12-31/trading-challenge-introduction-original.png",
+        "preview": "/newsletters/2026-12-31/trading-challenge-introduction-preview.webp",
+        "width": 720,
+        "height": 720,
+        "addedOn": "2026-12-31"
+      },
+      {
+        "id": "welcome-tea-festival-2027",
+        "title": "Welcome Tea Festival 2027",
+        "summary": "Drop in for free to meet 17 student clubs, play booth games, complete a bingo card and catch an EDM set by AudioWerks. CHAGEE, Wingstop and goodie bags are available while stocks last.",
+        "when": "15 January 2027, 5pm to 9pm",
+        "where": "The Forum, Block W1, Level 1",
+        "venueMap": { "wayfinderId": "e80ce338-093c-4559-b2c4-7e0bdb4dd7a7" },
+        "walkIn": true,
+        "endDate": "2027-01-15",
+        "actions": [
+          {
+            "label": "Sign up by 8 January (SIT sign-in)",
+            "url": "https://forms.cloud.microsoft/r/sfG75fB49C",
+            "closesOn": "2027-01-08"
+          }
+        ],
+        "poster": "/newsletters/2026-12-31/welcome-tea-festival-original.png",
+        "preview": "/newsletters/2026-12-31/welcome-tea-festival-preview.webp",
+        "width": 720,
+        "height": 720,
+        "addedOn": "2026-12-31"
+      },
+      {
         "id": "cajon-in-society",
         "title": "Cajon in Society",
         "organiser": "SIT BRIO",
@@ -143,9 +207,60 @@
     ]
   },
   {
+    "id": "recruitment",
+    "title": "Recruitment",
+    "entries": [
+      {
+        "id": "fye-subcommittee-2027",
+        "title": "First Year Experience 2027 Subcommittee",
+        "summary": "Help welcome new SIT students through Day Zero, Club Fair and Helix. Apply for a role in Logistics, Programme, HR or PUMA.",
+        "when": "Applications close 4 January 2027",
+        "registrationCloses": "2027-01-04",
+        "actions": [
+          {
+            "label": "Apply for FYE (SIT sign-in)",
+            "url": "https://forms.cloud.microsoft/r/wbmdCmp8dM"
+          }
+        ],
+        "poster": "/newsletters/2026-12-31/fye-subcommittee-original.png",
+        "preview": "/newsletters/2026-12-31/fye-subcommittee-preview.webp",
+        "width": 720,
+        "height": 720,
+        "addedOn": "2026-12-31"
+      }
+    ]
+  },
+  {
     "id": "announcements",
     "title": "Announcements",
     "entries": [
+      {
+        "id": "campus-microwaves-and-fridges",
+        "title": "Microwaves and Fridges on Campus",
+        "summary": "Each food court has two microwaves. Use the designated halal or non-halal microwave for your meal. Each fridge location has one shared fridge. Label your food, remove it after use and wipe up spills.",
+        "when": "",
+        "venueGroups": [
+          {
+            "label": "Microwaves",
+            "places": [
+              { "where": "E4 Foodgle", "venueMap": { "wayfinderId": "d0b3a4da-d56a-4bc7-a320-1f9c8c564b2a" } },
+              { "where": "W3 Wholesome, Level 2", "venueMap": { "wayfinderId": "866d9724-5ebb-4314-a62f-6a32565ff671" } }
+            ]
+          },
+          {
+            "label": "Fridges",
+            "places": [
+              { "where": "E2 Level 2 and W3 Level 2M" }
+            ]
+          }
+        ],
+        "actions": [],
+        "poster": "/newsletters/2026-12-31/microwaves-and-fridges-original.png",
+        "preview": "/newsletters/2026-12-31/microwaves-and-fridges-preview.webp",
+        "width": 720,
+        "height": 720,
+        "addedOn": "2026-12-31"
+      },
       {
         "id": "amibox-food-lockers",
         "title": "AmiBOX Food Lockers at W3",

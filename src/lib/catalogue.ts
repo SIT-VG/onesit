@@ -3,6 +3,10 @@ export type CatalogueAction = {
   url: string;
   closesOn?: string;
 };
+export type CatalogueVenue = {
+  where: string;
+  venueMap?: { wayfinderId: string } | { googleQuery: string };
+};
 export type CatalogueEntry = {
   id: string;
   title: string;
@@ -10,7 +14,8 @@ export type CatalogueEntry = {
   summary: string;
   when: string;
   where?: string;
-  venueMap?: { wayfinderId: string } | { googleQuery: string };
+  venueMap?: CatalogueVenue["venueMap"];
+  venueGroups?: { label: string; places: CatalogueVenue[] }[];
   photoAlt?: string;
   roster?: {
     label: string;
@@ -22,6 +27,7 @@ export type CatalogueEntry = {
   height: number;
   addedOn: string;
   registrationCloses?: string;
+  walkIn?: boolean;
   endDate?: string;
   actions: CatalogueAction[];
 };
@@ -37,7 +43,7 @@ export function currentCatalogue(sections: CatalogueSection[], today: string): C
     let entries = section.entries
       .filter(entry => entry.addedOn <= today && notPast(entry.registrationCloses) && notPast(entry.endDate))
       .map(entry => ({ ...entry, actions: entry.actions.filter(action => notPast(action.closesOn)) }))
-      .filter(entry => entry.actions.length > 0 || section.id === "announcements" || section.id === "spotlight");
+      .filter(entry => entry.actions.length > 0 || entry.walkIn || section.id === "announcements" || section.id === "spotlight");
     if (section.id === "announcements") {
       entries = entries.sort((a, b) => b.addedOn.localeCompare(a.addedOn)).slice(0, 3);
     }

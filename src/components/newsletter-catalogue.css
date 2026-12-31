@@ -226,6 +226,16 @@
 .catalogue-venue img {
   flex: none;
 }
+.catalogue-location:has(dd + dd) {
+  display: block;
+}
+.catalogue-location:has(dd + dd) > :is(dt, dd) {
+  display: block;
+  margin: 0;
+}
+.catalogue-location:has(dd + dd) .catalogue-venue {
+  margin-block: 0;
+}
 .catalogue-venue:is(:hover, :focus-visible, :active) {
   color: var(--red);
 }
@@ -277,6 +287,11 @@
     margin-bottom: 0;
   }
   .catalogue-entry:only-child .catalogue-info h3 { font-size: 21px; }
+}
+@media (min-width: 1251px) {
+  .catalogue-page .catalogue-sections:has(a:nth-child(5)) {
+    max-width: 900px;
+  }
 }
 @media (max-width: 1250px) {
   .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

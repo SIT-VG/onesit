@@ -469,6 +469,40 @@ test("Spotlight lists each team by sport or role and keeps the individual award 
   }
 });
 
+test("the December issue separates recruitment, registration and walk-in dates", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-31T12:00:00+08:00") });
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/");
+  const sections = page.getByRole("navigation", { name: "Newsletter sections" });
+  await expect(sections.getByRole("link")).toHaveCount(5);
+  await expect(sections.getByRole("link", { name: "Recruitment 1" })).toBeVisible();
+  await expect(page.locator("#catalogue-announcements article")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: /AmiBOX Food Lockers/ })).toHaveCount(1);
+  await page.getByRole("link", { name: /Welcome Tea Festival/ }).click();
+  const tea = page.locator("#event-welcome-tea-festival-2027");
+  await expect(tea).toBeFocused();
+  await expect(tea.locator(".catalogue-venue")).toHaveAttribute("href", /e80ce338-093c-4559-b2c4-7e0bdb4dd7a7$/);
+  const appliances = page.locator("#event-campus-microwaves-and-fridges");
+  await expect(appliances.locator(".catalogue-venue")).toHaveCount(2);
+  await expect(appliances).toContainText("E2 Level 2 and W3 Level 2M");
+  const recruitment = page.locator("#catalogue-recruitment");
+  await page.clock.fastForward(4 * 86400000);
+  await expect(recruitment).toBeVisible();
+  await page.clock.fastForward(86400000);
+  await expect(recruitment).toHaveCount(0);
+  await page.clock.fastForward(3 * 86400000);
+  await expect(tea.locator(".catalogue-action")).toBeVisible();
+  await page.clock.fastForward(86400000);
+  await expect(page.locator("#event-trading-challenge-introduction")).toHaveCount(0);
+  await expect(tea).toBeVisible();
+  await expect(tea.locator(".catalogue-action")).toHaveCount(0);
+  await page.clock.fastForward(7 * 86400000);
+  await expect(tea).toHaveCount(0);
+  await expect(page.locator("#event-phillipcapital-trading-challenge")).toBeVisible();
+  await page.clock.fastForward(7 * 86400000);
+  await expect(page.locator("#event-phillipcapital-trading-challenge")).toHaveCount(0);
+});
+
 test("newsletter catalogue keeps its sections and opens original posters", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-04T12:00:00+08:00") });
   await page.setViewportSize({ width: 390, height: 844 });
